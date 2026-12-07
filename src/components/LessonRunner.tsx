@@ -1,0 +1,239 @@
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Swords } from 'lucide-react';
+import type { BossQuestion, BossScoreRecord, LessonStageMeta, StageProps } from '../types/course';
+import { BossMinigame } from './BossMinigame';
+
+export interface StageDefinition extends LessonStageMeta {
+  Component: React.ComponentType<StageProps>;
+}
+
+interface LessonRunnerProps {
+  moduleId: string;
+  moduleNumber: number;
+  moduleTitleEn: string;
+  moduleTitleTh: string;
+  stages: StageDefinition[];
+  bossQuestions: BossQuestion[];
+  completedStages: string[];
+  initialMode?: 'lessons' | 'boss';
+  onCompleteStage: (stageId: string, xpReward: number) => void;
+  onFinishBoss: (moduleId: string, record: BossScoreRecord, earnedXp: number) => void;
+  onBackToRoadmap: () => void;
+}
+
+export function LessonRunner({
+  moduleId,
+  moduleNumber,
+  moduleTitleEn,
+  stages,
+  bossQuestions,
+  completedStages,
+  initialMode = 'lessons',
+  onCompleteStage,
+  onFinishBoss,
+  onBackToRoadmap,
+}: LessonRunnerProps) {
+  const [mode, setMode] = useState<'lessons' | 'boss'>(initialMode);
+  const [stageIndex, setStageIndex] = useState(0);
+  const [xpToast, setXpToast] = useState<number | null>(null);
+
+  const currentStage = stages[stageIndex];
+  const isCurrentCompleted = completedStages.includes(currentStage.id);
+
+  const handleStageComplete = () => {
+    if (!isCurrentCompleted) {
+      onCompleteStage(currentStage.id, currentStage.xpReward);
+      setXpToast(currentStage.xpReward);
+      window.setTimeout(() => setXpToast(null), 2200);
+    }
+  };
+
+  if (mode === 'boss') {
+    return (
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <div className="mb-5 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => setMode('lessons')}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            กลับไปบทเรียน Module {moduleNumber}
+          </button>
+        </div>
+
+        <BossMinigame
+          moduleTitle={`Module ${moduleNumber}: ${moduleTitleEn}`}
+          questions={bossQuestions}
+          onFinish={(record, xp) => onFinishBoss(moduleId, record, xp)}
+          onBackToRoadmap={onBackToRoadmap}
+          onBackToLessons={() => setMode('lessons')}
+        />
+      </main>
+    );
+  }
+
+  const StageComponent = currentStage.Component;
+
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+      {/* Top Module Progress Bar */}
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-2 whitespace-nowrap">
+              <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-extrabold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                Module {moduleNumber} · {currentStage.sectionRef}
+              </span>
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                ด่าน {stageIndex + 1}/{stages.length}
+              </span>
+            </div>
+            <h1 className="mt-1 text-base font-extrabold text-slate-900 sm:text-lg dark:text-white">
+              {moduleTitleEn}
+            </h1>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMode('boss')}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25 cursor-pointer"
+          >
+            <Swords className="h-3.5 w-3.5" />
+            ด่านบอส
+          </button>
+        </div>
+
+        {/* Segmented Step Pills */}
+        <div
+          className="mt-4 grid gap-1.5"
+          style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}
+        >
+          {stages.map((st, idx) => {
+            const done = completedStages.includes(st.id);
+            const active = idx === stageIndex;
+            return (
+              <button
+                key={st.id}
+                type="button"
+                onClick={() => setStageIndex(idx)}
+                title={`ด่าน ${idx + 1}: ${st.titleTh}`}
+                className="group flex flex-col items-center gap-1 cursor-pointer"
+              >
+                <div
+                  className={`h-2.5 w-full rounded-full transition-all ${
+                    active
+                      ? 'bg-amber-500 ring-2 ring-amber-500/30'
+                      : done
+                        ? 'bg-emerald-500'
+                        : 'bg-slate-200 group-hover:bg-slate-300 dark:bg-slate-700 dark:group-hover:bg-slate-600'
+                  }`}
+                />
+                <span
+                  className={`hidden whitespace-nowrap text-[10px] font-semibold sm:block ${
+                    active
+                      ? 'text-amber-600 dark:text-amber-400'
+                      : done
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-slate-400'
+                  }`}
+                >
+                  ด่าน {idx + 1}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* XP Toast */}
+      {xpToast !== null && (
+        <div className="animate-pop-in fixed right-6 bottom-6 z-50 flex items-center gap-2 whitespace-nowrap rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white shadow-xl">
+          <Sparkles className="h-4 w-4 text-amber-300" />
+          ผ่านด่านแล้ว +{xpToast} XP
+        </div>
+      )}
+
+      {/* Stage Card */}
+      <article
+        key={currentStage.id}
+        className="animate-pop-in rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div className="mb-6 flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+          <div>
+            <h2 className="text-balance text-xl font-extrabold text-slate-900 sm:text-2xl dark:text-white">
+              {currentStage.titleTh}
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              {currentStage.subtitleTh}
+            </p>
+          </div>
+          {isCurrentCompleted ? (
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              ผ่านด่านนี้แล้ว
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              +{currentStage.xpReward} XP
+            </span>
+          )}
+        </div>
+
+        <StageComponent onComplete={handleStageComplete} isCompleted={isCurrentCompleted} />
+
+        {/* Bottom Navigation — never awards free XP on skip */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+          <button
+            type="button"
+            disabled={stageIndex === 0}
+            onClick={() => setStageIndex((prev) => Math.max(0, prev - 1))}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            ย้อนกลับ
+          </button>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {!isCurrentCompleted && (
+              <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+                ทำกิจกรรมด้านบนเพื่อรับ +{currentStage.xpReward} XP
+              </span>
+            )}
+
+            {stageIndex < stages.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setStageIndex((prev) => prev + 1);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-bold shadow-sm transition-transform hover:scale-[1.02] cursor-pointer ${
+                  isCurrentCompleted
+                    ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white'
+                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                }`}
+              >
+                {isCurrentCompleted ? 'ด่านถัดไป' : 'ข้ามไปก่อน'}
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('boss');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-rose-500 to-orange-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-transform hover:scale-[1.02] cursor-pointer"
+              >
+                <Swords className="h-4 w-4" />
+                ลุยด่านบอส
+              </button>
+            )}
+          </div>
+        </div>
+      </article>
+    </main>
+  );
+}
