@@ -468,8 +468,8 @@ export function BossMonster({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br ${meta.stageGlowLight} ${meta.stageGlowDark} shadow-sm dark:border-slate-800 ${
-        compact ? 'p-4' : 'p-5'
+      className={`relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br ${meta.stageGlowLight} ${meta.stageGlowDark} shadow-sm dark:border-slate-800 ${
+        compact ? 'p-4' : 'p-6'
       }`}
     >
       {/* Attack crimson ring aura */}

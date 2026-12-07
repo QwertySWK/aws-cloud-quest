@@ -289,10 +289,10 @@ export function BossMinigame({
     ];
 
     return (
-      <div className="animate-pop-in mx-auto max-w-4xl">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="animate-pop-in mx-auto max-w-6xl">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Left: Boss Preview Arena */}
-          <div className="lg:col-span-5">
+          <div className="flex lg:col-span-5">
             <BossMonster
               moduleNumber={moduleNumber}
               hp={previewMaxHp}
@@ -303,7 +303,7 @@ export function BossMinigame({
           </div>
 
           {/* Right: Setup Configuration Card */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-500">
                 <Swords className="h-5 w-5" />
@@ -319,7 +319,8 @@ export function BossMinigame({
             </div>
 
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              เลือกระดับความยากและจำนวนข้อสอบของ {moduleTitle} ระบบจะสุ่มโจทย์ให้ครอบคลุมทุก Section โดยอัตโนมัติ
+              เลือกระดับความยากและจำนวนข้อสอบของ {moduleTitle}
+              <br className="hidden sm:inline" /> ระบบจะสุ่มโจทย์ให้ครอบคลุมทุก Section โดยอัตโนมัติ
             </p>
 
             {/* Difficulty Selector */}
@@ -563,7 +564,7 @@ export function BossMinigame({
   const isWrongOrTimeout = isAnswered && !isCorrect;
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-6xl">
       {/* Full-viewport Red Damage Tint Vignette Flash */}
       {showDamageTint && (
         <div
