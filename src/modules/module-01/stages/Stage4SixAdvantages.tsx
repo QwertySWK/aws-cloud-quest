@@ -18,43 +18,43 @@ const SIX_ADVANTAGES = [
     num: 1,
     icon: PiggyBank,
     titleEn: 'Trade CapEx for Variable Expense',
-    titleTh: 'เปลี่ยนเงินลงทุนก้อนใหญ่เป็นจ่ายตามจริง',
-    descTh: 'ไม่ต้องควักเงินล้านซื้อ Server ล่วงหน้า จ่ายเฉพาะทรัพยากรที่ใช้จริงเท่านั้น',
+    titleTh: 'เปลี่ยน CapEx เป็นจ่ายตามจริง',
+    descTh: 'ไม่ต้องควักเงินล้านซื้อ Server ล่วงหน้า\nจ่ายเฉพาะทรัพยากรที่ใช้จริงเท่านั้น',
   },
   {
     num: 2,
     icon: Scale,
     titleEn: 'Massive Economies of Scale',
     titleTh: 'ต้นทุนถูกลงจากขนาดระดับโลก',
-    descTh: 'AWS ซื้อฮาร์ดแวร์มหาศาลเพื่อลูกค้าหลายแสนราย ต้นทุนต่อหน่วยจึงถูกกว่าซื้อเองมาก',
+    descTh: 'AWS ซื้อฮาร์ดแวร์รวมให้ลูกค้าทั่วโลก\nต้นทุนต่อหน่วยจึงถูกกว่าซื้อเองมาก',
   },
   {
     num: 3,
     icon: Sliders,
     titleEn: 'Stop Guessing Capacity',
     titleTh: 'เลิกเดาจำนวนเครื่องล่วงหน้า',
-    descTh: 'ไม่ต้องกลัวซื้อน้อยเกินจนเว็บล่ม หรือซื้อเยอะเกินจนเครื่องว่าง เพราะระบบขยาย-หดได้ทันที',
+    descTh: 'ไม่ต้องกลัวซื้อน้อยจนล่มหรือเยอะจนว่าง\nเพราะระบบขยายและลดขนาดได้ทันที',
   },
   {
     num: 4,
     icon: Rocket,
     titleEn: 'Increase Speed and Agility',
     titleTh: 'เพิ่มความเร็วและความคล่องตัว',
-    descTh: 'เปิดเครื่องทดลองไอเดียใหม่ได้ในไม่กี่นาที แทนที่จะรอจัดซื้อฮาร์ดแวร์เป็นสัปดาห์',
+    descTh: 'เปิดเครื่องทดลองไอเดียได้ในไม่กี่นาที\nแทนที่จะรอจัดซื้อเครื่องเป็นสัปดาห์',
   },
   {
     num: 5,
     icon: ServerOff,
     titleEn: 'Stop Running Datacenters',
     titleTh: 'เลิกเสียเวลาดูแลห้องเซิร์ฟเวอร์',
-    descTh: 'ให้ทีมโฟกัสที่การพัฒนาแอปและลูกค้า แทนที่จะมานั่งเฝ้าแอร์และเปลี่ยนฮาร์ดดิสก์',
+    descTh: 'ให้ทีมโฟกัสที่การพัฒนาแอปและลูกค้า\nไม่ต้องคอยเฝ้าแอร์หรือเปลี่ยนฮาร์ดดิสก์',
   },
   {
     num: 6,
     icon: Globe,
     titleEn: 'Go Global in Minutes',
     titleTh: 'ขยายบริการไปทั่วโลกในไม่กี่นาที',
-    descTh: 'เลือก Region ปลายทางได้ทันที เช่น สิงคโปร์ ญี่ปุ่น ยุโรป หรืออเมริกา เพื่อให้ผู้ใช้เข้าเว็บได้ไว',
+    descTh: 'เปิดระบบใน Region ทั่วโลกได้ทันที\nเพื่อให้ผู้ใช้ทุกพื้นที่เข้าเว็บได้ไวขึ้น',
   },
 ];
 
@@ -339,7 +339,7 @@ export function Stage4SixAdvantages({ onComplete }: StageProps) {
                   {adv.titleEn}
                 </div>
                 {isOpen && (
-                  <p className="animate-pop-in mt-2.5 border-t border-amber-200/70 pt-2 text-xs leading-relaxed text-slate-700 dark:border-amber-500/20 dark:text-slate-200">
+                  <p className="animate-pop-in mt-2.5 whitespace-pre-line border-t border-amber-200/70 pt-2 text-xs leading-relaxed text-slate-700 dark:border-amber-500/20 dark:text-slate-200">
                     {adv.descTh}
                   </p>
                 )}

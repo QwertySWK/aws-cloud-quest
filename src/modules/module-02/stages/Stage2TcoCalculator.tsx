@@ -146,8 +146,8 @@ export function Stage2TcoCalculator({ onComplete }: StageProps) {
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[
-            'ค่าไฟ ค่าแอร์ พื้นที่ห้อง Server และค่าจ้างทีมดูแลระบบ',
-            'เฉพาะราคาซื้อเครื่อง Server ครั้งแรกเท่านั้น',
+            'ค่าไฟ ค่าแอร์ พื้นที่ และค่าจ้างทีมดูแล',
+            'เฉพาะราคาซื้อเครื่อง Server ครั้งแรก',
           ].map((opt, idx) => (
             <button
               key={idx}
@@ -166,10 +166,10 @@ export function Stage2TcoCalculator({ onComplete }: StageProps) {
           ))}
         </div>
         {quizChoice !== null && (
-          <div className="mt-3 text-xs font-bold">
+          <div className="mt-3 text-xs font-bold leading-relaxed">
             {quizChoice === 0 ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4" />
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 ถูกต้อง! TCO ต้องนับรวมต้นทุนแฝงทั้งหมดตลอดอายุเครื่อง ไม่ใช่แค่ราคาซื้อวันแรก
               </span>
             ) : (

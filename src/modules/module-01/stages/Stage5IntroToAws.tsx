@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
+import { LabelBlock, ServiceChipList } from '../../../components/ui/TextBlocks';
 
 type InterfaceKey = 'console' | 'cli' | 'sdk';
 
@@ -18,26 +19,26 @@ const CORE_CATEGORIES = [
   {
     icon: Cpu,
     name: 'Compute',
-    services: 'Amazon EC2 · AWS Lambda',
-    desc: 'พลังประมวลผลและเครื่อง Server สำหรับรันเว็บและแอป',
+    services: ['Amazon EC2', 'AWS Lambda'],
+    desc: 'พลังประมวลผลและเครื่อง Server\nสำหรับรันเว็บและแอปพลิเคชัน',
   },
   {
     icon: HardDrive,
     name: 'Storage',
-    services: 'Amazon S3 · EBS · EFS',
-    desc: 'พื้นที่เก็บไฟล์ รูปภาพ วิดีโอ และฮาร์ดดิสก์เสมือน',
+    services: ['Amazon S3', 'Amazon EBS', 'Amazon EFS'],
+    desc: 'พื้นที่เก็บไฟล์ รูปภาพ วิดีโอ\nและฮาร์ดดิสก์เสมือนบน Cloud',
   },
   {
     icon: Database,
     name: 'Database',
-    services: 'Amazon RDS · DynamoDB',
-    desc: 'ฐานข้อมูลแบบตาราง SQL และความเร็วสูง NoSQL',
+    services: ['Amazon RDS', 'Amazon DynamoDB'],
+    desc: 'ฐานข้อมูลแบบตาราง SQL\nและฐานข้อมูลความเร็วสูง NoSQL',
   },
   {
     icon: Network,
     name: 'Networking',
-    services: 'Amazon VPC · CloudFront',
-    desc: 'วงแลนส่วนตัวบน Cloud และการกระจายเว็บให้โหลดไวทั่วโลก',
+    services: ['Amazon VPC', 'Amazon CloudFront'],
+    desc: 'วงเครือข่ายส่วนตัวบน Cloud\nและการกระจายเว็บให้โหลดไวทั่วโลก',
   },
 ];
 
@@ -215,7 +216,7 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
               onClick={() => setActiveTab(key)}
               className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 activeTab === key
-                  ? 'border-amber-500 bg-amber-500 text-white'
+                  ? 'border-amber-500 bg-amber-500 text-slate-950'
                   : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
               }`}
             >
@@ -231,40 +232,46 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900">
               <div className="flex items-center justify-between border-b border-slate-200 pb-2 text-xs font-bold text-slate-500 dark:border-slate-700">
                 <span>AWS Management Console · Amazon S3</span>
-                <span className="rounded-md bg-amber-500 px-2.5 py-0.5 text-[10px] text-white">
+                <span className="whitespace-nowrap rounded-md bg-amber-500 px-2.5 py-0.5 text-[10px] font-extrabold text-slate-950">
                   + Create bucket
                 </span>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                <strong>เหมาะกับ:</strong> มือใหม่และงานที่ทำไม่บ่อย เปิดหน้าเว็บแล้วกดคลิกสร้างได้เลย มองเห็นภาพง่ายที่สุด
-              </p>
+              <LabelBlock label="เหมาะกับ" tone="amber" className="mt-3">
+                มือใหม่และงานที่ทำไม่บ่อย เปิดหน้าเว็บแล้วกดคลิกสร้างได้เลย มองเห็นภาพง่ายที่สุด
+              </LabelBlock>
             </div>
           )}
 
           {activeTab === 'cli' && (
-            <div className="rounded-2xl bg-slate-900 p-4 text-slate-100 dark:border dark:border-slate-700">
+            <div className="rounded-2xl bg-slate-900 p-4 text-left text-slate-100 dark:border dark:border-slate-700">
               <div className="font-mono text-xs text-emerald-400">
                 $ aws s3 mb s3://my-student-project-bucket
               </div>
               <div className="mt-1 font-mono text-xs text-slate-400">
                 make_bucket: my-student-project-bucket
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                <strong>เหมาะกับ:</strong> งานที่ทำซ้ำๆ หรือเขียนสคริปต์สั่งงานอัตโนมัติ พิมพ์คำสั่งเดียวเสร็จไวมาก
-              </p>
+              <div className="mt-3 border-t border-slate-800 pt-2.5">
+                <div className="mb-1 text-[11px] font-extrabold text-amber-400">เหมาะกับ</div>
+                <p className="text-xs leading-relaxed text-slate-300">
+                  งานที่ทำซ้ำๆ หรือเขียนสคริปต์สั่งงานอัตโนมัติ พิมพ์คำสั่งเดียวเสร็จไวมาก
+                </p>
+              </div>
             </div>
           )}
 
           {activeTab === 'sdk' && (
-            <div className="rounded-2xl bg-slate-900 p-4 text-slate-100 dark:border dark:border-slate-700">
+            <div className="rounded-2xl bg-slate-900 p-4 text-left text-slate-100 dark:border dark:border-slate-700">
               <pre className="overflow-x-auto font-mono text-xs text-sky-300">
 {`import boto3
 s3 = boto3.client("s3")
 s3.create_bucket(Bucket="my-student-project-bucket")`}
               </pre>
-              <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                <strong>เหมาะกับ:</strong> โปรแกรมเมอร์ที่อยากให้โค้ดแอป Python, JS หรือ Java เรียกใช้ AWS โดยตรงจากในโปรแกรม
-              </p>
+              <div className="mt-3 border-t border-slate-800 pt-2.5">
+                <div className="mb-1 text-[11px] font-extrabold text-amber-400">เหมาะกับ</div>
+                <p className="text-xs leading-relaxed text-slate-300">
+                  โปรแกรมเมอร์ที่อยากให้โค้ดแอป Python, JS หรือ Java เรียกใช้ AWS โดยตรงจากในโปรแกรม
+                </p>
+              </div>
             </div>
           )}
         </div>
@@ -282,12 +289,12 @@ s3.create_bucket(Bucket="my-student-project-bucket")`}
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300">
                 <Icon className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0 flex-1 text-left">
                 <h3 className="whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">{cat.name}</h3>
-                <div className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
-                  {cat.services}
-                </div>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{cat.desc}</p>
+                <ServiceChipList items={cat.services} tone="amber" className="mt-1.5" />
+                <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  {cat.desc}
+                </p>
               </div>
             </div>
           );

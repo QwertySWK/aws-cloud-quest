@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { describe, expect, it } from 'vitest';
 import { COURSE_ROADMAP } from '../data/roadmap';
 import { GLOSSARY_ENTRIES, GLOSSARY_MAP } from '../data/glossary';
@@ -281,5 +282,74 @@ describe('Boss scoring & shuffle utilities', () => {
     // Requesting more than pool size clamps cleanly to pool length
     const pickedAll = selectBossQuestions(MODULE_1_BOSS_QUESTIONS, 99, deterministicRng);
     expect(pickedAll).toHaveLength(MODULE_1_BOSS_QUESTIONS.length);
+  });
+});
+
+const ALL_TSX_SOURCES = import.meta.glob<string>('../**/*.tsx', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+describe('DESIGN_RULES.md automated typography & UI guardrails', () => {
+  const tsxEntries = Object.entries(ALL_TSX_SOURCES);
+
+  it('has 0 occurrences of forbidden text-pretty or text-balance utilities across src/**/*.tsx', () => {
+    expect(tsxEntries.length).toBeGreaterThan(20);
+    const violations: string[] = [];
+    for (const [file, content] of tsxEntries) {
+      if (/\btext-(pretty|balance)\b/.test(content)) {
+        violations.push(file);
+      }
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it('uses high-contrast dark text (not text-white) on bg-amber-500 buttons and pills', () => {
+    const violations: string[] = [];
+    for (const [file, content] of tsxEntries) {
+      const lines = content.split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        if (line.includes('bg-amber-500') && /\btext-white\b/.test(line)) {
+          violations.push(`${file}:${idx + 1}`);
+        }
+      });
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it('keeps all Boss Questions within Rule 1 single-line copy budgets (scenario <= 85, question <= 55, explanation <= 85)', () => {
+    const allBossQuestions = [
+      ...MODULE_1_BOSS_QUESTIONS,
+      ...MODULE_2_BOSS_QUESTIONS,
+      ...MODULE_3_BOSS_QUESTIONS,
+      ...MODULE_4_BOSS_QUESTIONS,
+    ];
+
+    const violations: string[] = [];
+    for (const q of allBossQuestions) {
+      if (q.scenarioTh.length > 85) {
+        violations.push(`${q.id} scenarioTh too long (${q.scenarioTh.length} > 85)`);
+      }
+      if (q.questionTh.length > 55) {
+        violations.push(`${q.id} questionTh too long (${q.questionTh.length} > 55)`);
+      }
+      if (q.explanationTh.length > 85) {
+        violations.push(`${q.id} explanationTh too long (${q.explanationTh.length} > 85)`);
+      }
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it('uses ServiceChipList arrays instead of middot-separated strings for service/example lists in modules', () => {
+    const moduleEntries = tsxEntries.filter(([file]) => file.includes('/modules/'));
+    expect(moduleEntries.length).toBeGreaterThan(15);
+    const violations: string[] = [];
+    for (const [file, content] of moduleEntries) {
+      if (/\b(examples|services|channel):\s*'[^']*·[^']*'/.test(content)) {
+        violations.push(file);
+      }
+    }
+    expect(violations).toEqual([]);
   });
 });

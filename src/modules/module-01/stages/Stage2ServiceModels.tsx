@@ -3,6 +3,7 @@ import { CheckCircle2, Layers, ShieldCheck, User } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
 import { ServiceModelIcon } from '../../../components/illustrations/CloudVectors';
+import { LabelBlock, ServiceChipList } from '../../../components/ui/TextBlocks';
 
 type ServiceModelKey = 'onprem' | 'iaas' | 'paas' | 'saas';
 
@@ -23,36 +24,36 @@ const MODEL_CONFIG: Record<
     youManageCount: number;
     tagline: string;
     analogy: string;
-    examples: string;
+    examples: readonly string[];
   }
 > = {
   onprem: {
     name: 'On-Premises',
     youManageCount: 7,
-    tagline: 'คุณดูแลเองทุกชั้น 100% ตั้งแต่สายไฟยันตัวแอป',
-    analogy: 'สร้างบ้านเองตั้งแต่ซื้อที่ดิน ก่ออิฐ ต่อท่อน้ำ ทำเองหมด',
-    examples: 'Datacenter ของบริษัทหรือมหาวิทยาลัย',
+    tagline: 'ดูแลเอง 100%',
+    analogy: 'สร้างบ้านเองตั้งแต่ซื้อที่ดิน\nก่ออิฐ ต่อท่อน้ำ ทำเองหมด',
+    examples: ['Datacenter ของบริษัท', 'ห้อง Server มหาวิทยาลัย'],
   },
   iaas: {
     name: 'IaaS',
     youManageCount: 4,
-    tagline: 'ยืดหยุ่นสูงสุด AWS ดูแลเครื่องจริงให้ คุณเลือก OS และลงโปรแกรมเอง',
-    analogy: 'เช่าห้องเปล่าพร้อมน้ำไฟ จัดเฟอร์นิเจอร์และดูแลภายในเอง',
-    examples: 'Amazon EC2 · Amazon VPC · Amazon EBS',
+    tagline: 'ยืดหยุ่นสูงสุด AWS ดูแลเครื่องจริงให้\nคุณเลือก OS และลงโปรแกรมเอง',
+    analogy: 'เช่าห้องเปล่าพร้อมน้ำไฟ\nจัดเฟอร์นิเจอร์และดูแลภายในเอง',
+    examples: ['Amazon EC2', 'Amazon VPC', 'Amazon EBS'],
   },
   paas: {
     name: 'PaaS',
     youManageCount: 2,
-    tagline: 'ไม่ต้องยุ่งกับ OS หรือฮาร์ดแวร์ โฟกัสแค่เขียนโค้ดและ Data ของคุณ',
-    analogy: 'เช่าคอนโดพร้อมเฟอร์นิเจอร์และส่วนกลาง หิ้วกระเป๋าเข้าอยู่ได้เลย',
-    examples: 'AWS Elastic Beanstalk · Heroku',
+    tagline: 'ไม่ต้องยุ่งกับ OS หรือฮาร์ดแวร์\nโฟกัสแค่เขียนโค้ดและ Data ของคุณ',
+    analogy: 'เช่าคอนโดพร้อมเฟอร์นิเจอร์\nหิ้วกระเป๋าเข้าอยู่ได้เลย',
+    examples: ['AWS Elastic Beanstalk', 'Heroku'],
   },
   saas: {
     name: 'SaaS',
     youManageCount: 0,
-    tagline: 'ซอฟต์แวร์สำเร็จรูป ล็อกอินเข้าใช้งานได้ทันที ผู้ให้บริการดูแลทุกชั้น',
-    analogy: 'ไปกินข้าวที่ร้านอาหาร นั่งโต๊ะสั่งทานได้เลยไม่ต้องล้างจาน',
-    examples: 'Gmail · Google Docs · Dropbox · Zoom',
+    tagline: 'ซอฟต์แวร์สำเร็จรูป ล็อกอินใช้ได้ทันที\nผู้ให้บริการดูแลทุกชั้นให้ครบ',
+    analogy: 'ไปกินข้าวที่ร้านอาหาร\nนั่งโต๊ะสั่งทานได้เลยไม่ต้องล้างจาน',
+    examples: ['Gmail', 'Google Docs', 'Dropbox', 'Zoom'],
   },
 };
 
@@ -121,7 +122,7 @@ export function Stage2ServiceModels({ onComplete }: StageProps) {
               onClick={() => setSelectedModel(key)}
               className={`whitespace-nowrap rounded-xl border-2 px-3 py-2 text-center text-xs font-extrabold transition-all cursor-pointer ${
                 active
-                  ? 'border-amber-500 bg-amber-500 text-white shadow-xs'
+                  ? 'border-amber-500 bg-amber-500 text-slate-950 shadow-xs'
                   : 'border-slate-200 bg-white text-slate-700 hover:border-amber-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
               }`}
             >
@@ -173,20 +174,25 @@ export function Stage2ServiceModels({ onComplete }: StageProps) {
               <Layers className="h-3.5 w-3.5" />
               {config.name}
             </div>
-            <p className="mt-3 text-sm font-bold text-slate-900 dark:text-white">
+            <p className="mt-3 whitespace-pre-line text-left text-sm font-bold leading-relaxed text-slate-900 dark:text-white">
               {config.tagline}
             </p>
-            <div className="mt-3 rounded-xl bg-white p-3 text-xs leading-relaxed text-slate-600 dark:bg-slate-900 dark:text-slate-300">
-              <strong>เทียบให้เห็นภาพ:</strong> {config.analogy}
-            </div>
+            <LabelBlock
+              label="เทียบให้เห็นภาพ"
+              tone="sky"
+              className="mt-3 rounded-xl bg-white p-3 dark:bg-slate-900"
+            >
+              {config.analogy}
+            </LabelBlock>
           </div>
 
-          <div className="mt-4 border-t border-slate-200 pt-3 text-xs dark:border-slate-700">
-            <span className="font-bold text-slate-500 dark:text-slate-400">ตัวอย่าง: </span>
-            <span className="font-semibold text-slate-800 dark:text-slate-200">
-              {config.examples}
-            </span>
-          </div>
+          <LabelBlock
+            label="ตัวอย่าง"
+            tone="slate"
+            className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-700"
+          >
+            <ServiceChipList items={config.examples} className="mt-0.5" />
+          </LabelBlock>
         </div>
       </div>
 
@@ -195,9 +201,8 @@ export function Stage2ServiceModels({ onComplete }: StageProps) {
         <div className="text-xs font-extrabold text-sky-800 dark:text-sky-300">
           มินิโจทย์ทดสอบความจำ
         </div>
-        <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
-          ทีมนักพัฒนาอยากโฟกัสแค่อัปโหลดโค้ดเว็บขึ้นไปรัน ไม่อยากอัปเดต OS หรือดูแลฮาร์ดแวร์เอง
-          <br className="hidden sm:inline" /> ควรเลือกโมเดลไหน?
+        <p className="mt-1 text-left text-sm font-bold leading-relaxed text-slate-900 dark:text-white">
+          อยากโฟกัสแค่โค้ดเว็บ ไม่อยากดูแล OS หรือฮาร์ดแวร์เอง ควรเลือกโมเดลไหน?
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {(['iaas', 'paas', 'saas'] as const).map((opt) => (

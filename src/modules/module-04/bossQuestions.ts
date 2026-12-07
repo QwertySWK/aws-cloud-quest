@@ -5,8 +5,8 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     id: 'm4-boss-1',
     sectionRef: 'Section 4.1',
     scenarioTh:
-      'บริษัทเช่าเครื่อง Amazon EC2 เพื่อรันเว็บแอปพลิเคชันและกำลังแบ่งหน้าที่ด้านความปลอดภัยระหว่างทีมของบริษัทกับ AWS',
-    questionTh: 'ตาม Shared Responsibility Model ข้อใดเป็นหน้าที่ของ AWS?',
+      'บริษัทเช่าเครื่อง Amazon EC2 รันเว็บและกำลังแบ่งหน้าที่ความปลอดภัยกับ AWS',
+    questionTh: 'ตาม Shared Responsibility ข้อใดเป็นหน้าที่ของ AWS?',
     options: [
       'การอัปเดตแพตช์ Guest OS บนเครื่อง EC2',
       'การรักษาความปลอดภัยทางกายภาพของห้อง Data Center และฮาร์ดแวร์',
@@ -15,14 +15,14 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'AWS รับผิดชอบ Security OF the Cloud ได้แก่ ความปลอดภัยทางกายภาพของ Data Center, Hardware, Network และ Hypervisor ส่วน Guest OS, IAM และข้อมูลเป็นหน้าที่ของลูกค้า',
+      'AWS ดูแล Security OF the Cloud (Data Center, Hardware) ส่วน OS และข้อมูลเป็นของเรา',
     relatedTermIds: ['shared-responsibility'],
   },
   {
     id: 'm4-boss-2',
     sectionRef: 'Section 4.2',
     scenarioTh:
-      'ฟังก์ชัน AWS Lambda ต้องเขียนข้อมูลลง Amazon DynamoDB โดยไม่ต้องการเก็บ Access Key ถาวรไว้ในตัวแปรสภาพแวดล้อม',
+      'ฟังก์ชัน AWS Lambda ต้องเขียนข้อมูลลง DynamoDB โดยไม่ฝัง Access Key ถาวร',
     questionTh: 'ควรกำหนดสิทธิ์ให้ Lambda ด้วยองค์ประกอบ IAM ใด?',
     options: [
       'สร้าง IAM User ใหม่แล้วนำ Access Key ไปใส่ในโค้ด',
@@ -32,14 +32,14 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'IAM Role มอบสิทธิ์ชั่วคราวให้กับบริการ AWS อย่าง Lambda หรือ EC2 ได้อย่างปลอดภัยโดยไม่ต้องฝัง Access Key ถาวร และยึดหลัก Least Privilege',
+      'IAM Role ให้สิทธิ์ชั่วคราวกับ Lambda หรือ EC2 ได้ปลอดภัยโดยไม่ต้องฝังคีย์ถาวร',
     relatedTermIds: ['aws-iam', 'iam-role', 'least-privilege'],
   },
   {
     id: 'm4-boss-3',
     sectionRef: 'Section 4.2',
     scenarioTh:
-      'บริษัทมีนักศึกษาฝึกงาน 5 คนที่ต้องการสิทธิ์อ่านไฟล์ S3 เหมือนกันทั้งหมด และต้องให้สิทธิ์เฉพาะเท่าที่จำเป็นต่อการทำงานเท่านั้น',
+      'นักศึกษาฝึกงาน 5 คนต้องมีสิทธิ์อ่านไฟล์ S3 เหมือนกันตามหลักสิทธิ์เท่าที่จำเป็น',
     questionTh: 'แนวทางจัดการ IAM ที่ดีที่สุดคือข้อใด?',
     options: [
       'แนบ AdministratorAccess Policy ให้ทุกคนเพื่อให้ทำงานไม่ติดขัด',
@@ -49,14 +49,14 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'ควรสร้าง IAM User แยกแต่ละคน จัดเข้า IAM Group แล้วกำหนดสิทธิ์เท่าที่จำเป็นตามหลัก Principle of Least Privilege',
+      'สร้าง IAM User แยกแต่ละคน ใส่เข้า Group เดียวกัน และให้สิทธิ์อ่านตาม Least Privilege',
     relatedTermIds: ['aws-iam', 'least-privilege'],
   },
   {
     id: 'm4-boss-4',
     sectionRef: 'Section 4.3',
     scenarioTh:
-      'คุณเพิ่งสร้างบัญชี AWS ใหม่เสร็จและต้องการป้องกันบัญชี Root User ไม่ให้ถูกแฮกได้ง่าย',
+      'คุณเพิ่งเปิดบัญชี AWS ใหม่และต้องการป้องกันบัญชี Root User ไม่ให้ถูกแฮก',
     questionTh: 'ข้อใดคือแนวทางปฏิบัติที่สำคัญที่สุดสำหรับ Root User?',
     options: [
       'เปิดใช้งาน MFA และไม่ใช้ Root User ในการทำงานประจำวัน',
@@ -66,26 +66,26 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 0,
     explanationTh:
-      'AWS แนะนำให้เปิด MFA ให้ Root User ทันทีและหยุดใช้ Root User ทำงานประจำวัน โดยเปลี่ยนไปใช้ IAM User แทน',
+      'ต้องเปิด MFA ให้ Root User ทันทีและหยุดใช้ทำงานประจำวัน โดยเปลี่ยนไปใช้ IAM User',
     relatedTermIds: ['mfa', 'aws-iam'],
   },
   {
     id: 'm4-boss-5',
     sectionRef: 'Section 4.4',
     scenarioTh:
-      'เมื่อคืนมีการลบเครื่อง EC2 สำคัญในบัญชีบริษัท หัวหน้าทีมต้องการตรวจสอบประวัติย้อนหลังว่าใครเป็นคนสั่งลบและสั่งมาจาก IP ใด',
+      'เมื่อคืนมีคนลบเครื่อง EC2 สำคัญ หัวหน้าอยากเช็กย้อนหลังว่าใครสั่งลบจาก IP ใด',
     questionTh: 'ควรเข้าไปตรวจสอบประวัติ API Audit Log ที่บริการใด?',
     options: ['AWS Shield', 'AWS CloudTrail', 'AWS Artifact', 'AWS KMS'],
     correctIndex: 1,
     explanationTh:
-      'AWS CloudTrail บันทึกประวัติการเรียก API และกิจกรรมทั้งหมดในบัญชี AWS ทำให้ตรวจสอบได้ทันทีว่าใครทำอะไรเมื่อไร',
+      'AWS CloudTrail บันทึกประวัติการเรียก API ทั้งหมด ช่วยเช็กได้ทันทีว่าใครทำอะไรเมื่อไร',
     relatedTermIds: ['aws-cloudtrail'],
   },
   {
     id: 'm4-boss-6',
     sectionRef: 'Section 4.4',
     scenarioTh:
-      'เว็บอีคอมเมิร์ซต้องการป้องกันการโจมตี 2 แบบคือ การยิง Traffic ปลอมแบบ DDoS และการเจาะระบบด้วย SQL Injection',
+      'เว็บอีคอมเมิร์ซต้องการป้องกันทั้งการยิง DDoS และการเจาะระบบด้วย SQL Injection',
     questionTh: 'คู่บริการใดของ AWS รับมือภัยคุกคามทั้งสองนี้ได้ตรงจุด?',
     options: [
       'AWS Shield สำหรับ DDoS และ AWS WAF สำหรับ SQL Injection',
@@ -95,38 +95,38 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 0,
     explanationTh:
-      'AWS Shield ป้องกันการโจมตีแบบ DDoS ส่วน AWS WAF (Web Application Firewall) ช่วยกรองการโจมตีระดับเว็บอย่าง SQL Injection และ XSS',
+      'AWS Shield ป้องกันการยิง DDoS ส่วน AWS WAF กรองการโจมตีเว็บอย่าง SQL Injection',
     relatedTermIds: ['aws-shield', 'aws-waf'],
   },
   {
     id: 'm4-boss-7',
     sectionRef: 'Section 4.5',
     scenarioTh:
-      'ทีมความปลอดภัยต้องการสร้างและหมุนเวียนกุญแจเข้ารหัส (Key Rotation) จากศูนย์กลางเพื่อปกป้องข้อมูลใน Amazon EBS และ RDS',
+      'ทีมความปลอดภัยอยากสร้างและหมุนเวียนกุญแจเข้ารหัสข้อมูลใน EBS และ RDS',
     questionTh: 'บริการใดของ AWS ที่รับผิดชอบงานด้านนี้?',
     options: ['AWS KMS', 'AWS WAF', 'AWS CloudTrail', 'AWS Config'],
     correctIndex: 0,
     explanationTh:
-      'AWS KMS (Key Management Service) ใช้สร้าง จัดการ และหมุนเวียนกุญแจเข้ารหัสสำหรับ Encryption at Rest บนบริการต่างๆ ของ AWS',
+      'AWS KMS ใช้สร้าง จัดการ และหมุนเวียนกุญแจสำหรับ Encryption at Rest บน AWS',
     relatedTermIds: ['aws-kms'],
   },
   {
     id: 'm4-boss-8',
     sectionRef: 'Section 4.6',
     scenarioTh:
-      'ฝ่ายตรวจสอบภายในต้องการให้ระบบติดตามประวัติการเปลี่ยนแปลงค่าตั้งค่าของ S3 และ Security Group อัตโนมัติ พร้อมแจ้งเตือนหากผิดกฎ Compliance',
+      'ฝ่ายตรวจสอบอยากให้จดประวัติการแก้ค่า S3 และ Security Group พร้อมเตือนถ้าผิดกฎ',
     questionTh: 'ควรเลือกใช้บริการใดของ AWS?',
     options: ['AWS Artifact', 'AWS Config', 'AWS Shield', 'AWS KMS'],
     correctIndex: 1,
     explanationTh:
-      'AWS Config บันทึกประวัติการเปลี่ยนแปลงค่าตั้งค่าทรัพยากร AWS และตรวจเช็กความสอดคล้องกับกฎ Compliance อัตโนมัติ ส่วน AWS Artifact ใช้ดาวน์โหลดเอกสารใบรับรองของ AWS',
+      'AWS Config ติดตามประวัติการตั้งค่าและตรวจกฎ Compliance ส่วน Artifact ใช้โหลดใบเซอร์',
     relatedTermIds: ['aws-config', 'aws-artifact'],
   },
   {
     id: 'm4-boss-9',
     sectionRef: 'Section 4.1',
     scenarioTh:
-      'องค์กรย้ายเว็บแอปพลิเคชันมารันบน Amazon EC2 และกำลังทำรายการแบ่งความรับผิดชอบด้านความปลอดภัยตาม Shared Responsibility Model',
+      'องค์กรรันเว็บบน EC2 และกำลังแบ่งหน้าที่ความปลอดภัยตาม Shared Responsibility',
     questionTh: 'ข้อใดเป็นความรับผิดชอบของลูกค้าโดยตรง?',
     options: [
       'การควบคุมสิทธิ์เข้า-ออกห้อง Data Center ของ AWS',
@@ -136,14 +136,14 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 2,
     explanationTh:
-      'ลูกค้าดูแล Security IN the Cloud ซึ่งรวมถึงการตั้งค่า Firewall หรือ Security Groups การอัปเดตแพตช์ Guest OS บน EC2 และการปกป้องข้อมูลของตนเอง',
+      'ลูกค้าดูแล Security IN the Cloud ทั้ง Security Groups, แพตช์ Guest OS และข้อมูลเอง',
     relatedTermIds: ['shared-responsibility'],
   },
   {
     id: 'm4-boss-10',
     sectionRef: 'Section 4.3',
     scenarioTh:
-      'ทีมความปลอดภัยต้องการบังคับให้พนักงานทุกคนกรอกรหัส OTP 6 หลักจากแอป Authenticator เพิ่มเติมนอกเหนือจากรหัสผ่านก่อนเข้า AWS Management Console',
+      'ทีมบังคับให้พนักงานกรอกรหัส OTP 6 หลักเพิ่มจากรหัสผ่านก่อนเข้า AWS Console',
     questionTh: 'มาตรการยืนยันตัวตนนี้คือข้อใด?',
     options: [
       'Multi-Factor Authentication',
@@ -153,14 +153,14 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 0,
     explanationTh:
-      'Multi-Factor Authentication หรือ MFA เพิ่มชั้นการยืนยันตัวตนอีกขั้นนอกเหนือจากรหัสผ่าน ช่วยป้องกันการเข้าถึงบัญชีแม้รหัสผ่านจะรั่วไหล',
+      'MFA เพิ่มชั้นยืนยันตัวตนด้วย OTP ช่วยกันแฮกแม้รหัสผ่านหลักจะรั่วไหลออกไป',
     relatedTermIds: ['mfa', 'aws-iam'],
   },
   {
     id: 'm4-boss-11',
     sectionRef: 'Section 4.5',
     scenarioTh:
-      'แอปธนาคารออนไลน์ต้องการป้องกันไม่ให้ข้อมูลบัญชีลูกค้าถูกดักอ่านระหว่างที่กำลังรับ-ส่งผ่านอินเทอร์เน็ตระหว่างเบราว์เซอร์กับเซิร์ฟเวอร์บน AWS',
+      'แอปธนาคารอยากป้องกันไม่ให้ข้อมูลบัญชีถูกดักอ่านระหว่างส่งผ่านเน็ตไป AWS',
     questionTh: 'ควรใช้แนวทางปกป้องข้อมูลแบบใด?',
     options: [
       'Encryption in Transit ด้วย HTTPS และ TLS',
@@ -170,14 +170,14 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 0,
     explanationTh:
-      'Encryption in Transit ด้วยโปรโตคอล HTTPS และ TLS ช่วยเข้ารหัสข้อมูลระหว่างการรับ-ส่งผ่านเครือข่าย ส่วน AWS KMS เน้นการจัดการกุญแจสำหรับ Encryption at Rest',
+      'Encryption in Transit ด้วย HTTPS/TLS เข้ารหัสข้อมูลระหว่างรับ-ส่งผ่านเครือข่าย',
     relatedTermIds: ['aws-kms', 'shared-responsibility'],
   },
   {
     id: 'm4-boss-12',
     sectionRef: 'Section 4.6',
     scenarioTh:
-      'ผู้ตรวจสอบมาตรฐานภายนอกขอเอกสารใบรับรอง ISO 27001 และรายงาน SOC 2 ของ AWS เพื่อยืนยันความปลอดภัยของโครงสร้างพื้นฐานคลาวด์',
+      'ผู้ตรวจสอบภายนอกขอใบรับรอง ISO 27001 และรายงาน SOC 2 ของ AWS ไปตรวจสอบ',
     questionTh: 'ควรเข้าไปดาวน์โหลดเอกสารเหล่านี้จากบริการใดของ AWS?',
     options: [
       'AWS Config',
@@ -187,7 +187,7 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'AWS Artifact เป็นพอร์ทัลแบบ Self-service สำหรับดาวน์โหลดเอกสารใบรับรองและรายงาน Compliance ของ AWS เช่น ISO 27001, SOC และ PCI-DSS ได้ทันที',
+      'AWS Artifact เป็นศูนย์ Self-service สำหรับโหลดใบรับรอง ISO 27001 และ SOC ได้ทันที',
     relatedTermIds: ['aws-artifact', 'aws-config'],
   },
 ];

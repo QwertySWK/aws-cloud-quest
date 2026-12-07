@@ -18,14 +18,12 @@ interface RoadmapViewProps {
   progress: UserProgress;
   onSelectModule: (moduleId: string, startAtBoss?: boolean) => void;
   onResetProgress: () => void;
-  onOpenMistakeReview?: () => void;
 }
 
 export function RoadmapView({
   progress,
   onSelectModule,
   onResetProgress,
-  onOpenMistakeReview,
 }: RoadmapViewProps) {
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
@@ -86,17 +84,6 @@ export function RoadmapView({
                     ? `เรียนต่อ Module ${nextModule.number}`
                     : `เริ่มเรียน Module ${nextModule.number}`}
               </button>
-
-              {progress.missedQuestionIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => onOpenMistakeReview?.()}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 transition-colors hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25 cursor-pointer"
-                >
-                  <RotateCcw className="h-4 w-4 text-rose-500 dark:text-rose-400" />
-                  แก้มือข้อที่พลาด ({progress.missedQuestionIds.length})
-                </button>
-              )}
 
               <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs dark:border-white/10 dark:bg-white/5">
                 <span className="font-extrabold text-amber-600 dark:text-amber-400">{progress.xp} XP</span>
@@ -289,7 +276,7 @@ export function RoadmapView({
             >
               รีเซ็ตความคืบหน้าทั้งหมด?
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-1.5 text-left text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               คะแนน XP, ด่านที่ผ่าน, สถิติด่านบอส และคำศัพท์ที่บันทึกไว้ทั้งหมดจะถูกล้างและไม่สามารถกู้คืนได้
             </p>
 
@@ -297,14 +284,14 @@ export function RoadmapView({
               <button
                 type="button"
                 onClick={() => setShowResetConfirm(false)}
-                className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+                className="whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
               >
                 ยกเลิก
               </button>
               <button
                 type="button"
                 onClick={handleConfirmReset}
-                className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 cursor-pointer"
+                className="whitespace-nowrap rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 cursor-pointer"
               >
                 ยืนยันรีเซ็ต
               </button>

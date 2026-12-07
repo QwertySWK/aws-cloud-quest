@@ -5,7 +5,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     id: 'm2-boss-1',
     sectionRef: 'Section 2.1',
     scenarioTh:
-      'บริษัทมีแอปพลิเคชันที่รันบน Amazon EC2 ตลอด 24 ชั่วโมงอย่างสม่ำเสมอเป็นเวลา 3 ปี และต้องการลดค่า Compute ให้มากที่สุดโดยไม่เสี่ยงถูกเรียกคืนเครื่องกลางคัน',
+      'บริษัทรัน EC2 ต่อเนื่อง 24 ชม. นาน 3 ปี อยากประหยัดสุดโดยไม่เสี่ยงโดนยึดเครื่อง',
     questionTh: 'ควรเลือกโมเดลคิดราคา EC2 แบบใด?',
     options: [
       'On-Demand Instances',
@@ -15,14 +15,14 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'Savings Plans หรือ Reserved Instances เหมาะกับระบบที่รันต่อเนื่อง 1–3 ปี ช่วยลดค่า Compute ได้สูงสุด ~72% โดยไม่เสี่ยงถูกเรียกคืนเครื่องเหมือน Spot Instances',
+      'Savings Plans หรือ Reserved ลดค่า Compute สูงสุด ~72% และไม่ถูกเรียกคืนเครื่อง',
     relatedTermIds: ['cost-drivers'],
   },
   {
     id: 'm2-boss-2',
     sectionRef: 'Section 2.1',
     scenarioTh:
-      'ทีมนักศึกษาอยากลองคำนวณงบประมาณรายเดือนล่วงหน้าก่อนจะไปกดสร้าง EC2 และฐานข้อมูล RDS จริงบน AWS',
+      'ทีมนักศึกษาอยากคำนวณงบรายเดือนล่วงหน้า ก่อนกดเปิด EC2 และ RDS จริง',
     questionTh: 'ควรใช้เครื่องมือใดของ AWS ในการประเมินราคาล่วงหน้า?',
     options: [
       'AWS Cost Explorer',
@@ -32,14 +32,14 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'AWS Pricing Calculator ใช้สำหรับจำลองและประเมินค่าใช้จ่ายล่วงหน้าก่อนลงมือสร้างทรัพยากรจริง',
+      'AWS Pricing Calculator ใช้จำลองและประเมินค่าใช้จ่ายล่วงหน้าก่อนสร้างจริง',
     relatedTermIds: ['aws-pricing-calculator'],
   },
   {
     id: 'm2-boss-3',
     sectionRef: 'Section 2.2',
     scenarioTh:
-      'ผู้บริหารกำลังเปรียบเทียบความคุ้มค่า 3 ปี ระหว่างการซื้อเครื่อง Server มาตั้งเองกับการย้ายขึ้น AWS โดยต้องการนับรวมค่าไฟ ค่าแอร์ ค่าเช่าพื้นที่ และค่าจ้างคนดูแลด้วย',
+      'ผู้บริหารเทียบความคุ้มค่า 3 ปี ระหว่างซื้อ Server กับ AWS โดยรวมไฟ แอร์ คนดูแล',
     questionTh: 'การวิเคราะห์ต้นทุนรวมทั้งหมดนี้เรียกว่าอะไร?',
     options: [
       'Consolidated Billing',
@@ -49,14 +49,14 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'Total Cost of Ownership หรือ TCO คือการประเมินต้นทุนทั้งหมดตลอดอายุการใช้งาน รวมถึงต้นทุนแฝงอย่างค่าไฟ แอร์ พื้นที่ และแรงงาน',
+      'TCO คือการคิดต้นทุนรวมตลอดอายุระบบ ทั้งราคาเครื่อง ค่าไฟ แอร์ พื้นที่ และคนดูแล',
     relatedTermIds: ['tco'],
   },
   {
     id: 'm2-boss-4',
     sectionRef: 'Section 2.3',
     scenarioTh:
-      'บริษัทมีบัญชี AWS แยกตามแผนกทั้งหมด 8 บัญชี และอยากรวมจ่ายเป็นใบแจ้งหนี้เดียวพร้อมรับส่วนลดปริมาณการใช้งานรวมกัน',
+      'บริษัทมีบัญชี AWS แยกตามแผนก 8 บัญชี อยากรวมจ่ายบิลเดียวพร้อมรับส่วนลดรวม',
     questionTh: 'ฟีเจอร์ใดของ AWS Organizations ที่ตอบโจทย์นี้?',
     options: [
       'Service Control Policies (SCP)',
@@ -66,14 +66,14 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'Consolidated Billing ใน AWS Organizations ช่วยรวมทุกบัญชีมาออกเป็น 1 บิลเดียว และนับปริมาณการใช้งานรวมกันเพื่อให้ได้ Volume Discount',
+      'Consolidated Billing รวมทุกบัญชีเป็นบิลเดียวและนับยอดรวมรับ Volume Discount',
     relatedTermIds: ['aws-organizations', 'consolidated-billing'],
   },
   {
     id: 'm2-boss-5',
     sectionRef: 'Section 2.3',
     scenarioTh:
-      'หัวหน้าฝ่ายไอทีต้องการตั้งกฎจากส่วนกลางเพื่อห้ามทุกบัญชีลูกในแผนก Dev เปิดใช้งานเครื่อง EC2 สเปก GPU ราคาแพง',
+      'หัวหน้าไอทีอยากตั้งกฎส่วนกลางห้ามทุกบัญชีในแผนก Dev เปิดเครื่อง GPU ราคาแพง',
     questionTh: 'ฟีเจอร์ใดของ AWS Organizations ใช้คุมสิทธิ์ระดับบัญชี?',
     options: [
       'Consolidated Billing',
@@ -83,14 +83,14 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'Service Control Policies หรือ SCP ใช้กำหนดเพดานสิทธิ์จากส่วนกลางเพื่อคุมว่าบัญชีลูกหรือ OU ไหนทำอะไรได้หรือห้ามทำอะไร',
+      'SCP ใช้กำหนดเพดานสิทธิ์จากส่วนกลาง คุมได้ว่าบัญชีลูกหรือ OU ไหนห้ามทำอะไร',
     relatedTermIds: ['scp', 'aws-organizations'],
   },
   {
     id: 'm2-boss-6',
     sectionRef: 'Section 2.4',
     scenarioTh:
-      'สตาร์ทอัพมีงบ Cloud เดือนละ $300 และต้องการให้ระบบส่งอีเมลแจ้งเตือนทันทีเมื่อยอดค่าใช้จ่ายจริงหรือยอดคาดการณ์แตะ 80% ของงบ',
+      'สตาร์ทอัพมีงบเดือนละ $300 อยากให้ส่งอีเมลเตือนทันทีเมื่อยอดใช้แตะ 80% ของงบ',
     questionTh: 'ควรตั้งค่าการแจ้งเตือนนี้ที่บริการใด?',
     options: [
       'AWS Budgets',
@@ -100,14 +100,14 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 0,
     explanationTh:
-      'AWS Budgets ออกแบบมาเพื่อตั้งเพดานงบประมาณและส่งแจ้งเตือนอัตโนมัติเมื่อยอดใช้จ่ายใกล้เกินหรือเกินงบที่กำหนด',
+      'AWS Budgets ใช้ตั้งเพดานงบประมาณและส่งแจ้งเตือนอัตโนมัติก่อนงบบานปลาย',
     relatedTermIds: ['aws-budgets', 'aws-cost-explorer'],
   },
   {
     id: 'm2-boss-7',
     sectionRef: 'Section 2.4',
     scenarioTh:
-      'ผู้จัดการฝ่ายวิศวกรรมอยากเปิดดูกราฟแนวโน้มค่าใช้จ่ายย้อนหลัง 12 เดือน เพื่อดูว่าบริการ AWS ตัวไหนที่ค่าใช้จ่ายพุ่งสูงขึ้นผิดปกติ',
+      'หัวหน้าทีมอยากดูกราฟค่าใช้จ่ายย้อนหลัง 12 เดือน เพื่อเช็กว่าบริการไหนแพงผิดปกติ',
     questionTh: 'เครื่องมือใดเหมาะที่สุดสำหรับดูกราฟวิเคราะห์ย้อนหลัง?',
     options: [
       'AWS Pricing Calculator',
@@ -117,26 +117,26 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'AWS Cost Explorer ใช้แสดงกราฟวิเคราะห์ยอดค่าใช้จ่ายย้อนหลังและคาดการณ์แนวโน้มในอนาคตได้สะดวกที่สุด',
+      'AWS Cost Explorer ใช้ดูกราฟค่าใช้จ่ายย้อนหลังและคาดการณ์แนวโน้มในอนาคต',
     relatedTermIds: ['aws-cost-explorer', 'aws-cur'],
   },
   {
     id: 'm2-boss-8',
     sectionRef: 'Section 2.5',
     scenarioTh:
-      'บริษัทอีคอมเมิร์ซรันระบบ Production สำคัญ ต้องการซัพพอร์ต 24/7 เวลาตอบกลับวิกฤตไม่เกิน 30 นาที พร้อมทีม TAM แบบแชร์ (Pooled TAMs) ในงบที่ย่อมเยากว่า Enterprise',
+      'เว็บรันระบบจริง ต้องการซัพพอร์ต 24/7 ตอบกลับ < 30 นาที พร้อมทีม Pooled TAMs',
     questionTh: 'ควรเลือก AWS Support Plan แพ็กเกจใด?',
     options: ['Developer', 'Business', 'Enterprise On-Ramp', 'Enterprise'],
     correctIndex: 2,
     explanationTh:
-      'AWS Enterprise On-Ramp ให้เวลาตอบกลับวิกฤตธุรกิจ < 30 นาที พร้อม Pooled TAMs และ Full Trusted Advisor ส่วน Enterprise จะได้ < 15 นาทีและ Dedicated TAM',
+      'Enterprise On-Ramp ตอบกลับวิกฤต < 30 นาที พร้อม Pooled TAMs ในงบที่ประหยัดกว่า',
     relatedTermIds: ['tam'],
   },
   {
     id: 'm2-boss-9',
     sectionRef: 'Section 2.1',
     scenarioTh:
-      'สตาร์ทอัพสื่อออนไลน์อัปโหลดไฟล์วิดีโอขนาด 5 TB จากออฟฟิศขึ้น Amazon S3 และสตรีมวิดีโอออกไปยังผู้ชมผ่านอินเทอร์เน็ตอีก 2 TB ต่อเดือน',
+      'เว็บสื่ออัปโหลดวิดีโอ 5 TB ขึ้น S3 และสตรีมวิดีโอออกให้ผู้ชมผ่านเน็ตอีก 2 TB',
     questionTh: 'Data Transfer แบบใดที่ทำให้เกิดค่าใช้จ่ายหลักบน AWS?',
     options: [
       'Inbound Data Transfer จากอินเทอร์เน็ตเข้าสู่ AWS',
@@ -146,14 +146,14 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'โดยทั่วไป AWS ไม่คิดค่าใช้จ่ายสำหรับข้อมูลขาเข้า Inbound Data Transfer แต่จะคิดค่าบริการจาก Outbound Data Transfer ที่ส่งออกสู่อินเทอร์เน็ตเป็นหนึ่งใน 3 Cost Drivers หลัก',
+      'Inbound เข้า AWS มักฟรี ส่วน Outbound ออกสู่เน็ตคือหนึ่งใน 3 Cost Drivers หลัก',
     relatedTermIds: ['cost-drivers'],
   },
   {
     id: 'm2-boss-10',
     sectionRef: 'Section 2.2',
     scenarioTh:
-      'ทีมไอทีเปรียบเทียบค่าซื้อเครื่อง Server ตั้งเองกับค่าเช่า AWS แล้วเห็นว่าซื้อเครื่องเองถูกกว่า เพราะคำนวณเฉพาะราคาฮาร์ดแวร์ตั้งต้นเท่านั้น',
+      'ทีมเทียบราคาซื้อ Server เองกับเช่า AWS แล้วดูเหมือนถูกกว่าเพราะนับแค่ค่าเครื่อง',
     questionTh: 'ต้นทุนแฝงใดที่ต้องรวมด้วยเพื่อให้การเทียบ TCO ครบถ้วน?',
     options: [
       'ค่าไฟ ค่าแอร์ พื้นที่ห้อง Server และค่าจ้างทีมดูแลระบบ',
@@ -163,14 +163,14 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 0,
     explanationTh:
-      'การวิเคราะห์ TCO ที่ถูกต้องต้องรวมต้นทุนแฝงของ On-Premises ทั้งหมด เช่น ค่าไฟฟ้า ระบบทำความเย็น ค่าเช่าพื้นที่ และการดูแลรักษาตลอดอายุการใช้งาน ไม่ใช่ดูแค่ราคาเครื่อง',
+      'TCO ของ On-Premises ต้องรวมค่าไฟ แอร์ พื้นที่ และค่าจ้างคนดูแลตลอดอายุเครื่อง',
     relatedTermIds: ['tco', 'capex', 'opex'],
   },
   {
     id: 'm2-boss-11',
     sectionRef: 'Section 2.4',
     scenarioTh:
-      'ฝ่ายบัญชีและทีม Data Analytics ต้องการไฟล์รายงานค่าใช้จ่ายที่ละเอียดที่สุดระดับรายชั่วโมง ส่งออกลง Amazon S3 เพื่อนำไปวิเคราะห์ต่อด้วยเครื่องมือ BI',
+      'ฝ่ายบัญชีต้องการไฟล์รายงานบิลละเอียดสุดระดับรายชม. ส่งออกลง S3 ไปทำ BI ต่อ',
     questionTh: 'ควรเปิดใช้งานเครื่องมือใดของ AWS สำหรับงานนี้?',
     options: [
       'AWS Cost Explorer',
@@ -180,19 +180,19 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 2,
     explanationTh:
-      'AWS Cost & Usage Report เป็นชุดข้อมูลค่าใช้จ่ายและการใช้งานที่ละเอียดที่สุดของ AWS สามารถส่งออกเป็นไฟล์ CSV หรือ Parquet ลง S3 เพื่อนำไปวิเคราะห์เชิงลึกได้',
+      'Cost & Usage Report ละเอียดที่สุดและส่งออกเป็น CSV/Parquet ลง S3 ได้ทันที',
     relatedTermIds: ['aws-cur', 'aws-cost-explorer'],
   },
   {
     id: 'm2-boss-12',
     sectionRef: 'Section 2.5',
     scenarioTh:
-      'บริษัทมีระบบ Production รันอยู่บน AWS และต้องการแพ็กเกจ Support ที่คุ้มค่าที่สุดโดยมีทีมช่วยเหลือ 24/7 และตอบกลับภายใน 1 ชั่วโมงเมื่อระบบ Production ล่ม',
+      'บริษัทรัน Production อยากได้ Support ที่คุ้มสุด มีทีม 24/7 และตอบกลับ < 1 ชม.',
     questionTh: 'ควรเลือก AWS Support Plan แพ็กเกจใด?',
     options: ['Basic', 'Developer', 'Business', 'Enterprise'],
     correctIndex: 2,
     explanationTh:
-      'AWS Business Support เป็นแพ็กเกจที่คุ้มค่าที่สุดที่ให้การช่วยเหลือทางเทคนิค 24/7 และเวลาตอบกลับ < 1 ชั่วโมงสำหรับเหตุระบบ Production ล่ม โดยไม่ต้องจ่ายสูงเท่า Enterprise',
+      'AWS Business Support คุ้มค่าสุดสำหรับ Production ได้ 24/7 และตอบกลับ < 1 ชม.',
     relatedTermIds: ['tam'],
   },
 ];

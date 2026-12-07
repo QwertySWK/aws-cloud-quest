@@ -87,7 +87,7 @@ export function Stage1SharedResponsibility({ onComplete }: StageProps) {
                 key={task.id}
                 className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-900"
               >
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <span className="text-left text-xs font-semibold leading-relaxed text-slate-800 dark:text-slate-200">
                   {idx + 1}. {task.text}
                 </span>
                 <div className="flex shrink-0 items-center gap-2">

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, Clock, Headphones, ShieldCheck, UserCheck, Zap } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
+import { ServiceChipList } from '../../../components/ui/TextBlocks';
 
 type PlanKey = 'basic' | 'developer' | 'business' | 'enterprise-on-ramp' | 'enterprise';
 
@@ -19,7 +20,7 @@ const SUPPORT_PLANS: Record<
     name: string;
     forWho: string;
     response: string;
-    channel: string;
+    channels: readonly string[];
     trustedAdvisor: string;
     tamType: 'none' | 'pooled' | 'dedicated';
   }
@@ -28,7 +29,7 @@ const SUPPORT_PLANS: Record<
     name: 'Basic',
     forWho: 'ฟรีสำหรับทุกบัญชี AWS ใช้เรียนรู้และทดลองทั่วไป',
     response: 'ไม่มี Technical Support',
-    channel: 'เอกสารคู่มือ · ฟอรัม · แจ้งปัญหาบิลและบัญชี',
+    channels: ['เอกสารคู่มือ', 'ฟอรัม', 'แจ้งปัญหาบิลและบัญชี'],
     trustedAdvisor: '7 Core Checks พื้นฐาน',
     tamType: 'none',
   },
@@ -36,31 +37,31 @@ const SUPPORT_PLANS: Record<
     name: 'Developer',
     forWho: 'เหมาะกับช่วงพัฒนาและทดลองระบบ Non-Production',
     response: 'ภายใน 12–24 ชม. ในเวลาทำการ',
-    channel: 'Email ติดต่อ Cloud Support Associates',
+    channels: ['Email', 'Cloud Support Associates'],
     trustedAdvisor: '7 Core Checks พื้นฐาน',
     tamType: 'none',
   },
   business: {
     name: 'Business',
     forWho: 'แพ็กเกจต่ำสุดที่แนะนำสำหรับระบบ Production จริง',
-    response: 'เร่งด่วน < 1 ชม. · ตลอด 24/7',
-    channel: 'โทรศัพท์ · แชท · อีเมล 24/7',
+    response: 'เร่งด่วน < 1 ชม. · 24/7',
+    channels: ['โทรศัพท์ 24/7', 'แชท', 'อีเมล'],
     trustedAdvisor: 'ครบทุกหัวข้อ Full Checks',
     tamType: 'none',
   },
   'enterprise-on-ramp': {
     name: 'Enterprise On-Ramp',
     forWho: 'ระบบ Production สำคัญที่ต้องการทีม TAM แบบแชร์ในงบย่อมเยากว่า Enterprise',
-    response: 'วิกฤตธุรกิจ < 30 นาที · ตลอด 24/7',
-    channel: '24/7 + ทีม Concierge + Pooled TAMs',
+    response: 'วิกฤตธุรกิจ < 30 นาที · 24/7',
+    channels: ['ซัพพอร์ต 24/7', 'ทีม Concierge', 'Pooled TAMs'],
     trustedAdvisor: 'ครบทุกหัวข้อ Full Checks',
     tamType: 'pooled',
   },
   enterprise: {
     name: 'Enterprise',
     forWho: 'ระบบ Mission-Critical ที่ห้ามล่มและต้องการที่ปรึกษาใกล้ชิด',
-    response: 'วิกฤตธุรกิจ < 15 นาที · ตลอด 24/7',
-    channel: '24/7 + ทีม Concierge + Dedicated TAM',
+    response: 'วิกฤตธุรกิจ < 15 นาที · 24/7',
+    channels: ['ซัพพอร์ต 24/7', 'ทีม Concierge', 'Dedicated TAM'],
     trustedAdvisor: 'ครบทุกหัวข้อ Full Checks',
     tamType: 'dedicated',
   },
@@ -96,7 +97,7 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
             onClick={() => setSelected(key)}
             className={`flex-1 whitespace-nowrap rounded-2xl border-2 px-3 py-2.5 text-center text-sm font-extrabold transition-all cursor-pointer ${
               selected === key
-                ? 'border-amber-500 bg-amber-500 text-white shadow-xs'
+                ? 'border-amber-500 bg-amber-500 text-slate-950 shadow-xs'
                 : 'border-slate-200 bg-white text-slate-700 hover:border-amber-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
             }`}
           >
@@ -142,14 +143,12 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
             </div>
           </div>
 
-          <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900">
+          <div className="rounded-xl bg-slate-50 p-3.5 text-left dark:bg-slate-900">
             <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">
               <Headphones className="h-3.5 w-3.5 text-sky-500" />
               ช่องทางติดต่อ
             </div>
-            <div className="mt-1 text-xs font-extrabold text-slate-900 dark:text-white">
-              {plan.channel}
-            </div>
+            <ServiceChipList items={plan.channels} className="mt-2" />
           </div>
 
           <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900">
@@ -201,7 +200,7 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
               </span>
             ) : quizChoice === 'enterprise-on-ramp' ? (
               <span className="text-rose-600 dark:text-rose-300">
-                ใกล้เคียงมาก! Enterprise On-Ramp ได้ Pooled TAMs (แบบแชร์) และตอบกลับ &lt; 30 นาที ถ้าต้องการ Dedicated TAM และ &lt; 15 นาทีต้องเลือก Enterprise
+                ใกล้เคียงมาก! Enterprise On-Ramp ได้ Pooled TAMs แบบแชร์และตอบกลับ &lt; 30 นาที ถ้าต้องการ Dedicated TAM และ &lt; 15 นาทีต้องเลือก Enterprise
               </span>
             ) : quizChoice === 'business' ? (
               <span className="text-rose-600 dark:text-rose-300">
@@ -209,7 +208,7 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
               </span>
             ) : (
               <span className="text-rose-600 dark:text-rose-300">
-                ยังไม่ใช่ครับ ลองเทียบ Business (&lt;1 ชม. ไม่มี TAM), Enterprise On-Ramp (&lt;30 นาที · Pooled TAMs) และ Enterprise (&lt;15 นาที · Dedicated TAM)
+                ยังไม่ใช่ครับ ลองเทียบ Business, Enterprise On-Ramp และ Enterprise จากตารางสเปกด้านบนอีกครั้ง
               </span>
             )}
           </div>

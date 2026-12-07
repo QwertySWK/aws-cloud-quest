@@ -252,8 +252,8 @@ export function Stage1CloudIntro({ onComplete }: StageProps) {
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[
-            'การซื้อเครื่อง Server ราคาถูกมาตั้งไว้ในห้องแอร์ของบริษัท',
-            'การเช่าใช้ทรัพยากรไอทีแบบ On-Demand ผ่านอินเทอร์เน็ตและจ่ายตามจริง',
+            'ซื้อ Server มาตั้งในห้องแอร์บริษัทเอง',
+            'เช่าทรัพยากรไอทีผ่านเน็ตแบบจ่ายตามจริง',
           ].map((opt, idx) => {
             const selected = quizChoice === idx;
             const correct = idx === 1;

@@ -10,6 +10,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { BossQuestion } from '../types/course';
+import type { SfxKind } from '../utils/sound';
 import { shuffleBossQuestions } from '../utils/scoring';
 import { GlossaryTerm } from './GlossaryTerm';
 
@@ -18,7 +19,7 @@ interface MistakeReviewModalProps {
   missedQuestionIds: string[];
   onClose: () => void;
   onClearMissed: (questionId: string) => void;
-  onSfx?: (kind: 'correct' | 'slash' | 'damage' | 'victory' | 'flip') => void;
+  onSfx?: (kind: SfxKind) => void;
 }
 
 type ModalPhase = 'loading' | 'error' | 'review' | 'done';
@@ -233,15 +234,15 @@ export function MistakeReviewModal({
           )}
 
           {phase === 'review' && current && (
-            <div key={`${current.id}-${index}`} className="animate-pop-in">
-              <div className="rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
+            <div key={`${current.id}-${index}`} className="animate-pop-in text-left">
+              <div className="rounded-2xl bg-slate-50 px-4 py-3.5 text-sm leading-relaxed text-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
                 <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                   สถานการณ์จำลอง
                 </span>
-                {current.scenarioTh}
+                <p className="whitespace-pre-line leading-relaxed">{current.scenarioTh}</p>
               </div>
 
-              <h3 className="mt-4 text-base font-extrabold leading-snug text-slate-900 sm:text-lg dark:text-white">
+              <h3 className="mt-4 text-base font-extrabold leading-relaxed text-slate-900 sm:text-[17px] dark:text-white">
                 {current.questionTh}
               </h3>
 
@@ -295,27 +296,44 @@ export function MistakeReviewModal({
 
               {isAnswered && (
                 <div
-                  className={`animate-pop-in mt-5 rounded-2xl border p-4 text-sm ${
+                  className={`animate-pop-in mt-5 rounded-2xl border p-4 text-left text-sm ${
                     isCorrect
                       ? 'border-emerald-200 bg-emerald-50/70 text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-100'
                       : 'border-rose-200 bg-rose-50/70 text-rose-950 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-100'
                   }`}
                 >
-                  <div className="font-extrabold">
-                    {isCorrect
-                      ? 'ยอดเยี่ยม! ล้างข้อที่พลาดนี้ออกจากคลังแล้ว'
-                      : 'ยังไม่ถูกนะ เก็บข้อนี้ไว้ทบทวนอีกรอบได้เลย'}
+                  <div className="flex items-center gap-2 border-b border-current/10 pb-2.5 font-extrabold">
+                    {isCorrect ? (
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <XCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                    )}
+                    <span>
+                      {isCorrect
+                        ? 'ยอดเยี่ยม! ล้างข้อที่พลาดนี้ออกจากคลังแล้ว'
+                        : 'ยังไม่ถูกนะ เก็บข้อนี้ไว้ทบทวนอีกรอบได้เลย'}
+                    </span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed sm:text-sm">
-                    {current.explanationTh}
-                  </p>
+
+                  <div className="mt-3">
+                    <div className="mb-1 text-[11px] font-extrabold tracking-wide opacity-75">
+                      เฉลยสั้นๆ
+                    </div>
+                    <p className="whitespace-pre-line text-xs leading-relaxed sm:text-sm">
+                      {current.explanationTh}
+                    </p>
+                  </div>
 
                   {current.relatedTermIds.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-semibold opacity-80">คำศัพท์ที่เกี่ยวข้อง:</span>
-                      {current.relatedTermIds.map((termId) => (
-                        <GlossaryTerm key={termId} id={termId} />
-                      ))}
+                    <div className="mt-3.5 border-t border-current/10 pt-3 text-xs">
+                      <div className="mb-1.5 text-[11px] font-extrabold opacity-75">
+                        คำศัพท์ที่เกี่ยวข้อง
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {current.relatedTermIds.map((termId) => (
+                          <GlossaryTerm key={termId} id={termId} />
+                        ))}
+                      </div>
                     </div>
                   )}
 

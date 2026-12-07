@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, Sparkles, Zap } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
+import { LabelBlock } from '../../../components/ui/TextBlocks';
 
 type DriverKey = 'compute' | 'storage' | 'transfer';
 
@@ -40,28 +41,28 @@ const COMPUTE_MODELS = [
   {
     name: 'On-Demand',
     badge: 'ยืดหยุ่นสูงสุด',
-    desc: 'จ่ายตามจริงรายวินาที/ชม. ไม่มีสัญญาผูกมัด เหมาะกับงานระยะสั้นหรือโหลดไม่แน่นอน',
+    desc: 'จ่ายตามจริงรายวินาทีไม่มีสัญญา\nเหมาะกับงานระยะสั้นหรือโหลดไม่คงที่',
     accent: 'border-sky-200 bg-sky-50/60 text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200',
   },
   {
     name: 'Savings Plans / Reserved',
     badge: 'ลดสูงสุด ~72%',
-    desc: 'ผูกสัญญา 1–3 ปี เหมาะกับระบบที่รันต่อเนื่องสม่ำเสมอและคาดการณ์การใช้งานได้',
+    desc: 'ผูกสัญญาใช้งานต่อเนื่อง 1–3 ปี\nเหมาะกับระบบที่คาดการณ์โหลดได้',
     accent: 'border-amber-200 bg-amber-50/60 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200',
   },
   {
     name: 'Spot Instances',
     badge: 'ลดสูงสุด ~90%',
-    desc: 'ใช้พลังประมวลผลส่วนเกินราคาถูกสุด แต่ AWS เรียกคืนได้ เหมาะกับงาน Batch ที่หยุดพักได้',
+    desc: 'ใช้เครื่องส่วนเกินในราคาถูกสุด\nเหมาะกับงาน Batch ที่หยุดพักได้',
     accent: 'border-emerald-200 bg-emerald-50/60 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200',
   },
 ] as const;
 
 const QUIZ_OPTIONS = [
-  'Outbound Data Transfer ส่งออกสู่อินเทอร์เน็ต',
-  'Inbound Data Transfer อัปโหลดข้อมูลจากอินเทอร์เน็ตเข้า AWS',
-  'Cross-AZ Data Transfer โอนข้อมูลข้าม AZ ใน Region เดียวกัน',
-  'Cross-Region Data Transfer โอนข้อมูลข้าม AWS Region',
+  'Outbound ส่งข้อมูลออกสู่อินเทอร์เน็ต',
+  'Inbound อัปโหลดข้อมูลเข้า AWS',
+  'Cross-AZ โอนข้าม AZ ใน Region เดียวกัน',
+  'Cross-Region โอนข้อมูลข้าม AWS Region',
 ] as const;
 
 export function Stage1PricingFundamentals({ onComplete }: StageProps) {
@@ -143,7 +144,7 @@ export function Stage1PricingFundamentals({ onComplete }: StageProps) {
             <path d="M 33 44 L 54 23 M 41 23 H 54 V 36" fill="none" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <span className="mt-2 whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">Data Transfer</span>
-          <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">ขาเข้าฟรี · ขาออก/ข้าม AZ คิดเงิน</span>
+          <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">ขาเข้าฟรี · ขาออกคิดเงิน</span>
         </button>
       </div>
 
@@ -158,12 +159,16 @@ export function Stage1PricingFundamentals({ onComplete }: StageProps) {
             {driver.subtitle}
           </span>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-2 text-left text-xs leading-relaxed text-slate-600 dark:text-slate-300">
           {driver.detailTh}
         </p>
-        <div className="mt-2.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-sky-800 dark:bg-slate-800 dark:text-sky-300">
-          💡 {driver.tipTh}
-        </div>
+        <LabelBlock
+          label="เคล็ดลับออกสอบ"
+          tone="sky"
+          className="mt-2.5 rounded-xl bg-white px-3 py-2.5 dark:bg-slate-800"
+        >
+          {driver.tipTh}
+        </LabelBlock>
       </div>
 
       {/* Compact 3-Item Compute Pricing Models Highlight */}
@@ -173,14 +178,14 @@ export function Stage1PricingFundamentals({ onComplete }: StageProps) {
         </div>
         <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
           {COMPUTE_MODELS.map((model) => (
-            <div key={model.name} className={`rounded-xl border p-3 ${model.accent}`}>
+            <div key={model.name} className={`rounded-xl border p-3 text-left ${model.accent}`}>
               <div className="flex flex-wrap items-center justify-between gap-1">
                 <span className="whitespace-nowrap text-xs font-extrabold">{model.name}</span>
                 <span className="whitespace-nowrap rounded-md bg-white/80 px-1.5 py-0.5 text-[10px] font-bold dark:bg-slate-900/70">
                   {model.badge}
                 </span>
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-1.5 whitespace-pre-line text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
                 {model.desc}
               </p>
             </div>

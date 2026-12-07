@@ -80,7 +80,7 @@ export function Stage6Compliance({ onComplete }: StageProps) {
             <Award className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
             <div>
               <div className="whitespace-nowrap text-xs font-extrabold text-slate-900 dark:text-white">{std.name}</div>
-              <div className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">{std.desc}</div>
+              <div className="mt-0.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">{std.desc}</div>
             </div>
           </div>
         ))}
@@ -114,7 +114,7 @@ export function Stage6Compliance({ onComplete }: StageProps) {
           ))}
         </div>
         {quizChoice !== null && (
-          <div className="mt-3 text-xs font-bold">
+          <div className="mt-3 text-xs font-bold leading-relaxed">
             {quizChoice === 1 ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />

@@ -8,7 +8,6 @@ import { useSound } from './hooks/useSound';
 import { Navbar } from './components/Navbar';
 import { GlossaryDrawer } from './components/GlossaryDrawer';
 import { GlossarySideCard } from './components/GlossarySideCard';
-import { MistakeReviewModal } from './components/MistakeReviewModal';
 import { RoadmapView } from './components/RoadmapView';
 import { LessonRunner } from './components/LessonRunner';
 import { COURSE_ROADMAP } from './data/roadmap';
@@ -79,7 +78,6 @@ export function App() {
   const [loadedModules, setLoadedModules] = useState<Record<string, ModuleContent>>({});
   const [loadError, setLoadError] = useState<string | null>(null);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
-  const [mistakeReviewOpen, setMistakeReviewOpen] = useState(false);
   const [focusTermId, setFocusTermId] = useState<string | null>(null);
   const [activeTermId, setActiveTermId] = useState<string | null>(null);
 
@@ -194,7 +192,6 @@ export function App() {
               })
             }
             onResetProgress={resetProgress}
-            onOpenMistakeReview={() => setMistakeReviewOpen(true)}
           />
         )}
 
@@ -208,7 +205,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => navigate({ kind: 'roadmap' })}
-                  className="mt-4 inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 cursor-pointer"
+                  className="mt-4 inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-400 cursor-pointer"
                 >
                   กลับหน้า Roadmap
                 </button>
@@ -259,14 +256,6 @@ export function App() {
             onSfx={playSfx}
           />
         )}
-
-        <MistakeReviewModal
-          isOpen={mistakeReviewOpen}
-          missedQuestionIds={progress.missedQuestionIds}
-          onClose={() => setMistakeReviewOpen(false)}
-          onClearMissed={clearMissedQuestion}
-          onSfx={playSfx}
-        />
 
         <GlossarySideCard
           termId={activeTermId}

@@ -50,7 +50,7 @@ export function Stage3EdgeLocations({ onComplete }: StageProps) {
             <button
               type="button"
               onClick={() => setUseEdge(false)}
-              className={`rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+              className={`whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 !useEdge
                   ? 'border-amber-500 bg-amber-500 text-slate-950'
                   : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
@@ -61,7 +61,7 @@ export function Stage3EdgeLocations({ onComplete }: StageProps) {
             <button
               type="button"
               onClick={() => setUseEdge(true)}
-              className={`rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+              className={`whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 useEdge
                   ? 'border-emerald-500 bg-emerald-500 text-white'
                   : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
@@ -188,7 +188,7 @@ export function Stage3EdgeLocations({ onComplete }: StageProps) {
           ))}
         </div>
         {quizChoice !== null && (
-          <div className="mt-3 text-xs font-bold">
+          <div className="mt-3 text-xs font-bold leading-relaxed">
             {quizChoice === 1 ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />

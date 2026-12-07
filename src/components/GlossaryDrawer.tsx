@@ -255,7 +255,7 @@ export function GlossaryDrawer({
         {mode === 'list' ? (
           <div className="flex-1 space-y-3 overflow-y-auto p-5">
             {filtered.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+              <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center text-sm leading-relaxed text-slate-500 dark:border-slate-700 dark:text-slate-400">
                 {filter === 'saved'
                   ? 'ยังไม่มีคำศัพท์ที่บันทึกไว้ ลองคลิกคำศัพท์สีส้มในบทเรียนแล้วกดบันทึกดูนะ'
                   : 'ไม่พบคำศัพท์ที่ค้นหา'}
@@ -299,15 +299,20 @@ export function GlossaryDrawer({
                       </button>
                     </div>
 
-                    <p className="mt-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
+                    <p className="mt-2 whitespace-pre-line text-xs font-semibold leading-relaxed text-amber-800 dark:text-amber-300">
                       {entry.shortTh}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                       {entry.explanationTh}
                     </p>
-                    <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-sky-50 p-2.5 text-xs text-sky-900 dark:bg-sky-500/10 dark:text-sky-200">
+                    <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-sky-50 p-2.5 text-left text-xs leading-relaxed text-sky-900 dark:bg-sky-500/10 dark:text-sky-200">
                       <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" />
-                      <span>{entry.analogyTh}</span>
+                      <div>
+                        <div className="mb-0.5 text-[11px] font-extrabold text-sky-700 dark:text-sky-300">
+                          เทียบให้เห็นภาพ
+                        </div>
+                        <div className="whitespace-pre-line">{entry.analogyTh}</div>
+                      </div>
                     </div>
                   </div>
                 );
@@ -318,10 +323,10 @@ export function GlossaryDrawer({
           <div className="flex flex-1 flex-col overflow-y-auto p-5">
             {sessionTotal === 0 ? (
               <div className="my-auto rounded-2xl border border-dashed border-slate-200 p-8 text-center dark:border-slate-700">
-                <p className="text-sm text-slate-600 dark:text-slate-300">
+                <p className="text-sm font-semibold leading-relaxed text-slate-600 dark:text-slate-300">
                   ยังไม่มีคำศัพท์ที่บันทึกไว้สำหรับฝึก Flashcards
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                   ลองกดบันทึกคำศัพท์ที่อยากทบทวน หรือเปลี่ยนไปฝึกจากรายการทั้งหมด
                 </p>
                 <button
@@ -458,16 +463,21 @@ export function GlossaryDrawer({
                             </button>
                           </div>
 
-                          <div className="my-3 space-y-2.5">
-                            <p className="text-sm font-bold text-amber-800 dark:text-amber-300">
+                          <div className="my-3 space-y-2.5 text-left">
+                            <p className="whitespace-pre-line text-sm font-bold leading-relaxed text-amber-800 dark:text-amber-300">
                               {currentEntry.shortTh}
                             </p>
-                            <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                            <p className="whitespace-pre-line text-xs leading-relaxed text-slate-700 dark:text-slate-200">
                               {currentEntry.explanationTh}
                             </p>
-                            <div className="flex items-start gap-2 rounded-xl bg-sky-50 p-2.5 text-xs text-sky-900 dark:bg-sky-500/10 dark:text-sky-200">
+                            <div className="flex items-start gap-2 rounded-xl bg-sky-50 p-2.5 text-xs leading-relaxed text-sky-900 dark:bg-sky-500/10 dark:text-sky-200">
                               <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" />
-                              <span>{currentEntry.analogyTh}</span>
+                              <div>
+                                <div className="mb-0.5 text-[11px] font-extrabold text-sky-700 dark:text-sky-300">
+                                  เทียบให้เห็นภาพ
+                                </div>
+                                <div className="whitespace-pre-line">{currentEntry.analogyTh}</div>
+                              </div>
                             </div>
                           </div>
 

@@ -241,10 +241,10 @@ export function LessonRunner({
       >
         <div className="mb-6 flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
           <div>
-            <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl dark:text-white">
+            <h2 className="text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl dark:text-white">
               {currentStage.titleTh}
             </h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
               {currentStage.subtitleTh}
             </p>
           </div>

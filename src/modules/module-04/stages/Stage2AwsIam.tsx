@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, FileCode2, KeyRound, ShieldAlert, User, Users, Zap } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
+import { LabelBlock } from '../../../components/ui/TextBlocks';
 
 type IamKey = 'user' | 'group' | 'role' | 'policy';
 
@@ -107,9 +108,13 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
           <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
             {item.detailTh}
           </p>
-          <div className="mt-3 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-sky-800 dark:bg-slate-800 dark:text-sky-300">
-            ใช้เมื่อ: {item.whenTh}
-          </div>
+          <LabelBlock
+            label="ใช้เมื่อ"
+            tone="sky"
+            className="mt-3 rounded-xl bg-white px-3 py-2.5 dark:bg-slate-800"
+          >
+            {item.whenTh}
+          </LabelBlock>
         </div>
 
         <div className="rounded-2xl bg-slate-900 p-4 text-slate-100 md:col-span-2 dark:border dark:border-slate-700">
@@ -150,8 +155,8 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[
-            'นำรหัสผ่านของ Root User ไปใส่ไว้ในไฟล์โค้ด',
-            'สร้าง IAM Role ที่มีสิทธิ์อ่าน S3 แล้วแนบให้เครื่อง EC2',
+            'ฝังรหัสผ่าน Root User ไว้ในโค้ดแอป',
+            'สร้าง IAM Role สิทธิ์อ่าน S3 แนบให้ EC2',
           ].map((opt, idx) => (
             <button
               key={idx}
@@ -170,10 +175,10 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
           ))}
         </div>
         {quizChoice !== null && (
-          <div className="mt-3 text-xs font-bold">
+          <div className="mt-3 text-xs font-bold leading-relaxed">
             {quizChoice === 1 ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4" />
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 ถูกต้อง! IAM Role ให้สิทธิ์ชั่วคราวกับเครื่อง EC2 โดยไม่ต้องฝัง Access Key ในโค้ดเลย
               </span>
             ) : (

@@ -120,7 +120,7 @@ export function Stage4BillingTools({ onComplete }: StageProps) {
                 key={sc.id}
                 className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-900"
               >
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <p className="text-left text-xs font-semibold leading-relaxed text-slate-800 dark:text-slate-200">
                   {idx + 1}. {sc.text}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5">

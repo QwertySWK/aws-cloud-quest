@@ -69,7 +69,7 @@ export function Navbar({
             <BookOpen className="h-3.5 w-3.5 text-amber-500" />
             <span className="hidden sm:inline">สมุดศัพท์</span>
             {savedCount > 0 && (
-              <span className="rounded-full bg-amber-500 px-1.5 text-[10px] font-bold text-white">
+              <span className="rounded-full bg-amber-500 px-1.5 text-[10px] font-extrabold text-slate-950">
                 {savedCount}
               </span>
             )}

@@ -810,10 +810,10 @@ export function BossMinigame({
         )}
       </div>
 
-      {/* Responsive 2-column Battle Grid: Boss stays anchored on the left just like Setup */}
-      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-        {/* Left: Boss Monster Arena (4 cols on lg:, same width & position as Setup) */}
-        <div className="flex lg:col-span-4">
+      {/* Responsive 2-column Battle Grid: equal baseline height before answering, Boss stays steady once Explanation expands */}
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        {/* Left: Boss Monster Arena (4 cols on lg:, stays steady height & sticky when explanation opens) */}
+        <div className="flex lg:sticky lg:top-24 lg:col-span-4 lg:h-[468px]">
           <BossMonster
             moduleNumber={moduleNumber}
             hp={bossHp}
@@ -825,10 +825,10 @@ export function BossMinigame({
           />
         </div>
 
-        {/* Right: Question Card (8 cols on lg:, wide enough for clean full Thai sentences) */}
+        {/* Right: Question Card (8 cols on lg:, matches Boss height initially then expands cleanly for explanation) */}
         <div
           key={`${current.id}-${index}`}
-          className={`animate-pop-in flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900 ${
+          className={`animate-pop-in flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7 lg:col-span-8 lg:min-h-[468px] dark:border-slate-800 dark:bg-slate-900 ${
             isWrongOrTimeout ? 'animate-shake' : ''
           }`}
         >
@@ -844,7 +844,7 @@ export function BossMinigame({
                 </span>
               )}
             </div>
-            <p className="leading-relaxed">{current.scenarioTh}</p>
+            <p className="whitespace-pre-line leading-relaxed">{current.scenarioTh}</p>
           </div>
 
           <h3 className="mt-4 text-base font-extrabold leading-relaxed text-slate-900 sm:text-[17px] dark:text-white">
@@ -902,24 +902,37 @@ export function BossMinigame({
           {/* Explanation Box */}
           {isAnswered && (
             <div
-              className={`animate-pop-in mt-5 rounded-2xl border p-4 text-sm ${
+              className={`animate-pop-in mt-5 rounded-2xl border p-4 text-left text-sm ${
                 isCorrect
                   ? 'border-emerald-200 bg-emerald-50/70 text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-100'
                   : 'border-rose-200 bg-rose-50/70 text-rose-950 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-100'
               }`}
             >
-              <div className="font-extrabold">
-                {isCorrect
-                  ? isCurrentRetry
-                    ? `แก้มือสำเร็จ! ฟันบอสคืน -${DAMAGE_PER_HIT} HP`
-                    : `โจมตีสำเร็จ! สร้างความเสียหาย -${DAMAGE_PER_HIT} HP`
-                  : timedOut
-                    ? `หมดเวลา! ${bossMeta.nameEn} โจมตีสวนกลับ เสียหัวใจ 1 ดวง`
-                    : `ยังไม่ถูก! ${bossMeta.nameEn} โจมตีสวนกลับ เสียหัวใจ 1 ดวง`}
+              <div className="flex items-center gap-2 border-b border-current/10 pb-2.5 font-extrabold">
+                {isCorrect ? (
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <XCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                )}
+                <span>
+                  {isCorrect
+                    ? isCurrentRetry
+                      ? `แก้มือสำเร็จ! ฟันบอสคืน -${DAMAGE_PER_HIT} HP`
+                      : `โจมตีสำเร็จ! สร้างความเสียหาย -${DAMAGE_PER_HIT} HP`
+                    : timedOut
+                      ? `หมดเวลา! ${bossMeta.nameEn} โจมตีสวนกลับ เสียหัวใจ 1 ดวง`
+                      : `ยังไม่ถูก! ${bossMeta.nameEn} โจมตีสวนกลับ เสียหัวใจ 1 ดวง`}
+                </span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed sm:text-sm">
-                {current.explanationTh}
-              </p>
+
+              <div className="mt-3">
+                <div className="mb-1 text-[11px] font-extrabold tracking-wide opacity-75">
+                  เฉลยสั้นๆ
+                </div>
+                <p className="whitespace-pre-line text-xs leading-relaxed sm:text-sm">
+                  {current.explanationTh}
+                </p>
+              </div>
 
               {retryTriggeredForNext && (
                 <div className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3 py-1.5 text-xs font-extrabold text-white">
@@ -929,11 +942,15 @@ export function BossMinigame({
               )}
 
               {current.relatedTermIds.length > 0 && (
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="font-semibold opacity-80">คำศัพท์ที่เกี่ยวข้อง:</span>
-                  {current.relatedTermIds.map((termId) => (
-                    <GlossaryTerm key={termId} id={termId} />
-                  ))}
+                <div className="mt-3.5 border-t border-current/10 pt-3 text-xs">
+                  <div className="mb-1.5 text-[11px] font-extrabold opacity-75">
+                    คำศัพท์ที่เกี่ยวข้อง
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {current.relatedTermIds.map((termId) => (
+                      <GlossaryTerm key={termId} id={termId} />
+                    ))}
+                  </div>
                 </div>
               )}
 

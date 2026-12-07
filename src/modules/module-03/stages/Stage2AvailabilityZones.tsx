@@ -225,8 +225,8 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[
-            'วาง Server ทั้งหมดรวมกันไว้ใน Availability Zone เดียวเพื่อประหยัด',
-            'กระจายแอปพลิเคชันไว้อย่างน้อย 2 Availability Zones ภายใน Region เดียวกัน',
+            'วาง Server ทั้งหมดไว้ใน AZ เดียว',
+            'กระจายแอปอย่างน้อย 2 AZs ใน Region เดียว',
           ].map((opt, idx) => (
             <button
               key={idx}
@@ -245,10 +245,10 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
           ))}
         </div>
         {quizChoice !== null && (
-          <div className="mt-3 text-xs font-bold">
+          <div className="mt-3 text-xs font-bold leading-relaxed">
             {quizChoice === 1 ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4" />
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 ถูกต้อง! การกระจายแบบ Multi-AZ ป้องกันความเสียหายหาก Data Center ใดไฟดับหรือล่ม
               </span>
             ) : (

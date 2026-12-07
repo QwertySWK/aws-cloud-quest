@@ -10,19 +10,19 @@ const DEFENSES: { key: DefenseKey; name: string; icon: typeof Shield; descTh: st
     key: 'cloudtrail',
     name: 'AWS CloudTrail',
     icon: FileSearch,
-    descTh: 'บันทึกประวัติการเรียก API ทั้งหมด เช็กได้ทันทีว่าใครลบหรือแก้ค่าอะไรเมื่อไร',
+    descTh: 'บันทึกประวัติการเรียก API ทั้งหมด\nเช็กได้ทันทีว่าใครทำอะไรเมื่อไร',
   },
   {
     key: 'shield',
     name: 'AWS Shield',
     icon: Shield,
-    descTh: 'ป้องกันการโจมตี DDoS โดย Shield Standard เปิดฟรีอัตโนมัติให้ทุกบัญชี AWS',
+    descTh: 'ป้องกันการโจมตีแบบ DDoS\nเปิดฟรีอัตโนมัติให้ทุกบัญชี AWS',
   },
   {
     key: 'waf',
     name: 'AWS WAF',
     icon: Flame,
-    descTh: 'ไฟร์วอลล์สำหรับเว็บ บล็อกคำขออันตรายอย่าง SQL Injection และ XSS',
+    descTh: 'ไฟร์วอลล์สำหรับเว็บแอปพลิเคชัน\nบล็อก SQL Injection และ XSS',
   },
 ];
 
@@ -70,7 +70,7 @@ export function Stage4SecuringAccounts({ onComplete }: StageProps) {
               <h3 className="mt-2.5 whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">
                 {item.name}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-1 whitespace-pre-line text-left text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                 {item.descTh}
               </p>
             </div>
@@ -92,7 +92,7 @@ export function Stage4SecuringAccounts({ onComplete }: StageProps) {
                 key={sc.id}
                 className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-900"
               >
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <p className="text-left text-xs font-semibold leading-relaxed text-slate-800 dark:text-slate-200">
                   {idx + 1}. {sc.text}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-2">

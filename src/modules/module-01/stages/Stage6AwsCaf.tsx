@@ -19,7 +19,7 @@ const CAF_PERSPECTIVES: CafPerspective[] = [
     name: 'Business',
     group: 'business',
     roleTh: 'ผู้บริหาร · ฝ่ายการเงิน CFO',
-    focusTh: 'วางกลยุทธ์ให้การขึ้น Cloud สร้างคุณค่าทางธุรกิจและคุ้มค่าการลงทุน',
+    focusTh: 'วางกลยุทธ์ให้การขึ้น Cloud\nสร้างคุณค่าทางธุรกิจและคุ้มค่าการลงทุน',
     startAngle: -150,
     endAngle: -90,
   },
@@ -28,7 +28,7 @@ const CAF_PERSPECTIVES: CafPerspective[] = [
     name: 'People',
     group: 'business',
     roleTh: 'ฝ่ายบุคคล HR · หัวหน้าทีม',
-    focusTh: 'อบรมทักษะ Cloud ให้พนักงานและปรับวัฒนธรรมการทำงานในองค์กร',
+    focusTh: 'พัฒนาทักษะ Cloud ให้พนักงาน\nและปรับวัฒนธรรมการทำงานในองค์กร',
     startAngle: 150,
     endAngle: 210,
   },
@@ -37,7 +37,7 @@ const CAF_PERSPECTIVES: CafPerspective[] = [
     name: 'Governance',
     group: 'business',
     roleTh: 'ทีมคุมงบ · ผู้จัดการโครงการ PMO',
-    focusTh: 'กำกับดูแลงบประมาณ การบริหารความเสี่ยง และจัดลำดับความสำคัญโปรเจกต์',
+    focusTh: 'กำกับดูแลงบประมาณ บริหารความเสี่ยง\nและจัดลำดับความสำคัญของโปรเจกต์',
     startAngle: 90,
     endAngle: 150,
   },
@@ -46,7 +46,7 @@ const CAF_PERSPECTIVES: CafPerspective[] = [
     name: 'Platform',
     group: 'technical',
     roleTh: 'CTO · Solutions Architect',
-    focusTh: 'ออกแบบสถาปัตยกรรมระบบและโครงสร้างพื้นฐานบน Cloud ให้รองรับงานจริง',
+    focusTh: 'ออกแบบสถาปัตยกรรมและโครงสร้างระบบ\nบน Cloud ให้รองรับการใช้งานจริง',
     startAngle: -90,
     endAngle: -30,
   },
@@ -55,7 +55,7 @@ const CAF_PERSPECTIVES: CafPerspective[] = [
     name: 'Security',
     group: 'technical',
     roleTh: 'CISO · ทีม Cybersecurity',
-    focusTh: 'วางระบบความปลอดภัย การควบคุมสิทธิ์ และป้องกันข้อมูลรั่วไหล',
+    focusTh: 'วางระบบความปลอดภัย ควบคุมสิทธิ์\nและป้องกันข้อมูลรั่วไหลทั่วทั้งระบบ',
     startAngle: -30,
     endAngle: 30,
   },
@@ -64,7 +64,7 @@ const CAF_PERSPECTIVES: CafPerspective[] = [
     name: 'Operations',
     group: 'technical',
     roleTh: 'ทีม IT Ops · SysAdmin',
-    focusTh: 'ดูแลระบบที่รันอยู่ทุกวัน เฝ้าระวัง แบ็กอัป และกู้คืนระบบเมื่อเกิดเหตุขัดข้อง',
+    focusTh: 'ดูแลระบบที่รันอยู่ทุกวัน คอยเฝ้าระวัง\nแบ็กอัป และกู้คืนเมื่อเกิดเหตุขัดข้อง',
     startAngle: 30,
     endAngle: 90,
   },
@@ -223,7 +223,7 @@ export function Stage6AwsCaf({ onComplete }: StageProps) {
           <p className="mt-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
             {selected.roleTh}
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+          <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-200">
             {selected.focusTh}
           </p>
         </div>

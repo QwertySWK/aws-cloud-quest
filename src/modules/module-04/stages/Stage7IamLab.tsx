@@ -292,7 +292,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
               ) : (
                 <Circle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
               )}
-              <span className="leading-snug">{m.text}</span>
+              <span className="leading-relaxed">{m.text}</span>
             </li>
           ))}
         </ul>
@@ -584,7 +584,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                                       <div className="font-mono text-[11px] font-bold text-slate-900 dark:text-white">
                                         {pol.id}
                                       </div>
-                                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                                      <div className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                                         {pol.descTh}
                                       </div>
                                     </div>

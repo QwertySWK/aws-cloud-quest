@@ -31,9 +31,9 @@ export function Stage3AwsOrganizations({ onComplete }: StageProps) {
           <button
             type="button"
             onClick={() => setScpEnabled((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
               scpEnabled
-                ? 'border-amber-500 bg-amber-500 text-white'
+                ? 'border-amber-500 bg-amber-500 text-slate-950'
                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
             }`}
           >
@@ -144,8 +144,8 @@ export function Stage3AwsOrganizations({ onComplete }: StageProps) {
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[
-            'ทำให้ทุกบัญชีไม่ต้องจ่ายค่า Data Transfer ขาออกเลย',
-            'รวมปริมาณการใช้งานของทุกบัญชีเข้าด้วยกันเพื่อให้ได้ Volume Discount ถูกลง',
+            'ยกเว้นค่า Data Transfer ขาออกให้ทุกบัญชี',
+            'รวมยอดใช้ทุกบัญชีเพื่อรับ Volume Discount',
           ].map((opt, idx) => (
             <button
               key={idx}
@@ -164,10 +164,10 @@ export function Stage3AwsOrganizations({ onComplete }: StageProps) {
           ))}
         </div>
         {quizChoice !== null && (
-          <div className="mt-3 text-xs font-bold">
+          <div className="mt-3 text-xs font-bold leading-relaxed">
             {quizChoice === 1 ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4" />
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 แม่นมาก! รวมยอดใช้งานหลายบัญชีเข้าด้วยกัน ช่วยให้แตะขั้นบันไดส่วนลด Volume Discount ได้เร็วขึ้น
               </span>
             ) : (

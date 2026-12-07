@@ -111,7 +111,7 @@ export function Stage3SecuringNewAccount({ onComplete }: StageProps) {
                   <div className="text-xs font-extrabold text-slate-900 dark:text-white">
                     {step.title}
                   </div>
-                  <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+                  <div className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     {step.desc}
                   </div>
                 </div>

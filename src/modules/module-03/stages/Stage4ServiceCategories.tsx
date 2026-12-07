@@ -9,56 +9,57 @@ import {
   Network,
 } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
+import { ServiceChipList } from '../../../components/ui/TextBlocks';
 
 type CatKey = 'compute' | 'storage' | 'database' | 'networking' | 'security' | 'management';
 
 const CATEGORIES: {
   key: CatKey;
   name: string;
-  examples: string;
+  examples: readonly string[];
   descTh: string;
   icon: typeof Cpu;
 }[] = [
   {
     key: 'compute',
     name: 'Compute',
-    examples: 'EC2 · Lambda · ECS',
+    examples: ['EC2', 'Lambda', 'ECS'],
     descTh: 'พลังประมวลผลและรันโค้ดแอปพลิเคชัน',
     icon: Cpu,
   },
   {
     key: 'storage',
     name: 'Storage',
-    examples: 'S3 · EBS · EFS',
-    descTh: 'จัดเก็บไฟล์ รูปภาพ วิดีโอ และฮาร์ดดิสก์เสมือน',
+    examples: ['S3', 'EBS', 'EFS'],
+    descTh: 'เก็บไฟล์ รูปภาพ วิดีโอ และดิสก์เสมือน',
     icon: HardDrive,
   },
   {
     key: 'database',
     name: 'Database',
-    examples: 'RDS · DynamoDB · Aurora',
+    examples: ['RDS', 'DynamoDB', 'Aurora'],
     descTh: 'ฐานข้อมูลแบบตาราง SQL และ NoSQL',
     icon: Database,
   },
   {
     key: 'networking',
     name: 'Networking',
-    examples: 'VPC · CloudFront · Route 53',
-    descTh: 'เครือข่ายส่วนตัว DNS และกระจายไฟล์ทั่วโลก',
+    examples: ['VPC', 'CloudFront', 'Route 53'],
+    descTh: 'เครือข่ายส่วนตัว DNS และกระจายไฟล์',
     icon: Network,
   },
   {
     key: 'security',
     name: 'Security',
-    examples: 'IAM · KMS · Shield',
-    descTh: 'จัดการสิทธิ์ผู้ใช้ เข้ารหัสข้อมูล และป้องกันการโจมตี',
+    examples: ['IAM', 'KMS', 'Shield'],
+    descTh: 'คุมสิทธิ์ เข้ารหัส และป้องกันการโจมตี',
     icon: Lock,
   },
   {
     key: 'management',
     name: 'Management',
-    examples: 'CloudWatch · CloudTrail',
-    descTh: 'เฝ้าระวังระบบ เก็บบันทึกการทำงาน และคุมงบ',
+    examples: ['CloudWatch', 'CloudTrail'],
+    descTh: 'เฝ้าระวัง บันทึกกิจกรรม และคุมงบ',
     icon: Activity,
   },
 ];
@@ -98,20 +99,20 @@ export function Stage4ServiceCategories({ onComplete }: StageProps) {
           return (
             <div
               key={cat.key}
-              className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800/40"
+              className="rounded-2xl border border-slate-200 bg-white p-4 text-left dark:border-slate-700 dark:bg-slate-800/40"
             >
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300">
                   <Icon className="h-4 w-4" />
                 </div>
-                <div>
-                  <h3 className="whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">{cat.name}</h3>
-                  <div className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
-                    {cat.examples}
-                  </div>
-                </div>
+                <h3 className="whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">
+                  {cat.name}
+                </h3>
               </div>
-              <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">{cat.descTh}</p>
+              <ServiceChipList items={cat.examples} tone="amber" className="mt-2.5" />
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                {cat.descTh}
+              </p>
             </div>
           );
         })}
@@ -131,7 +132,7 @@ export function Stage4ServiceCategories({ onComplete }: StageProps) {
                 key={task.id}
                 className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-900"
               >
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <p className="text-left text-xs font-semibold leading-relaxed text-slate-800 dark:text-slate-200">
                   {idx + 1}. {task.text}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5">

@@ -312,7 +312,7 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
         </div>
 
         {/* 4 Factors Live Readout */}
-        <div key={selected} className="animate-pop-in mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div key={selected} className="animate-pop-in mt-4 grid gap-2.5 text-left sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
             <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">1. Latency โดยประมาณจากไทย</div>
             <div className="mt-1 text-base font-extrabold text-amber-600 dark:text-amber-400">
@@ -321,19 +321,19 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
           </div>
           <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
             <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">2. Compliance</div>
-            <div className="mt-1 text-xs font-bold text-slate-800 dark:text-slate-200">
+            <div className="mt-1 text-xs font-bold leading-relaxed text-slate-800 dark:text-slate-200">
               {region.complianceTh}
             </div>
           </div>
           <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
             <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">3. Services</div>
-            <div className="mt-1 text-xs font-bold text-slate-800 dark:text-slate-200">
+            <div className="mt-1 text-xs font-bold leading-relaxed text-slate-800 dark:text-slate-200">
               {region.servicesTh}
             </div>
           </div>
           <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
             <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">4. Pricing</div>
-            <div className="mt-1 text-xs font-bold text-slate-800 dark:text-slate-200">
+            <div className="mt-1 text-xs font-bold leading-relaxed text-slate-800 dark:text-slate-200">
               {region.priceTh}
             </div>
           </div>
@@ -373,15 +373,15 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
           ))}
         </div>
         {quizChoice !== null && (
-          <div className="mt-3 text-xs font-bold">
+          <div className="mt-3 text-xs font-bold leading-relaxed">
             {quizChoice === 0 ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4" />
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 เป๊ะเลย! กฎหมายเก็บข้อมูล Compliance มักเป็นปัจจัยแรกสุดในการเลือก AWS Region
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-300">
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-4 w-4 shrink-0" />
                 ระวังนะ! แม้ Region อื่นจะถูกกว่า แต่ถ้ากฎหมายกำหนด ต้องยึด Compliance ก่อนเสมอ
               </span>
             )}
