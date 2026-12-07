@@ -11,8 +11,10 @@ import { MODULE_4_BOSS_QUESTIONS } from '../modules/module-04/bossQuestions';
 import { MODULE_4_STAGES } from '../modules/module-04';
 import {
   calculateQuestionXp,
+  DIFFICULTY_CONFIG,
   isBossPassed,
   pickBetterBossRecord,
+  selectBossQuestions,
   shuffleBossQuestions,
 } from '../utils/scoring';
 
@@ -35,7 +37,7 @@ describe('Course roadmap & Module 1 data integrity', () => {
   });
 
   it('has valid Module 1 boss questions covering Sections 1.1 to 1.4', () => {
-    expect(MODULE_1_BOSS_QUESTIONS.length).toBe(8);
+    expect(MODULE_1_BOSS_QUESTIONS.length).toBeGreaterThanOrEqual(12);
     const coveredSections = new Set<string>();
 
     for (const q of MODULE_1_BOSS_QUESTIONS) {
@@ -63,7 +65,7 @@ describe('Course roadmap & Module 1 data integrity', () => {
   it('has valid Module 2 stages and boss questions covering Sections 2.1 to 2.5', () => {
     expect(COURSE_ROADMAP[1].status).toBe('available');
     expect(MODULE_2_STAGES).toHaveLength(COURSE_ROADMAP[1].stageCount);
-    expect(MODULE_2_BOSS_QUESTIONS.length).toBe(8);
+    expect(MODULE_2_BOSS_QUESTIONS.length).toBeGreaterThanOrEqual(12);
 
     const coveredSections = new Set<string>();
     for (const q of MODULE_2_BOSS_QUESTIONS) {
@@ -87,7 +89,7 @@ describe('Course roadmap & Module 1 data integrity', () => {
   it('has valid Module 3 stages and boss questions covering Sections 3.1 and 3.2', () => {
     expect(COURSE_ROADMAP[2].status).toBe('available');
     expect(MODULE_3_STAGES).toHaveLength(COURSE_ROADMAP[2].stageCount);
-    expect(MODULE_3_BOSS_QUESTIONS.length).toBe(8);
+    expect(MODULE_3_BOSS_QUESTIONS.length).toBeGreaterThanOrEqual(12);
 
     const coveredSections = new Set<string>();
     for (const q of MODULE_3_BOSS_QUESTIONS) {
@@ -108,7 +110,7 @@ describe('Course roadmap & Module 1 data integrity', () => {
   it('has valid Module 4 stages and boss questions covering Sections 4.1 to 4.6', () => {
     expect(COURSE_ROADMAP[3].status).toBe('available');
     expect(MODULE_4_STAGES).toHaveLength(COURSE_ROADMAP[3].stageCount);
-    expect(MODULE_4_BOSS_QUESTIONS.length).toBe(8);
+    expect(MODULE_4_BOSS_QUESTIONS.length).toBeGreaterThanOrEqual(12);
 
     const coveredSections = new Set<string>();
     for (const q of MODULE_4_BOSS_QUESTIONS) {
@@ -129,6 +131,40 @@ describe('Course roadmap & Module 1 data integrity', () => {
     expect(coveredSections.has('Section 4.5')).toBe(true);
     expect(coveredSections.has('Section 4.6')).toBe(true);
   });
+
+  it('has unique stage IDs and boss question IDs across all 4 modules', () => {
+    const allStageIds = [
+      ...MODULE_1_STAGES,
+      ...MODULE_2_STAGES,
+      ...MODULE_3_STAGES,
+      ...MODULE_4_STAGES,
+    ].map((s) => s.id);
+
+    const allQuestionIds = [
+      ...MODULE_1_BOSS_QUESTIONS,
+      ...MODULE_2_BOSS_QUESTIONS,
+      ...MODULE_3_BOSS_QUESTIONS,
+      ...MODULE_4_BOSS_QUESTIONS,
+    ].map((q) => q.id);
+
+    expect(new Set(allStageIds).size).toBe(allStageIds.length);
+    expect(new Set(allQuestionIds).size).toBe(allQuestionIds.length);
+  });
+
+  it('follows the m{N}- stage ID prefix convention for all 4 modules', () => {
+    const moduleStagesByNumber = [
+      { num: 1, stages: MODULE_1_STAGES },
+      { num: 2, stages: MODULE_2_STAGES },
+      { num: 3, stages: MODULE_3_STAGES },
+      { num: 4, stages: MODULE_4_STAGES },
+    ];
+
+    for (const { num, stages } of moduleStagesByNumber) {
+      for (const stage of stages) {
+        expect(stage.id.startsWith(`m${num}-`)).toBe(true);
+      }
+    }
+  });
 });
 
 describe('Boss scoring & shuffle utilities', () => {
@@ -147,12 +183,22 @@ describe('Boss scoring & shuffle utilities', () => {
   it('keeps the better boss score record', () => {
     const prev = { score: 6, total: 8, maxCombo: 3, heartsLeft: 2, passed: true };
     const lower = { score: 5, total: 8, maxCombo: 4, heartsLeft: 1, passed: true };
+    const moreHearts = { score: 6, total: 8, maxCombo: 2, heartsLeft: 3, passed: true };
     const higherCombo = { score: 6, total: 8, maxCombo: 5, heartsLeft: 2, passed: true };
     const higherScore = { score: 8, total: 8, maxCombo: 8, heartsLeft: 3, passed: true };
 
     expect(pickBetterBossRecord(prev, lower)).toEqual(prev);
+    expect(pickBetterBossRecord(prev, moreHearts)).toEqual(moreHearts);
     expect(pickBetterBossRecord(prev, higherCombo)).toEqual(higherCombo);
     expect(pickBetterBossRecord(prev, higherScore)).toEqual(higherScore);
+  });
+
+  it('always prefers a passed boss record over a failed one even with higher combo or score', () => {
+    const passedLow = { score: 5, total: 8, maxCombo: 2, heartsLeft: 1, passed: true };
+    const failedHighCombo = { score: 6, total: 8, maxCombo: 6, heartsLeft: 0, passed: false };
+
+    expect(pickBetterBossRecord(passedLow, failedHighCombo)).toEqual(passedLow);
+    expect(pickBetterBossRecord(failedHighCombo, passedLow)).toEqual(passedLow);
   });
 
   it('shuffles boss questions and options while preserving exact correct answers', () => {
@@ -177,5 +223,63 @@ describe('Boss scoring & shuffle utilities', () => {
     const originalIds = MODULE_1_BOSS_QUESTIONS.map((q) => q.id).join(',');
     const shuffledIds = shuffled.map((q) => q.id).join(',');
     expect(shuffledIds).not.toBe(originalIds);
+  });
+
+  it('defines valid difficulty configs for easy, normal, and hard', () => {
+    expect(DIFFICULTY_CONFIG.easy).toMatchObject({
+      hearts: 5,
+      timeLimitSec: null,
+      xpMultiplier: 1,
+      labelTh: 'ง่าย',
+    });
+    expect(DIFFICULTY_CONFIG.normal).toMatchObject({
+      hearts: 3,
+      timeLimitSec: 30,
+      xpMultiplier: 1.25,
+      labelTh: 'ปกติ',
+    });
+    expect(DIFFICULTY_CONFIG.hard).toMatchObject({
+      hearts: 2,
+      timeLimitSec: 18,
+      xpMultiplier: 1.5,
+      labelTh: 'โหด',
+    });
+  });
+
+  it('selects exact requested boss question count with stratified section coverage and intact answers', () => {
+    let seed = 1337;
+    const deterministicRng = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+
+    const originalById = Object.fromEntries(
+      MODULE_1_BOSS_QUESTIONS.map((q) => [q.id, q.options[q.correctIndex]])
+    );
+    const allModule1Sections = new Set(MODULE_1_BOSS_QUESTIONS.map((q) => q.sectionRef));
+
+    const picked5 = selectBossQuestions(MODULE_1_BOSS_QUESTIONS, 5, deterministicRng);
+    expect(picked5).toHaveLength(5);
+    expect(new Set(picked5.map((q) => q.id)).size).toBe(5);
+    expect(new Set(picked5.map((q) => q.sectionRef)).size).toBe(allModule1Sections.size);
+    for (const q of picked5) {
+      expect(q.options[q.correctIndex]).toBe(originalById[q.id]);
+    }
+
+    const picked8 = selectBossQuestions(MODULE_2_BOSS_QUESTIONS, 8, deterministicRng);
+    const allModule2Sections = new Set(MODULE_2_BOSS_QUESTIONS.map((q) => q.sectionRef));
+    const originalM2ById = Object.fromEntries(
+      MODULE_2_BOSS_QUESTIONS.map((q) => [q.id, q.options[q.correctIndex]])
+    );
+    expect(picked8).toHaveLength(8);
+    expect(new Set(picked8.map((q) => q.id)).size).toBe(8);
+    expect(new Set(picked8.map((q) => q.sectionRef)).size).toBe(allModule2Sections.size);
+    for (const q of picked8) {
+      expect(q.options[q.correctIndex]).toBe(originalM2ById[q.id]);
+    }
+
+    // Requesting more than pool size clamps cleanly to pool length
+    const pickedAll = selectBossQuestions(MODULE_1_BOSS_QUESTIONS, 99, deterministicRng);
+    expect(pickedAll).toHaveLength(MODULE_1_BOSS_QUESTIONS.length);
   });
 });

@@ -1,4 +1,4 @@
-import type { StageDefinition } from '../../components/LessonRunner';
+import type { StageDefinition } from '../../types/course';
 import { Stage1PricingFundamentals } from './stages/Stage1PricingFundamentals';
 import { Stage2TcoCalculator } from './stages/Stage2TcoCalculator';
 import { Stage3AwsOrganizations } from './stages/Stage3AwsOrganizations';

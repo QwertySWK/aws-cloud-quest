@@ -33,13 +33,20 @@ export function GlossarySideCard({
   const isSaved = savedIds.includes(entry.id);
 
   return (
-    <aside
-      key={entry.id}
-      role="dialog"
-      aria-label={entry.termEn}
-      className="animate-pop-in fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-2xl backdrop-blur-md sm:inset-x-auto sm:top-24 sm:right-5 sm:bottom-auto sm:w-80 dark:border-slate-700 dark:bg-slate-900/95"
-    >
-      <div className="flex items-start justify-between gap-2">
+    <>
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className="fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[1px] 2xl:hidden"
+      />
+      <aside
+        key={entry.id}
+        role="dialog"
+        aria-label={entry.termEn}
+        className="animate-pop-in fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[82vh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-b-0 border-slate-200 bg-white/98 p-5 shadow-2xl backdrop-blur-md 2xl:inset-x-auto 2xl:top-24 2xl:right-5 2xl:bottom-auto 2xl:mx-0 2xl:max-h-[calc(100vh-7rem)] 2xl:w-80 2xl:max-w-none 2xl:rounded-2xl 2xl:border-b 2xl:p-4 dark:border-slate-700 dark:bg-slate-900/98"
+      >
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-700 2xl:hidden" />
+        <div className="flex items-start justify-between gap-2">
         <div>
           <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
             คำศัพท์ · {entry.sectionRef}
@@ -103,6 +110,7 @@ export function GlossarySideCard({
           ดูสมุดศัพท์ทั้งหมด
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

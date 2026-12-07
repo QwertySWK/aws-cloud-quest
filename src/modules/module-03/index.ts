@@ -1,4 +1,4 @@
-import type { StageDefinition } from '../../components/LessonRunner';
+import type { StageDefinition } from '../../types/course';
 import { Stage1AwsRegions } from './stages/Stage1AwsRegions';
 import { Stage2AvailabilityZones } from './stages/Stage2AvailabilityZones';
 import { Stage3EdgeLocations } from './stages/Stage3EdgeLocations';

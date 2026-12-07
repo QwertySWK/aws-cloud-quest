@@ -3,7 +3,15 @@ import { CheckCircle2, Clock, Headphones, ShieldCheck, UserCheck, Zap } from 'lu
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
 
-type PlanKey = 'basic' | 'developer' | 'business' | 'enterprise';
+type PlanKey = 'basic' | 'developer' | 'business' | 'enterprise-on-ramp' | 'enterprise';
+
+const PLAN_ORDER: PlanKey[] = [
+  'basic',
+  'developer',
+  'business',
+  'enterprise-on-ramp',
+  'enterprise',
+];
 
 const SUPPORT_PLANS: Record<
   PlanKey,
@@ -13,7 +21,7 @@ const SUPPORT_PLANS: Record<
     response: string;
     channel: string;
     trustedAdvisor: string;
-    hasTam: boolean;
+    tamType: 'none' | 'pooled' | 'dedicated';
   }
 > = {
   basic: {
@@ -22,7 +30,7 @@ const SUPPORT_PLANS: Record<
     response: 'ไม่มี Technical Support',
     channel: 'เอกสารคู่มือ · ฟอรัม · แจ้งปัญหาบิลและบัญชี',
     trustedAdvisor: '7 Core Checks พื้นฐาน',
-    hasTam: false,
+    tamType: 'none',
   },
   developer: {
     name: 'Developer',
@@ -30,7 +38,7 @@ const SUPPORT_PLANS: Record<
     response: 'ภายใน 12–24 ชม. ในเวลาทำการ',
     channel: 'Email ติดต่อ Cloud Support Associates',
     trustedAdvisor: '7 Core Checks พื้นฐาน',
-    hasTam: false,
+    tamType: 'none',
   },
   business: {
     name: 'Business',
@@ -38,7 +46,15 @@ const SUPPORT_PLANS: Record<
     response: 'เร่งด่วน < 1 ชม. · ตลอด 24/7',
     channel: 'โทรศัพท์ · แชท · อีเมล 24/7',
     trustedAdvisor: 'ครบทุกหัวข้อ Full Checks',
-    hasTam: false,
+    tamType: 'none',
+  },
+  'enterprise-on-ramp': {
+    name: 'Enterprise On-Ramp',
+    forWho: 'ระบบ Production สำคัญที่ต้องการทีม TAM แบบแชร์ในงบย่อมเยากว่า Enterprise',
+    response: 'วิกฤตธุรกิจ < 30 นาที · ตลอด 24/7',
+    channel: '24/7 + ทีม Concierge + Pooled TAMs',
+    trustedAdvisor: 'ครบทุกหัวข้อ Full Checks',
+    tamType: 'pooled',
   },
   enterprise: {
     name: 'Enterprise',
@@ -46,7 +62,7 @@ const SUPPORT_PLANS: Record<
     response: 'วิกฤตธุรกิจ < 15 นาที · ตลอด 24/7',
     channel: '24/7 + ทีม Concierge + Dedicated TAM',
     trustedAdvisor: 'ครบทุกหัวข้อ Full Checks',
-    hasTam: true,
+    tamType: 'dedicated',
   },
 };
 
@@ -66,18 +82,19 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        AWS Support Plans แบ่งเป็น 4 ระดับหลักตามความเร่งด่วนของงาน และมีผู้เชี่ยวชาญส่วนตัว{' '}
-        <GlossaryTerm id="tam">TAM</GlossaryTerm> เฉพาะในระดับ Enterprise กดเทียบแต่ละแพ็กเกจด้านล่างได้เลย
+        AWS Support Plans แบ่งเป็น 5 ระดับตามความเร่งด่วนของงาน กดเทียบแต่ละแพ็กเกจด้านล่างได้เลย
+        <br className="hidden sm:inline" /> โดยมีผู้เชี่ยวชาญ <GlossaryTerm id="tam">TAM</GlossaryTerm>{' '}
+        แบบทีมแชร์ใน Enterprise On-Ramp และแบบประจำองค์กรใน Enterprise
       </p>
 
       {/* Plan Selector */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {(Object.keys(SUPPORT_PLANS) as PlanKey[]).map((key) => (
+      <div className="flex flex-wrap gap-2">
+        {PLAN_ORDER.map((key) => (
           <button
             key={key}
             type="button"
             onClick={() => setSelected(key)}
-            className={`rounded-2xl border-2 px-3 py-2.5 text-center text-sm font-extrabold transition-all cursor-pointer ${
+            className={`flex-1 whitespace-nowrap rounded-2xl border-2 px-3 py-2.5 text-center text-sm font-extrabold transition-all cursor-pointer ${
               selected === key
                 ? 'border-amber-500 bg-amber-500 text-white shadow-xs'
                 : 'border-slate-200 bg-white text-slate-700 hover:border-amber-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
@@ -100,10 +117,16 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">{plan.forWho}</p>
           </div>
-          {plan.hasTam && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+          {plan.tamType === 'dedicated' && (
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
               <UserCheck className="h-3.5 w-3.5" />
-              มี Dedicated TAM
+              Dedicated TAM
+            </span>
+          )}
+          {plan.tamType === 'pooled' && (
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-sky-100 px-3 py-1 text-xs font-extrabold text-sky-800 dark:bg-sky-500/20 dark:text-sky-300">
+              <UserCheck className="h-3.5 w-3.5" />
+              Pooled TAMs
             </span>
           )}
         </div>
@@ -148,15 +171,16 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
           เช็กความเข้าใจก่อนลุยด่านบอส Module 2
         </div>
         <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
-          องค์กรรันระบบ Mission-Critical ต้องการเวลาตอบกลับไม่เกิน 15 นาที และต้องการ Technical Account Manager ประจำทีม ต้องเลือกแพ็กเกจใด?
+          องค์กรรันระบบ Mission-Critical ต้องการเวลาตอบกลับวิกฤตไม่เกิน 15 นาที
+          <br className="hidden sm:inline" /> พร้อม Dedicated TAM ประจำทีม ต้องเลือกแพ็กเกจใด?
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          {(['basic', 'developer', 'business', 'enterprise'] as const).map((k) => (
+          {PLAN_ORDER.map((k) => (
             <button
               key={k}
               type="button"
               onClick={() => handleQuiz(k)}
-              className={`rounded-xl border-2 px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+              className={`whitespace-nowrap rounded-xl border-2 px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 quizChoice === k
                   ? k === 'enterprise'
                     ? 'border-emerald-500 bg-emerald-500 text-white'
@@ -172,12 +196,20 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
           <div className="mt-3 text-xs font-bold">
             {quizChoice === 'enterprise' ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4" />
-                เป๊ะเลย! Enterprise Support เป็นแพ็กเกจเดียวที่ได้ทั้งตอบกลับภายใน 15 นาที และ Dedicated TAM
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                เป๊ะเลย! Enterprise เป็นแพ็กเกจเดียวที่ได้ทั้งตอบกลับวิกฤต &lt; 15 นาที และ Dedicated TAM ประจำองค์กร
+              </span>
+            ) : quizChoice === 'enterprise-on-ramp' ? (
+              <span className="text-rose-600 dark:text-rose-300">
+                ใกล้เคียงมาก! Enterprise On-Ramp ได้ Pooled TAMs (แบบแชร์) และตอบกลับ &lt; 30 นาที ถ้าต้องการ Dedicated TAM และ &lt; 15 นาทีต้องเลือก Enterprise
+              </span>
+            ) : quizChoice === 'business' ? (
+              <span className="text-rose-600 dark:text-rose-300">
+                Business ตอบกลับ &lt; 1 ชม. และยังไม่มี TAM ครับ ถ้าต้องการ Dedicated TAM และ &lt; 15 นาทีต้องเลือก Enterprise
               </span>
             ) : (
               <span className="text-rose-600 dark:text-rose-300">
-                ยังไม่ใช่ครับ ลองกดดูด้านบนว่าแพ็กเกจไหนที่มี Dedicated TAM และตอบกลับใน 15 นาที
+                ยังไม่ใช่ครับ ลองเทียบ Business (&lt;1 ชม. ไม่มี TAM), Enterprise On-Ramp (&lt;30 นาที · Pooled TAMs) และ Enterprise (&lt;15 นาที · Dedicated TAM)
               </span>
             )}
           </div>

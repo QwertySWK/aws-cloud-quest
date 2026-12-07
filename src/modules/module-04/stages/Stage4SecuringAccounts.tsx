@@ -48,8 +48,9 @@ export function Stage4SecuringAccounts({ onComplete }: StageProps) {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        นอกจากคุมสิทธิ์ด้วย IAM และ Organizations ยังมีเครื่องมือป้องกันและตรวจสอบบัญชีคือ{' '}
-        <GlossaryTerm id="aws-cloudtrail">CloudTrail</GlossaryTerm>,{' '}
+        นอกจากคุมสิทธิ์ด้วย IAM และ Organizations แล้ว AWS ยังมีเกราะป้องกันและตรวจสอบบัญชี{' '}
+        <br className="hidden sm:inline" />
+        ได้แก่ <GlossaryTerm id="aws-cloudtrail">CloudTrail</GlossaryTerm>,{' '}
         <GlossaryTerm id="aws-shield">AWS Shield</GlossaryTerm> และ{' '}
         <GlossaryTerm id="aws-waf">AWS WAF</GlossaryTerm>
       </p>
@@ -66,7 +67,7 @@ export function Stage4SecuringAccounts({ onComplete }: StageProps) {
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300">
                 <Icon className="h-4 w-4" />
               </div>
-              <h3 className="mt-2.5 text-sm font-extrabold text-slate-900 dark:text-white">
+              <h3 className="mt-2.5 whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">
                 {item.name}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">

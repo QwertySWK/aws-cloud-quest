@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react';
+
 export interface ModuleMeta {
   id: string;
   number: number;
@@ -43,6 +45,10 @@ export interface LessonStageMeta {
   titleTh: string;
   subtitleTh: string;
   xpReward: number;
+}
+
+export interface StageDefinition extends LessonStageMeta {
+  Component: ComponentType<StageProps>;
 }
 
 export interface BossScoreRecord {

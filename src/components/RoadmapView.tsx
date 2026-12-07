@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -27,9 +27,24 @@ export function RoadmapView({
 }: RoadmapViewProps) {
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
-  const module1CompletedStages = progress.completedStages.filter((id) =>
-    id.startsWith('m1-')
+  const availableModules = COURSE_ROADMAP.filter((m) => m.status === 'available');
+  const nextModule =
+    availableModules.find((m) => !progress.completedModules.includes(m.id)) ??
+    availableModules[availableModules.length - 1] ??
+    COURSE_ROADMAP[0];
+  const nextModuleCompletedStages = progress.completedStages.filter((id) =>
+    id.startsWith(`m${nextModule.number}-`)
   ).length;
+  const isNextModuleCompleted = progress.completedModules.includes(nextModule.id);
+
+  useEffect(() => {
+    if (!showResetConfirm) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setShowResetConfirm(false);
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [showResetConfirm]);
 
   const handleConfirmReset = () => {
     onResetProgress();
@@ -59,14 +74,18 @@ export function RoadmapView({
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => onSelectModule('module-01', false)}
+                onClick={() => onSelectModule(nextModule.id, false)}
                 className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 shadow-sm transition-transform hover:scale-[1.02] hover:bg-amber-400 cursor-pointer"
               >
                 <Play className="h-4 w-4 fill-current" />
-                {module1CompletedStages > 0 ? 'เรียนต่อ Module 1' : 'เริ่มเรียน Module 1'}
+                {isNextModuleCompleted
+                  ? `ทบทวน Module ${nextModule.number}`
+                  : nextModuleCompletedStages > 0
+                    ? `เรียนต่อ Module ${nextModule.number}`
+                    : `เริ่มเรียน Module ${nextModule.number}`}
               </button>
 
-              <div className="inline-flex items-center gap-3 whitespace-nowrap rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs">
+              <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs">
                 <span className="font-extrabold text-amber-400">{progress.xp} XP</span>
                 <span className="text-slate-500">·</span>
                 <span className="text-slate-300">
@@ -105,7 +124,7 @@ export function RoadmapView({
             แผนที่การเรียน 10 โมดูล
           </h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            เปิดให้เรียนและตรวจทีละโมดูล เริ่มจาก Module 1 ด้านล่าง
+            เลือกโมดูลที่ต้องการเรียนและทบทวนด้านล่าง
           </p>
         </div>
 
@@ -243,6 +262,9 @@ export function RoadmapView({
           role="dialog"
           aria-modal="true"
           aria-labelledby="reset-dialog-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowResetConfirm(false);
+          }}
         >
           <div className="animate-pop-in w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400">

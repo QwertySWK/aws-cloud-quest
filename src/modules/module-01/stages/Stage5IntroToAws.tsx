@@ -55,7 +55,7 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        AWS มีบริการหลัก 4 กลุ่ม และสั่งงานได้ 3 ช่องทางคือ{' '}
+        AWS มีบริการหลัก 4 กลุ่ม และสั่งงานได้ 3 ช่องทางหลักคือ{' '}
         <GlossaryTerm id="aws-console">Management Console</GlossaryTerm>,{' '}
         <GlossaryTerm id="aws-cli">AWS CLI</GlossaryTerm> และ{' '}
         <GlossaryTerm id="aws-sdk">SDK</GlossaryTerm>
@@ -69,7 +69,8 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
           </span>
         </div>
 
-        <svg viewBox="0 0 680 185" className="h-auto w-full" role="img" aria-label="แผนผัง 3 วิธีเชื่อมต่อกับ AWS">
+        <div className="overflow-x-auto">
+          <svg viewBox="0 0 680 185" className="h-auto w-full min-w-[540px]" role="img" aria-label="แผนผัง 3 วิธีเชื่อมต่อกับ AWS">
           {/* Left 3 Interactive Interface Nodes */}
           {(
             [
@@ -196,7 +197,8 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
               </g>
             );
           })}
-        </svg>
+          </svg>
+        </div>
 
         {/* Interface Tabs */}
         <div className="mt-4 grid grid-cols-3 gap-2">
@@ -240,7 +242,7 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
           )}
 
           {activeTab === 'cli' && (
-            <div className="rounded-2xl bg-slate-900 p-4 text-slate-100">
+            <div className="rounded-2xl bg-slate-900 p-4 text-slate-100 dark:border dark:border-slate-700">
               <div className="font-mono text-xs text-emerald-400">
                 $ aws s3 mb s3://my-student-project-bucket
               </div>
@@ -254,7 +256,7 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
           )}
 
           {activeTab === 'sdk' && (
-            <div className="rounded-2xl bg-slate-900 p-4 text-slate-100">
+            <div className="rounded-2xl bg-slate-900 p-4 text-slate-100 dark:border dark:border-slate-700">
               <pre className="overflow-x-auto font-mono text-xs text-sky-300">
 {`import boto3
 s3 = boto3.client("s3")
@@ -281,7 +283,7 @@ s3.create_bucket(Bucket="my-student-project-bucket")`}
                 <Icon className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">{cat.name}</h3>
+                <h3 className="whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">{cat.name}</h3>
                 <div className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
                   {cat.services}
                 </div>
@@ -312,7 +314,7 @@ s3.create_bucket(Bucket="my-student-project-bucket")`}
               key={btn.k}
               type="button"
               onClick={() => handleQuiz(btn.k)}
-              className={`rounded-xl border-2 px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+              className={`whitespace-nowrap rounded-xl border-2 px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 quizChoice === btn.k
                   ? btn.k === 'cli'
                     ? 'border-emerald-500 bg-emerald-500 text-white'

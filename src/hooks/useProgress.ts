@@ -1,43 +1,102 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BossScoreRecord, UserProgress } from '../types/course';
 import { pickBetterBossRecord } from '../utils/scoring';
 
 const PROGRESS_STORAGE_KEY = 'aws-quest-progress-v1';
 
-const DEFAULT_PROGRESS: UserProgress = {
-  completedStages: [],
-  completedModules: [],
-  xp: 0,
-  bestBossScores: {},
-  savedGlossaryIds: [],
-};
+function createDefaultProgress(): UserProgress {
+  return {
+    completedStages: [],
+    completedModules: [],
+    xp: 0,
+    bestBossScores: {},
+    savedGlossaryIds: [],
+  };
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    Object.prototype.toString.call(value) === '[object Object]'
+  );
+}
+
+function isValidBossRecord(value: unknown): value is BossScoreRecord {
+  if (!isPlainObject(value)) return false;
+  return (
+    typeof value.score === 'number' &&
+    Number.isFinite(value.score) &&
+    value.score >= 0 &&
+    typeof value.total === 'number' &&
+    Number.isFinite(value.total) &&
+    value.total >= 0 &&
+    typeof value.maxCombo === 'number' &&
+    Number.isFinite(value.maxCombo) &&
+    value.maxCombo >= 0 &&
+    typeof value.heartsLeft === 'number' &&
+    Number.isFinite(value.heartsLeft) &&
+    value.heartsLeft >= 0 &&
+    typeof value.passed === 'boolean'
+  );
+}
+
+function toStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === 'string');
+}
+
+function sanitizeBossScores(value: unknown): Record<string, BossScoreRecord> {
+  if (!isPlainObject(value)) return {};
+  const result: Record<string, BossScoreRecord> = {};
+  for (const [moduleId, record] of Object.entries(value)) {
+    if (isValidBossRecord(record)) {
+      result[moduleId] = record;
+    }
+  }
+  return result;
+}
 
 function loadProgress(): UserProgress {
-  if (typeof window === 'undefined') return DEFAULT_PROGRESS;
+  if (typeof window === 'undefined') return createDefaultProgress();
   try {
     const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
-    if (!raw) return DEFAULT_PROGRESS;
-    const parsed = JSON.parse(raw) as Partial<UserProgress>;
+    if (!raw) return createDefaultProgress();
+    const parsed: unknown = JSON.parse(raw);
+    if (!isPlainObject(parsed)) return createDefaultProgress();
+
+    const xp =
+      typeof parsed.xp === 'number' && Number.isFinite(parsed.xp) && parsed.xp >= 0
+        ? parsed.xp
+        : 0;
+
     return {
-      completedStages: Array.isArray(parsed.completedStages) ? parsed.completedStages : [],
-      completedModules: Array.isArray(parsed.completedModules) ? parsed.completedModules : [],
-      xp: typeof parsed.xp === 'number' ? parsed.xp : 0,
-      bestBossScores:
-        parsed.bestBossScores && typeof parsed.bestBossScores === 'object'
-          ? parsed.bestBossScores
-          : {},
-      savedGlossaryIds: Array.isArray(parsed.savedGlossaryIds) ? parsed.savedGlossaryIds : [],
+      completedStages: toStringArray(parsed.completedStages),
+      completedModules: toStringArray(parsed.completedModules),
+      xp,
+      bestBossScores: sanitizeBossScores(parsed.bestBossScores),
+      savedGlossaryIds: toStringArray(parsed.savedGlossaryIds),
     };
   } catch {
-    return DEFAULT_PROGRESS;
+    return createDefaultProgress();
   }
 }
 
 export function useProgress() {
   const [progress, setProgress] = useState<UserProgress>(loadProgress);
+  const skipNextPersistRef = useRef(false);
 
   useEffect(() => {
-    window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress));
+    if (skipNextPersistRef.current) {
+      skipNextPersistRef.current = false;
+      return;
+    }
+    try {
+      window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress));
+    } catch {
+      // Ignore storage quota or privacy-mode errors
+    }
   }, [progress]);
 
   const completeStage = useCallback((stageId: string, xpReward: number) => {
@@ -88,8 +147,13 @@ export function useProgress() {
   }, []);
 
   const resetProgress = useCallback(() => {
-    setProgress(DEFAULT_PROGRESS);
-    window.localStorage.removeItem(PROGRESS_STORAGE_KEY);
+    skipNextPersistRef.current = true;
+    setProgress(createDefaultProgress());
+    try {
+      window.localStorage.removeItem(PROGRESS_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
   }, []);
 
   return {

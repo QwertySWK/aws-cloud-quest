@@ -22,17 +22,17 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     id: 'm4-boss-2',
     sectionRef: 'Section 4.2',
     scenarioTh:
-      'นักพัฒนาต้องการให้โปรแกรมที่รันอยู่บนเครื่อง Amazon EC2 เข้าไปอ่านไฟล์จาก Amazon S3 ได้โดยไม่ต้องเก็บ Access Key ถาวรไว้ในเครื่อง',
-    questionTh: 'วิธีที่ปลอดภัยและแนะนำโดย AWS คือข้อใด?',
+      'ฟังก์ชัน AWS Lambda ต้องเขียนข้อมูลลง Amazon DynamoDB โดยไม่ต้องการเก็บ Access Key ถาวรไว้ในตัวแปรสภาพแวดล้อม',
+    questionTh: 'ควรกำหนดสิทธิ์ให้ Lambda ด้วยองค์ประกอบ IAM ใด?',
     options: [
-      'ใช้บัญชี Root User ล็อกอินค้างไว้บน EC2',
-      'สร้าง IAM Role ที่มีสิทธิ์อ่าน S3 แล้วแนบให้ EC2 Instance',
-      'เปิดถัง S3 ให้เป็น Public เพื่อให้ทุกคนอ่านได้',
-      'เขียนรหัสผ่าน IAM User ลงในไฟล์โค้ดโดยตรง',
+      'สร้าง IAM User ใหม่แล้วนำ Access Key ไปใส่ในโค้ด',
+      'สร้าง IAM Role ที่มีสิทธิ์เฉพาะตารางเป้าหมายแล้วแนบให้ Lambda',
+      'เพิ่มฟังก์ชัน Lambda เข้าไปใน IAM Group ของทีมนักพัฒนา',
+      'เปิดใช้สิทธิ์ Root User Access Key เพื่อความรวดเร็ว',
     ],
     correctIndex: 1,
     explanationTh:
-      'IAM Role มอบสิทธิ์ชั่วคราวให้กับบริการ AWS อย่าง EC2 หรือ Lambda ได้อย่างปลอดภัยโดยไม่ต้องฝัง Access Key ถาวร',
+      'IAM Role มอบสิทธิ์ชั่วคราวให้กับบริการ AWS อย่าง Lambda หรือ EC2 ได้อย่างปลอดภัยโดยไม่ต้องฝัง Access Key ถาวร และยึดหลัก Least Privilege',
     relatedTermIds: ['aws-iam', 'iam-role', 'least-privilege'],
   },
   {
@@ -42,10 +42,10 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
       'บริษัทมีนักศึกษาฝึกงาน 5 คนที่ต้องการสิทธิ์อ่านไฟล์ S3 เหมือนกันทั้งหมด และต้องให้สิทธิ์เฉพาะเท่าที่จำเป็นต่อการทำงานเท่านั้น',
     questionTh: 'แนวทางจัดการ IAM ที่ดีที่สุดคือข้อใด?',
     options: [
-      'ให้สิทธิ์ AdministratorAccess กับทุกคนเพื่อให้ทำงานสะดวก',
-      'สร้าง IAM User แยกแต่ละคน ใส่ไว้ใน IAM Group เดียวกัน และแนบ Policy สิทธิ์อ่านเท่านั้น',
-      'ให้ทุกคนใช้ Username และ Password เดียวกัน',
-      'แจก Root User ให้ทุกคนสลับกันใช้',
+      'แนบ AdministratorAccess Policy ให้ทุกคนเพื่อให้ทำงานไม่ติดขัด',
+      'สร้าง IAM User แยกแต่ละคน ใส่ใน IAM Group เดียวกัน และแนบ Policy สิทธิ์อ่านเท่านั้น',
+      'สร้าง IAM User กลาง 1 บัญชีพร้อมรหัสผ่านเดียวให้ทั้ง 5 คนใช้ร่วมกัน',
+      'ตั้งค่า Explicit Deny บนทุก Policy เพื่อให้ระบบปลอดภัยสูงสุด',
     ],
     correctIndex: 1,
     explanationTh:
@@ -61,8 +61,8 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     options: [
       'เปิดใช้งาน MFA และไม่ใช้ Root User ในการทำงานประจำวัน',
       'สร้าง Access Key ของ Root User แล้วแชร์ให้ทีม Dev ใช้งาน',
-      'ปิดการตั้งรหัสผ่านเพื่อให้เข้าใช้งานได้เร็วขึ้น',
-      'ใช้ Root User สร้างและจัดการเครื่อง EC2 ทุกวัน',
+      'เปลี่ยนชื่อบัญชี Root User เป็น IAM Group เพื่อแจกสิทธิ์ให้ทีม',
+      'ใช้ Root User สร้างและจัดการเครื่อง EC2 ทุกวันเพื่อลดจำนวนบัญชี',
     ],
     correctIndex: 0,
     explanationTh:
@@ -89,9 +89,9 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     questionTh: 'คู่บริการใดของ AWS ที่ออกแบบมารับมือภัยคุกคามทั้งสองนี้?',
     options: [
       'AWS Shield สำหรับ DDoS และ AWS WAF สำหรับ SQL Injection',
-      'AWS Artifact สำหรับ DDoS และ AWS KMS สำหรับ SQL Injection',
-      'Amazon S3 สำหรับ DDoS และ AWS Budgets สำหรับ SQL Injection',
-      'AWS Organizations สำหรับทั้งสองอย่าง',
+      'AWS WAF สำหรับ DDoS และ AWS CloudTrail สำหรับ SQL Injection',
+      'AWS KMS สำหรับ DDoS และ AWS Config สำหรับ SQL Injection',
+      'AWS Artifact สำหรับ DDoS และ AWS IAM สำหรับ SQL Injection',
     ],
     correctIndex: 0,
     explanationTh:
@@ -102,24 +102,92 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     id: 'm4-boss-7',
     sectionRef: 'Section 4.5',
     scenarioTh:
-      'องค์กรต้องการเข้ารหัสข้อมูลที่จัดเก็บอยู่ใน Amazon S3 และ Amazon RDS (Encryption at Rest) พร้อมควบคุมกุญแจเข้ารหัสจากศูนย์กลาง',
-    questionTh: 'บริการใดของ AWS ที่ใช้สร้างและจัดการกุญแจเข้ารหัสนี้?',
-    options: ['AWS KMS', 'Amazon CloudFront', 'AWS Artifact', 'AWS Shield'],
+      'ทีมความปลอดภัยต้องการสร้างและหมุนเวียนกุญแจเข้ารหัส (Key Rotation) จากศูนย์กลางเพื่อปกป้องข้อมูลใน Amazon EBS และ RDS',
+    questionTh: 'บริการใดของ AWS ที่รับผิดชอบงานด้านนี้?',
+    options: ['AWS KMS', 'AWS WAF', 'AWS CloudTrail', 'AWS Config'],
     correctIndex: 0,
     explanationTh:
-      'AWS KMS (Key Management Service) ใช้สร้าง จัดการ และควบคุมกุญแจเข้ารหัสสำหรับ Encryption at Rest บนบริการต่างๆ ของ AWS',
+      'AWS KMS (Key Management Service) ใช้สร้าง จัดการ และหมุนเวียนกุญแจเข้ารหัสสำหรับ Encryption at Rest บนบริการต่างๆ ของ AWS',
     relatedTermIds: ['aws-kms'],
   },
   {
     id: 'm4-boss-8',
     sectionRef: 'Section 4.6',
     scenarioTh:
-      'ทีมตรวจสอบภายในต้องการดาวน์โหลดรายงาน SOC และใบรับรอง ISO 27001 ของ AWS เพื่อนำไปยื่นให้หน่วยงานกำกับดูแล',
-    questionTh: 'ต้องดาวน์โหลดเอกสาร Compliance เหล่านี้จากบริการใด?',
-    options: ['AWS CloudTrail', 'AWS Artifact', 'AWS WAF', 'AWS IAM'],
+      'ฝ่ายตรวจสอบภายในต้องการให้ระบบติดตามประวัติการเปลี่ยนแปลงค่าตั้งค่าของ S3 และ Security Group อัตโนมัติ พร้อมแจ้งเตือนหากผิดกฎ Compliance',
+    questionTh: 'ควรเลือกใช้บริการใดของ AWS?',
+    options: ['AWS Artifact', 'AWS Config', 'AWS Shield', 'AWS KMS'],
     correctIndex: 1,
     explanationTh:
-      'AWS Artifact เป็นพอร์ทัลแบบ Self-service สำหรับดาวน์โหลดรายงานและใบรับรองมาตรฐาน Compliance ของ AWS เช่น ISO 27001, SOC และ PCI-DSS',
-    relatedTermIds: ['aws-artifact'],
+      'AWS Config บันทึกประวัติการเปลี่ยนแปลงค่าตั้งค่าทรัพยากร AWS และตรวจเช็กความสอดคล้องกับกฎ Compliance อัตโนมัติ ส่วน AWS Artifact ใช้ดาวน์โหลดเอกสารใบรับรองของ AWS',
+    relatedTermIds: ['aws-config', 'aws-artifact'],
+  },
+  {
+    id: 'm4-boss-9',
+    sectionRef: 'Section 4.1',
+    scenarioTh:
+      'องค์กรย้ายเว็บแอปพลิเคชันมารันบน Amazon EC2 และกำลังทำรายการแบ่งความรับผิดชอบด้านความปลอดภัยตาม Shared Responsibility Model',
+    questionTh: 'ข้อใดเป็นความรับผิดชอบของลูกค้าโดยตรง?',
+    options: [
+      'การควบคุมสิทธิ์เข้า-ออกห้อง Data Center ของ AWS',
+      'การอัปเดตแพตช์ Hypervisor และเครือข่ายหลักของ AWS',
+      'การตั้งค่า Security Groups และอัปเดตแพตช์ Guest OS บน EC2',
+      'การทำลายฮาร์ดดิสก์เก่าที่ปลดระวางในศูนย์ข้อมูล',
+    ],
+    correctIndex: 2,
+    explanationTh:
+      'ลูกค้าดูแล Security IN the Cloud ซึ่งรวมถึงการตั้งค่า Firewall หรือ Security Groups การอัปเดตแพตช์ Guest OS บน EC2 และการปกป้องข้อมูลของตนเอง',
+    relatedTermIds: ['shared-responsibility'],
+  },
+  {
+    id: 'm4-boss-10',
+    sectionRef: 'Section 4.3',
+    scenarioTh:
+      'ทีมความปลอดภัยต้องการบังคับให้พนักงานทุกคนกรอกรหัส OTP 6 หลักจากแอป Authenticator เพิ่มเติมนอกเหนือจากรหัสผ่านก่อนเข้า AWS Management Console',
+    questionTh: 'มาตรการยืนยันตัวตนนี้คือข้อใด?',
+    options: [
+      'Multi-Factor Authentication',
+      'IAM Password Policy',
+      'IAM Role Assumption',
+      'AWS Key Management Service',
+    ],
+    correctIndex: 0,
+    explanationTh:
+      'Multi-Factor Authentication หรือ MFA เพิ่มชั้นการยืนยันตัวตนอีกขั้นนอกเหนือจากรหัสผ่าน ช่วยป้องกันการเข้าถึงบัญชีแม้รหัสผ่านจะรั่วไหล',
+    relatedTermIds: ['mfa', 'aws-iam'],
+  },
+  {
+    id: 'm4-boss-11',
+    sectionRef: 'Section 4.5',
+    scenarioTh:
+      'แอปธนาคารออนไลน์ต้องการป้องกันไม่ให้ข้อมูลบัญชีลูกค้าถูกดักอ่านระหว่างที่กำลังรับ-ส่งผ่านอินเทอร์เน็ตระหว่างเบราว์เซอร์กับเซิร์ฟเวอร์บน AWS',
+    questionTh: 'ควรใช้แนวทางปกป้องข้อมูลแบบใด?',
+    options: [
+      'Encryption in Transit ด้วย HTTPS และ TLS',
+      'Encryption at Rest ด้วย AWS KMS',
+      'การเปิดบันทึกประวัติ API ด้วย AWS CloudTrail',
+      'การกำหนดสิทธิ์ด้วย IAM Group Policy',
+    ],
+    correctIndex: 0,
+    explanationTh:
+      'Encryption in Transit ด้วยโปรโตคอล HTTPS และ TLS ช่วยเข้ารหัสข้อมูลระหว่างการรับ-ส่งผ่านเครือข่าย ส่วน AWS KMS เน้นการจัดการกุญแจสำหรับ Encryption at Rest',
+    relatedTermIds: ['aws-kms', 'shared-responsibility'],
+  },
+  {
+    id: 'm4-boss-12',
+    sectionRef: 'Section 4.6',
+    scenarioTh:
+      'ผู้ตรวจสอบมาตรฐานภายนอกขอเอกสารใบรับรอง ISO 27001 และรายงาน SOC 2 ของ AWS เพื่อยืนยันความปลอดภัยของโครงสร้างพื้นฐานคลาวด์',
+    questionTh: 'ควรเข้าไปดาวน์โหลดเอกสารเหล่านี้จากบริการใดของ AWS?',
+    options: [
+      'AWS Config',
+      'AWS Artifact',
+      'AWS CloudTrail',
+      'AWS Trusted Advisor',
+    ],
+    correctIndex: 1,
+    explanationTh:
+      'AWS Artifact เป็นพอร์ทัลแบบ Self-service สำหรับดาวน์โหลดเอกสารใบรับรองและรายงาน Compliance ของ AWS เช่น ISO 27001, SOC และ PCI-DSS ได้ทันที',
+    relatedTermIds: ['aws-artifact', 'aws-config'],
   },
 ];

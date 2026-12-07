@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Cloud, ShieldCheck, User } from 'lucide-react';
+import { CheckCircle2, Cloud, Info, ShieldCheck, User } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
 
@@ -29,8 +29,9 @@ export function Stage1SharedResponsibility({ onComplete }: StageProps) {
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         หัวใจข้อสอบ Security คือ <GlossaryTerm id="shared-responsibility">Shared Responsibility Model</GlossaryTerm>{' '}
-        — <strong>AWS ดูแล Security OF the Cloud</strong> ส่วน{' '}
-        <strong>เราดูแล Security IN the Cloud</strong>
+        <br className="hidden sm:inline" />
+        <strong>AWS ดูแล Security OF the Cloud</strong> ส่วน{' '}
+        <strong>ลูกค้าดูแล Security IN the Cloud</strong>
       </p>
 
       {/* Clean Visual Split Stack */}
@@ -58,6 +59,17 @@ export function Stage1SharedResponsibility({ onComplete }: StageProps) {
             <li className="rounded-lg bg-white/90 px-3 py-2 dark:bg-slate-900">Hardware, Network & Hypervisor</li>
           </ul>
         </div>
+      </div>
+
+      {/* Managed / Abstracted Services Callout */}
+      <div className="flex items-start gap-2.5 rounded-2xl border border-indigo-200 bg-indigo-50/60 p-3.5 text-xs leading-relaxed text-indigo-950 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-100">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-300" />
+        <p>
+          <strong>Managed / Abstracted Services</strong> (เช่น S3, RDS, DynamoDB):{' '}
+          AWS ดูแลแพตช์ OS และโครงสร้างพื้นฐานให้ทั้งหมด{' '}
+          <br className="hidden sm:inline" />
+          คุณจึงโฟกัสแค่ข้อมูล การเข้ารหัส และสิทธิ์การเข้าถึง (IAM &amp; Bucket Policies)
+        </p>
       </div>
 
       {/* 4-Item Responsibility Sorter */}
@@ -89,7 +101,7 @@ export function Stage1SharedResponsibility({ onComplete }: StageProps) {
                       key={btn.k}
                       type="button"
                       onClick={() => handlePick(task.id, btn.k)}
-                      className={`rounded-lg px-3.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+                      className={`whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
                         chosen === btn.k
                           ? isRight
                             ? 'bg-emerald-500 text-white'

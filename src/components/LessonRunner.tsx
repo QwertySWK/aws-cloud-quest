@@ -1,11 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Swords } from 'lucide-react';
-import type { BossQuestion, BossScoreRecord, LessonStageMeta, StageProps } from '../types/course';
+import type { BossQuestion, BossScoreRecord, StageDefinition } from '../types/course';
 import { BossMinigame } from './BossMinigame';
 
-export interface StageDefinition extends LessonStageMeta {
-  Component: React.ComponentType<StageProps>;
-}
+export type { StageDefinition };
 
 interface LessonRunnerProps {
   moduleId: string;
@@ -16,6 +14,9 @@ interface LessonRunnerProps {
   bossQuestions: BossQuestion[];
   completedStages: string[];
   initialMode?: 'lessons' | 'boss';
+  stageIndex?: number;
+  onStageChange?: (idx: number) => void;
+  onModeChange?: (mode: 'lessons' | 'boss') => void;
   onCompleteStage: (stageId: string, xpReward: number) => void;
   onFinishBoss: (moduleId: string, record: BossScoreRecord, earnedXp: number) => void;
   onBackToRoadmap: () => void;
@@ -29,22 +30,71 @@ export function LessonRunner({
   bossQuestions,
   completedStages,
   initialMode = 'lessons',
+  stageIndex: stageIndexProp,
+  onStageChange,
+  onModeChange,
   onCompleteStage,
   onFinishBoss,
   onBackToRoadmap,
 }: LessonRunnerProps) {
   const [mode, setMode] = useState<'lessons' | 'boss'>(initialMode);
-  const [stageIndex, setStageIndex] = useState(0);
+  const [internalStageIndex, setInternalStageIndex] = useState(stageIndexProp ?? 0);
   const [xpToast, setXpToast] = useState<number | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
-  const currentStage = stages[stageIndex];
+  useEffect(() => {
+    setMode(initialMode);
+  }, [initialMode]);
+
+  useEffect(() => {
+    if (typeof stageIndexProp === 'number') {
+      setInternalStageIndex(stageIndexProp);
+    }
+  }, [stageIndexProp]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const rawStageIndex = typeof stageIndexProp === 'number' ? stageIndexProp : internalStageIndex;
+  const maxStageIndex = Math.max(0, stages.length - 1);
+  const safeStageIndex = Math.min(Math.max(0, rawStageIndex), maxStageIndex);
+  const currentStage = stages[safeStageIndex];
+
+  const handleStageSelect = (nextIdx: number) => {
+    const clamped = Math.min(Math.max(0, nextIdx), maxStageIndex);
+    setInternalStageIndex(clamped);
+    onStageChange?.(clamped);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleModeChange = (nextMode: 'lessons' | 'boss') => {
+    setMode(nextMode);
+    onModeChange?.(nextMode);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (!currentStage) {
+    return null;
+  }
+
   const isCurrentCompleted = completedStages.includes(currentStage.id);
 
   const handleStageComplete = () => {
     if (!isCurrentCompleted) {
       onCompleteStage(currentStage.id, currentStage.xpReward);
       setXpToast(currentStage.xpReward);
-      window.setTimeout(() => setXpToast(null), 2200);
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      toastTimerRef.current = window.setTimeout(() => {
+        setXpToast(null);
+        toastTimerRef.current = null;
+      }, 2200);
     }
   };
 
@@ -54,7 +104,7 @@ export function LessonRunner({
         <div className="mb-5 flex items-center justify-between">
           <button
             type="button"
-            onClick={() => setMode('lessons')}
+            onClick={() => handleModeChange('lessons')}
             className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -63,11 +113,12 @@ export function LessonRunner({
         </div>
 
         <BossMinigame
+          moduleNumber={moduleNumber}
           moduleTitle={`Module ${moduleNumber}: ${moduleTitleEn}`}
           questions={bossQuestions}
           onFinish={(record, xp) => onFinishBoss(moduleId, record, xp)}
           onBackToRoadmap={onBackToRoadmap}
-          onBackToLessons={() => setMode('lessons')}
+          onBackToLessons={() => handleModeChange('lessons')}
         />
       </main>
     );
@@ -86,7 +137,7 @@ export function LessonRunner({
                 Module {moduleNumber} · {currentStage.sectionRef}
               </span>
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                ด่าน {stageIndex + 1}/{stages.length}
+                ด่าน {safeStageIndex + 1}/{stages.length}
               </span>
             </div>
             <h1 className="mt-1 text-base font-extrabold text-slate-900 sm:text-lg dark:text-white">
@@ -96,7 +147,7 @@ export function LessonRunner({
 
           <button
             type="button"
-            onClick={() => setMode('boss')}
+            onClick={() => handleModeChange('boss')}
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25 cursor-pointer"
           >
             <Swords className="h-3.5 w-3.5" />
@@ -111,14 +162,16 @@ export function LessonRunner({
         >
           {stages.map((st, idx) => {
             const done = completedStages.includes(st.id);
-            const active = idx === stageIndex;
+            const active = idx === safeStageIndex;
             return (
               <button
                 key={st.id}
                 type="button"
-                onClick={() => setStageIndex(idx)}
+                onClick={() => handleStageSelect(idx)}
+                aria-current={active ? 'step' : undefined}
+                aria-label={`ด่าน ${idx + 1}: ${st.titleTh}${done ? ' (ผ่านแล้ว)' : ''}`}
                 title={`ด่าน ${idx + 1}: ${st.titleTh}`}
-                className="group flex flex-col items-center gap-1 cursor-pointer"
+                className="group flex flex-col items-center gap-1 py-1 cursor-pointer"
               >
                 <div
                   className={`h-2.5 w-full rounded-full transition-all ${
@@ -135,7 +188,7 @@ export function LessonRunner({
                       ? 'text-amber-600 dark:text-amber-400'
                       : done
                         ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-slate-400'
+                        : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
                   ด่าน {idx + 1}
@@ -147,12 +200,17 @@ export function LessonRunner({
       </div>
 
       {/* XP Toast */}
-      {xpToast !== null && (
-        <div className="animate-pop-in fixed right-6 bottom-6 z-50 flex items-center gap-2 whitespace-nowrap rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white shadow-xl">
-          <Sparkles className="h-4 w-4 text-amber-300" />
-          ผ่านด่านแล้ว +{xpToast} XP
-        </div>
-      )}
+      <div aria-live="polite" aria-atomic="true">
+        {xpToast !== null && (
+          <div
+            role="status"
+            className="animate-pop-in fixed right-6 bottom-6 z-50 flex items-center gap-2 whitespace-nowrap rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white shadow-xl"
+          >
+            <Sparkles className="h-4 w-4 text-amber-300" />
+            ผ่านด่านแล้ว +{xpToast} XP
+          </div>
+        )}
+      </div>
 
       {/* Stage Card */}
       <article
@@ -187,8 +245,8 @@ export function LessonRunner({
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
           <button
             type="button"
-            disabled={stageIndex === 0}
-            onClick={() => setStageIndex((prev) => Math.max(0, prev - 1))}
+            disabled={safeStageIndex === 0}
+            onClick={() => handleStageSelect(safeStageIndex - 1)}
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -197,18 +255,15 @@ export function LessonRunner({
 
           <div className="flex flex-wrap items-center gap-3">
             {!isCurrentCompleted && (
-              <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 ทำกิจกรรมด้านบนเพื่อรับ +{currentStage.xpReward} XP
               </span>
             )}
 
-            {stageIndex < stages.length - 1 ? (
+            {safeStageIndex < stages.length - 1 ? (
               <button
                 type="button"
-                onClick={() => {
-                  setStageIndex((prev) => prev + 1);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
+                onClick={() => handleStageSelect(safeStageIndex + 1)}
                 className={`inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-bold shadow-sm transition-transform hover:scale-[1.02] cursor-pointer ${
                   isCurrentCompleted
                     ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white'
@@ -221,10 +276,7 @@ export function LessonRunner({
             ) : (
               <button
                 type="button"
-                onClick={() => {
-                  setMode('boss');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
+                onClick={() => handleModeChange('boss')}
                 className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-rose-500 to-orange-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-transform hover:scale-[1.02] cursor-pointer"
               >
                 <Swords className="h-4 w-4" />

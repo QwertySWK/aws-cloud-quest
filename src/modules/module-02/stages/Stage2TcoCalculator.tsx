@@ -11,7 +11,7 @@ interface HiddenCostItem {
 }
 
 const ONPREM_COSTS: HiddenCostItem[] = [
-  { id: 'hardware', label: 'Server & Storage Hardware', cost3Yr: 45, color: '#334155' },
+  { id: 'hardware', label: 'Server & Storage Hardware', cost3Yr: 45, color: '#64748B' },
   { id: 'power', label: 'ค่าไฟ & แอร์ 24 ชม.', cost3Yr: 22, color: '#0EA5E9' },
   { id: 'space', label: 'ค่าเช่าพื้นที่ Datacenter', cost3Yr: 18, color: '#6366F1' },
   { id: 'labor', label: 'ค่าจ้างทีมดูแลเครื่อง', cost3Yr: 35, color: '#F43F5E' },
@@ -47,7 +47,7 @@ export function Stage2TcoCalculator({ onComplete }: StageProps) {
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <GlossaryTerm id="tco">Total Cost of Ownership</GlossaryTerm> คือการเทียบต้นทุนจริงตลอดอายุการใช้งาน
-        ลองติ๊กเปิด-ปิด <strong>ต้นทุนแฝง</strong> ของการตั้ง Server เองเพื่อดูว่าทำไม On-Premises มักแพงกว่าที่เห็นแค่ราคาเครื่อง
+        <br className="hidden sm:inline" /> ลองติ๊กเปิด-ปิด <strong>ต้นทุนแฝง</strong> ของการตั้ง Server เองเพื่อเทียบกับ AWS Cloud
       </p>
 
       {/* Interactive TCO Stacked Comparison */}
@@ -142,7 +142,7 @@ export function Stage2TcoCalculator({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
-          เมื่อคำนวณ TCO ของ On-Premises ต้นทุนใดที่มักถูกมองข้ามแต่ส่งผลต่อค่าใช้จ่ายจริงมาก?
+          เมื่อคำนวณ TCO ของ On-Premises ต้นทุนแฝงใดที่มักถูกมองข้ามมากที่สุด?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[

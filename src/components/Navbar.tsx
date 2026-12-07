@@ -46,6 +46,7 @@ export function Navbar({
             <button
               type="button"
               onClick={onGoRoadmap}
+              aria-label="แผนที่บทเรียน"
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
             >
               <Map className="h-3.5 w-3.5" />
@@ -56,6 +57,9 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenGlossary}
+            aria-label={
+              savedCount > 0 ? `เปิดสมุดคำศัพท์ (บันทึกไว้ ${savedCount} คำ)` : 'เปิดสมุดคำศัพท์'
+            }
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
           >
             <BookOpen className="h-3.5 w-3.5 text-amber-500" />

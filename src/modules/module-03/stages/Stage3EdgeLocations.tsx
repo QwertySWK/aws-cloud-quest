@@ -3,13 +3,32 @@ import { CheckCircle2, Gauge, Zap } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
 
+const EDGE_QUIZ_OPTIONS = [
+  {
+    label: 'Amazon Route 53',
+    feedback: 'Route 53 คือบริการ DNS สำหรับแปลงชื่อโดเมนครับ ส่วนบริการ CDN ที่แคชวิดีโอและรูปภาพคือ Amazon CloudFront',
+  },
+  {
+    label: 'Amazon CloudFront',
+    feedback: 'เป๊ะเลย! Amazon CloudFront คือบริการ CDN ที่กระจายและแคชไฟล์ผ่าน Edge Locations ทั่วโลก',
+  },
+  {
+    label: 'Amazon VPC',
+    feedback: 'Amazon VPC ใช้สร้างเครือข่ายส่วนตัวภายใน Region ครับ ส่วนบริการ CDN ที่แคชไฟล์ผ่าน Edge Locations คือ Amazon CloudFront',
+  },
+  {
+    label: 'AWS Direct Connect',
+    feedback: 'Direct Connect คือสายเชื่อมต่อส่วนตัวจาก On-Premises เข้า AWS ครับ ส่วนบริการ CDN ที่แคชไฟล์คือ Amazon CloudFront',
+  },
+];
+
 export function Stage3EdgeLocations({ onComplete }: StageProps) {
   const [useEdge, setUseEdge] = useState(true);
   const [quizChoice, setQuizChoice] = useState<number | null>(null);
 
   const handleQuiz = (idx: number) => {
     setQuizChoice(idx);
-    if (idx === 0) {
+    if (idx === 1) {
       onComplete();
     }
   };
@@ -18,7 +37,9 @@ export function Stage3EdgeLocations({ onComplete }: StageProps) {
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         นอกจาก Regions และ AZs แล้ว AWS ยังมี <GlossaryTerm id="edge-location">Edge Locations</GlossaryTerm>{' '}
-        กระจายตามเมืองใหญ่ทั่วโลก สำหรับ <GlossaryTerm id="amazon-cloudfront">Amazon CloudFront</GlossaryTerm>{' '}
+        กระจายตามเมืองใหญ่ทั่วโลก{' '}
+        <br className="hidden sm:inline" />
+        สำหรับ <GlossaryTerm id="amazon-cloudfront">Amazon CloudFront</GlossaryTerm>{' '}
         และ <GlossaryTerm id="amazon-route53">Amazon Route 53</GlossaryTerm> เพื่อลด Latency ให้ต่ำที่สุด
       </p>
 
@@ -146,36 +167,36 @@ export function Stage3EdgeLocations({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
-          บริการใดของ AWS ที่ใช้ Edge Locations เพื่อแคชวิดีโอและรูปภาพให้ผู้ใช้ทั่วโลกโหลดได้ไวขึ้น?
+          บริการใดของ AWS ที่ใช้ Edge Locations แคชวิดีโอและรูปภาพให้ผู้ใช้ทั่วโลกโหลดไวขึ้น?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {['Amazon CloudFront', 'Amazon EC2'].map((opt, idx) => (
+          {EDGE_QUIZ_OPTIONS.map((opt, idx) => (
             <button
-              key={idx}
+              key={opt.label}
               type="button"
               onClick={() => handleQuiz(idx)}
-              className={`rounded-xl border-2 p-3 text-left text-xs font-semibold transition-all cursor-pointer ${
+              className={`whitespace-nowrap rounded-xl border-2 p-3 text-left text-xs font-semibold transition-all cursor-pointer ${
                 quizChoice === idx
-                  ? idx === 0
+                  ? idx === 1
                     ? 'border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-100'
                     : 'border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-500/20 dark:text-rose-100'
                   : 'border-slate-200 bg-white hover:border-amber-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
               }`}
             >
-              {opt}
+              {opt.label}
             </button>
           ))}
         </div>
         {quizChoice !== null && (
           <div className="mt-3 text-xs font-bold">
-            {quizChoice === 0 ? (
+            {quizChoice === 1 ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4" />
-                เป๊ะเลย! Amazon CloudFront คือบริการ CDN ที่กระจายไฟล์ผ่าน Edge Locations ทั่วโลก
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                {EDGE_QUIZ_OPTIONS[quizChoice].feedback}
               </span>
             ) : (
               <span className="text-rose-600 dark:text-rose-300">
-                EC2 เป็นเครื่องประมวลผลใน Region ครับ บริการ CDN ที่ใช้ Edge Locations คือ Amazon CloudFront
+                {EDGE_QUIZ_OPTIONS[quizChoice].feedback}
               </span>
             )}
           </div>

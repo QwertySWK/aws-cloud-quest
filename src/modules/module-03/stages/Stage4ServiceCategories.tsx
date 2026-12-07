@@ -87,6 +87,7 @@ export function Stage4ServiceCategories({ onComplete }: StageProps) {
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         ก่อนจะเจาะลึกทีละบริการใน Module 4–10 มาทำความคุ้นเคยกับ <strong>6 กลุ่มบริการหลักของ AWS</strong>{' '}
+        <br className="hidden sm:inline" />
         แล้วลองจับคู่โจทย์ด้านล่างให้ครบ 4 ข้อเพื่อปลดล็อกด่านบอสครับ
       </p>
 
@@ -104,7 +105,7 @@ export function Stage4ServiceCategories({ onComplete }: StageProps) {
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">{cat.name}</h3>
+                  <h3 className="whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">{cat.name}</h3>
                   <div className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
                     {cat.examples}
                   </div>
@@ -141,7 +142,7 @@ export function Stage4ServiceCategories({ onComplete }: StageProps) {
                         key={k}
                         type="button"
                         onClick={() => handlePick(task.id, k)}
-                        className={`rounded-lg px-3 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                        className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
                           chosen === k
                             ? isRight
                               ? 'bg-emerald-500 text-white'

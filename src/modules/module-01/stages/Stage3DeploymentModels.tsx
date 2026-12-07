@@ -38,7 +38,7 @@ const SCENARIOS: { id: string; text: string; answer: DeploymentKey }[] = [
   },
   {
     id: 's2',
-    text: 'ธนาคารมี Database ลูกค้าเก่าอยู่ในตึกสำนักงานใหญ่ แต่อยากเชื่อมต่อหน้าเว็บโปรโมชันบน AWS เข้ามาใช้งานร่วมกัน',
+    text: 'ธนาคารมี Database ลูกค้าเก่าอยู่ในสำนักงานใหญ่ แต่อยากเชื่อมหน้าเว็บโปรโมชันบน AWS มาใช้งานร่วมกัน',
     answer: 'hybrid',
   },
   {
@@ -70,7 +70,7 @@ export function Stage3DeploymentModels({ onComplete }: StageProps) {
         รูปแบบการวางระบบมี 3 แบบคือ{' '}
         <GlossaryTerm id="cloud-based-deployment">Cloud-based</GlossaryTerm>,{' '}
         <GlossaryTerm id="on-premises">On-Premises</GlossaryTerm> และ{' '}
-        <GlossaryTerm id="hybrid-deployment">Hybrid</GlossaryTerm> กดสลับเพื่อดูแผนผัง
+        <GlossaryTerm id="hybrid-deployment">Hybrid</GlossaryTerm> กดสลับเพื่อดูแผนผังการทำงานของแต่ละแบบ
       </p>
 
       {/* Switcher */}
@@ -86,7 +86,7 @@ export function Stage3DeploymentModels({ onComplete }: StageProps) {
             key={key}
             type="button"
             onClick={() => setSelected(key)}
-            className={`flex items-center justify-center gap-2 rounded-2xl border-2 p-3 text-sm font-extrabold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border-2 p-3 text-sm font-extrabold transition-all cursor-pointer ${
               selected === key
                 ? 'border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200'
                 : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
@@ -205,7 +205,7 @@ export function Stage3DeploymentModels({ onComplete }: StageProps) {
                       key={btn.k}
                       type="button"
                       onClick={() => handlePick(sc.id, btn.k)}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                      className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                         chosen === btn.k
                           ? isRight
                             ? 'bg-emerald-500 text-white'

@@ -60,8 +60,9 @@ export function Stage1CloudIntro({ onComplete }: StageProps) {
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <GlossaryTerm id="cloud-computing">Cloud Computing</GlossaryTerm> คือการเช่าทรัพยากรไอทีแบบ{' '}
-        <GlossaryTerm id="on-demand">On-Demand</GlossaryTerm> ผ่านอินเทอร์เน็ต จ่ายตามจริงแบบ{' '}
-        <GlossaryTerm id="pay-as-you-go">Pay-as-you-go</GlossaryTerm> เปลี่ยนเครื่องจริงให้เป็น{' '}
+        <GlossaryTerm id="on-demand">On-Demand</GlossaryTerm> ผ่านอินเทอร์เน็ต
+        <br className="hidden sm:inline" /> จ่ายตามจริงแบบ{' '}
+        <GlossaryTerm id="pay-as-you-go">Pay-as-you-go</GlossaryTerm> และเปลี่ยนเครื่องจริงให้เป็น{' '}
         <GlossaryTerm id="infrastructure-as-software">Infrastructure as Software</GlossaryTerm>
       </p>
 
@@ -98,7 +99,7 @@ export function Stage1CloudIntro({ onComplete }: StageProps) {
                   <rect x="27" y="51" width="36" height="12" rx="3" className="fill-slate-600" />
                   <circle cx="34" cy="57" r="2.5" className="fill-rose-400" />
                 </svg>
-                <span className="mt-1.5 text-xs font-extrabold text-slate-800 dark:text-slate-100">
+                <span className="mt-1.5 whitespace-nowrap text-xs font-extrabold text-slate-800 dark:text-slate-100">
                   Server Rack
                 </span>
                 <span className="text-[10px] font-medium text-slate-500">
@@ -169,7 +170,7 @@ export function Stage1CloudIntro({ onComplete }: StageProps) {
                     API
                   </text>
                 </svg>
-                <span className="mt-1.5 text-xs font-extrabold text-slate-800 dark:text-slate-100">
+                <span className="mt-1.5 whitespace-nowrap text-xs font-extrabold text-slate-800 dark:text-slate-100">
                   Cloud API
                 </span>
                 <span className="text-[10px] font-medium text-amber-600 dark:text-amber-400">
@@ -201,7 +202,7 @@ export function Stage1CloudIntro({ onComplete }: StageProps) {
                   <line x1="45" y1="48" x2="55" y2="33" className="stroke-amber-500" strokeWidth="3" strokeLinecap="round" />
                   <circle cx="45" cy="48" r="3.5" className="fill-slate-800 dark:fill-white" />
                 </svg>
-                <span className="mt-1.5 text-xs font-extrabold text-slate-800 dark:text-slate-100">
+                <span className="mt-1.5 whitespace-nowrap text-xs font-extrabold text-slate-800 dark:text-slate-100">
                   Pay-as-you-go
                 </span>
                 <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">

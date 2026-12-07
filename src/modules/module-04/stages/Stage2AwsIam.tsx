@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, FileCode2, KeyRound, User, Users, Zap } from 'lucide-react';
+import { CheckCircle2, FileCode2, KeyRound, ShieldAlert, User, Users, Zap } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
 
@@ -61,9 +61,10 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        <GlossaryTerm id="aws-iam">AWS IAM</GlossaryTerm> ควบคุมสิทธิ์ทั้งหมดด้วย 4 องค์ประกอบคือ
-        User, Group, <GlossaryTerm id="iam-role">IAM Role</GlossaryTerm> และ Policy โดยยึดหลัก{' '}
-        <GlossaryTerm id="least-privilege">Least Privilege</GlossaryTerm>
+        <GlossaryTerm id="aws-iam">AWS IAM</GlossaryTerm> ควบคุมสิทธิ์ทั้งหมดด้วย 4 องค์ประกอบคือ{' '}
+        User, Group, <GlossaryTerm id="iam-role">IAM Role</GlossaryTerm> และ Policy{' '}
+        <br className="hidden sm:inline" />
+        โดยยึดหลัก <GlossaryTerm id="least-privilege">Least Privilege</GlossaryTerm> ให้สิทธิ์เท่าที่จำเป็นต่อการทำงาน
       </p>
 
       {/* 4 Direct-Click IAM Building Blocks */}
@@ -111,7 +112,7 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-slate-900 p-4 text-slate-100 md:col-span-2">
+        <div className="rounded-2xl bg-slate-900 p-4 text-slate-100 md:col-span-2 dark:border dark:border-slate-700">
           <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-amber-400">
             ตัวอย่าง IAM Policy JSON
           </div>
@@ -128,6 +129,14 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
         </div>
       </div>
 
+      {/* 1-Line IAM Evaluation Rule Callout */}
+      <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs font-semibold text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
+        <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+        <span>
+          กฎการประเมินสิทธิ์ IAM: ค่าเริ่มต้นคือ <strong>Default Implicit Deny</strong> และ <strong>Explicit Deny</strong> ชนะ Allow เสมอ
+        </span>
+      </div>
+
       {/* Inline Micro-Check */}
       <div className="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 dark:border-sky-500/30 dark:bg-sky-500/10">
         <div className="flex items-center gap-2 text-xs font-extrabold text-sky-800 dark:text-sky-300">
@@ -135,7 +144,9 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
-          แอปที่รันบน Amazon EC2 ต้องการดึงไฟล์จาก Amazon S3 อย่างปลอดภัยโดยไม่ฝัง Access Key ถาวรไว้ในโค้ด ควรใช้อะไร?
+          แอปที่รันบน Amazon EC2 ต้องการดึงไฟล์จาก Amazon S3 อย่างปลอดภัย{' '}
+          <br className="hidden sm:inline" />
+          โดยไม่ฝัง Access Key ถาวรไว้ในโค้ด ควรใช้อะไร?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[

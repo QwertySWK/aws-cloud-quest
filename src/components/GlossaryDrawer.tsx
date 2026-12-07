@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Bookmark, Lightbulb, Search, X } from 'lucide-react';
 import { GLOSSARY_ENTRIES } from '../data/glossary';
 
@@ -19,6 +19,30 @@ export function GlossaryDrawer({
 }: GlossaryDrawerProps) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'saved'>('all');
+  const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    if (!isOpen) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose();
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (!focusTermId) return;
+    setQuery('');
+    setFilter('all');
+  }, [focusTermId]);
+
+  useEffect(() => {
+    if (!isOpen || !focusTermId) return;
+    const el = itemRefs.current[focusTermId];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [isOpen, focusTermId, query, filter]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -36,11 +60,22 @@ export function GlossaryDrawer({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="glossary-drawer-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs"
+    >
       <div className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl dark:bg-slate-900">
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <div>
-            <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+            <h2
+              id="glossary-drawer-title"
+              className="text-base font-extrabold text-slate-900 dark:text-white"
+            >
               สมุดคำศัพท์ AWS
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -109,6 +144,9 @@ export function GlossaryDrawer({
               return (
                 <div
                   key={entry.id}
+                  ref={(node) => {
+                    itemRefs.current[entry.id] = node;
+                  }}
                   className={`rounded-2xl border p-4 transition-all ${
                     isFocused
                       ? 'border-amber-500 bg-amber-50/50 ring-2 ring-amber-500/20 dark:bg-amber-500/10'

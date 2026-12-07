@@ -20,7 +20,7 @@ export function GlossaryTerm({ id, children }: GlossaryTermProps) {
     <button
       type="button"
       onClick={() => inspectTerm(isActive ? null : entry.id)}
-      className={`inline whitespace-nowrap rounded-md border-b-2 border-dashed px-1.5 py-0.5 font-semibold transition-colors cursor-pointer ${
+      className={`inline whitespace-normal sm:whitespace-nowrap rounded-md border-b-2 border-dashed px-1.5 py-0.5 font-semibold transition-colors cursor-pointer ${
         isActive
           ? 'border-amber-600 bg-amber-500 text-white dark:border-amber-300 dark:bg-amber-500 dark:text-slate-950'
           : 'border-amber-500/80 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:border-amber-400/70 dark:bg-amber-500/15 dark:text-amber-200 dark:hover:bg-amber-500/25'

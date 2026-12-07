@@ -75,7 +75,8 @@ export function Stage4BillingTools({ onComplete }: StageProps) {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        ข้อสอบชอบถามให้เลือกเครื่องมือคุมงบให้ถูกงานระหว่าง{' '}
+        ข้อสอบชอบถามให้เลือกเครื่องมือคุมงบให้ถูกงาน ระหว่าง 4 ตัวหลักคือ
+        <br className="hidden sm:inline" />{' '}
         <GlossaryTerm id="aws-pricing-calculator">Pricing Calculator</GlossaryTerm>,{' '}
         <GlossaryTerm id="aws-cost-explorer">Cost Explorer</GlossaryTerm>,{' '}
         <GlossaryTerm id="aws-budgets">AWS Budgets</GlossaryTerm> และ{' '}
@@ -95,7 +96,7 @@ export function Stage4BillingTools({ onComplete }: StageProps) {
                 <Icon className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">{tool.name}</h3>
+                <h3 className="whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">{tool.name}</h3>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   {tool.whenTh}
                 </p>

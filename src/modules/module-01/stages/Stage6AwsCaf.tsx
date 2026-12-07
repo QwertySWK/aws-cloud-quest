@@ -123,7 +123,8 @@ export function Stage6AwsCaf({ onComplete }: StageProps) {
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         วางแผนย้ายองค์กรขึ้น Cloud ครบ 6 มุมมองด้วย <GlossaryTerm id="aws-caf">AWS CAF</GlossaryTerm>{' '}
         แบ่งเป็นฝั่ง <GlossaryTerm id="caf-business-perspectives">Business</GlossaryTerm> และ{' '}
-        <GlossaryTerm id="caf-technical-perspectives">Technical</GlossaryTerm> กดคลิกแต่ละส่วนของวงล้อได้เลย
+        <GlossaryTerm id="caf-technical-perspectives">Technical</GlossaryTerm>
+        <br className="hidden sm:inline" /> กดคลิกแต่ละส่วนของวงล้อเพื่อดูรายละเอียดได้เลย
       </p>
 
       {/* Interactive 6-Slice SVG Wheel + Detail Panel */}
@@ -251,7 +252,7 @@ export function Stage6AwsCaf({ onComplete }: StageProps) {
                       key={grp}
                       type="button"
                       onClick={() => handleSort(item.id, grp)}
-                      className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                      className={`flex-1 whitespace-nowrap rounded-lg py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                         picked === grp
                           ? isRight
                             ? 'bg-emerald-500 text-white'

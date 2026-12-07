@@ -1,4 +1,4 @@
-import type { StageDefinition } from '../../components/LessonRunner';
+import type { StageDefinition } from '../../types/course';
 import { Stage1SharedResponsibility } from './stages/Stage1SharedResponsibility';
 import { Stage2AwsIam } from './stages/Stage2AwsIam';
 import { Stage3SecuringNewAccount } from './stages/Stage3SecuringNewAccount';

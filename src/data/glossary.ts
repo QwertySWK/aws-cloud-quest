@@ -348,9 +348,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     id: 'tam',
     termEn: 'TAM (Technical Account Manager)',
     pronunciationTh: 'แทม',
-    shortTh: 'ผู้เชี่ยวชาญประจำองค์กรเฉพาะแพ็กเกจ Enterprise Support',
+    shortTh: 'ผู้เชี่ยวชาญด้านเทคนิคจาก AWS (Dedicated ใน Enterprise / Pooled ใน Enterprise On-Ramp)',
     explanationTh:
-      'วิศวกรผู้เชี่ยวชาญจาก AWS ที่คอยให้คำปรึกษาเชิงรุก วางแผนสถาปัตยกรรม และดูแลใกล้ชิด มีให้เฉพาะลูกค้า AWS Enterprise Support เท่านั้น',
+      'วิศวกรผู้เชี่ยวชาญจาก AWS ที่คอยให้คำปรึกษาเชิงรุกและวางแผนสถาปัตยกรรม โดย Dedicated TAM (ประจำองค์กรโดยเฉพาะ) มีให้ใน AWS Enterprise Support ส่วน AWS Enterprise On-Ramp จะได้รับสิทธิ์เข้าถึงทีม Pooled TAMs',
     analogyTh: 'เหมือนมีวิศวกรส่วนตัวจาก AWS มานั่งเป็นที่ปรึกษาประจำทีมของคุณโดยเฉพาะ',
     moduleId: 'module-02',
     sectionRef: 'Section 2.5',
@@ -362,8 +362,8 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     pronunciationTh: 'เอดับเบิลยูเอส รีเจียน',
     shortTh: 'พื้นที่ทางภูมิศาสตร์ที่มีกลุ่ม Data Center ของ AWS ตั้งอยู่',
     explanationTh:
-      'พื้นที่ทางภูมิศาสตร์จริงทั่วโลก เช่น สิงคโปร์ โตเกียว แฟรงก์เฟิร์ต หรือเวอร์จิเนีย แต่ละ Region ถูกแยกขาดจากกันอย่างอิสระ และมีอย่างน้อย 2–3 Availability Zones ภายใน',
-    analogyTh: 'เหมือนสาขาหลักของบริษัทในแต่ละประเทศ เช่น สาขาสิงคโปร์ หรือสาขาญี่ปุ่น',
+      'พื้นที่ทางภูมิศาสตร์จริงทั่วโลก เช่น ไทย (ap-southeast-7), สิงคโปร์, โตเกียว, แฟรงก์เฟิร์ต หรือเวอร์จิเนีย แต่ละ Region ถูกแยกขาดจากกันอย่างอิสระ โดยมาตรฐาน AWS ยุคใหม่จะมีอย่างน้อย 3 Availability Zones ภายใน',
+    analogyTh: 'เหมือนสาขาหลักของบริษัทในแต่ละประเทศ เช่น สาขาไทย สาขาสิงคโปร์ หรือสาขาญี่ปุ่น',
     moduleId: 'module-03',
     sectionRef: 'Section 3.1',
   },
@@ -552,6 +552,18 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     explanationTh:
       'พอร์ทัลแบบ Self-service สำหรับดาวน์โหลดรายงานการตรวจสอบความปลอดภัยและใบรับรองมาตรฐานของ AWS เช่น ISO 27001, SOC และ PCI-DSS ไปยื่นให้ผู้ตรวจสอบ',
     analogyTh: 'เหมือนแฟ้มรวมใบเซอร์และใบรับรองมาตรฐานทั้งหมดของ AWS ที่กดดาวน์โหลดได้เองทันที',
+    moduleId: 'module-04',
+    sectionRef: 'Section 4.6',
+  },
+  {
+    id: 'aws-config',
+    termEn: 'AWS Config',
+    pronunciationTh: 'เอดับเบิลยูเอส คอนฟิก',
+    shortTh: 'ติดตามประวัติการตั้งค่าทรัพยากร AWS และตรวจว่าตรงตามกฎความปลอดภัยหรือไม่',
+    explanationTh:
+      'บริการที่บันทึกประวัติการเปลี่ยนแปลงค่าตั้งค่า (Configuration) ของทรัพยากร AWS แบบต่อเนื่อง พร้อมตรวจสอบอัตโนมัติว่ายังสอดคล้องกับกฎ Compliance และนโยบายความปลอดภัยขององค์กรหรือไม่',
+    analogyTh:
+      'เหมือนระบบตรวจเช็กมาตรฐานโรงงานที่บันทึกทุกครั้งที่มีคนปรับสวิตช์เครื่องจักร พร้อมแจ้งเตือนทันทีถ้าตั้งค่าผิดกฎ',
     moduleId: 'module-04',
     sectionRef: 'Section 4.6',
   },

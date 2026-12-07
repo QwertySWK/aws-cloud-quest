@@ -73,8 +73,8 @@ export function Stage2ServiceModels({ onComplete }: StageProps) {
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         บริการ Cloud แบ่งเป็น 3 ระดับคือ <GlossaryTerm id="iaas">IaaS</GlossaryTerm>,{' '}
-        <GlossaryTerm id="paas">PaaS</GlossaryTerm> และ <GlossaryTerm id="saas">SaaS</GlossaryTerm>{' '}
-        กดที่ภาพด้านล่างเพื่อสลับดูว่าชั้นไหนที่คุณดูแล vs AWS ดูแล
+        <GlossaryTerm id="paas">PaaS</GlossaryTerm> และ <GlossaryTerm id="saas">SaaS</GlossaryTerm>
+        <br className="hidden sm:inline" /> กดที่ภาพด้านล่างเพื่อสลับดูว่าชั้นไหนที่คุณดูแล vs AWS ดูแล
       </p>
 
       {/* Direct-Click Geometric Vector Metaphor Cards */}
@@ -119,7 +119,7 @@ export function Stage2ServiceModels({ onComplete }: StageProps) {
               key={key}
               type="button"
               onClick={() => setSelectedModel(key)}
-              className={`rounded-xl border-2 px-3 py-2 text-center text-xs font-extrabold transition-all cursor-pointer ${
+              className={`whitespace-nowrap rounded-xl border-2 px-3 py-2 text-center text-xs font-extrabold transition-all cursor-pointer ${
                 active
                   ? 'border-amber-500 bg-amber-500 text-white shadow-xs'
                   : 'border-slate-200 bg-white text-slate-700 hover:border-amber-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
@@ -196,7 +196,8 @@ export function Stage2ServiceModels({ onComplete }: StageProps) {
           มินิโจทย์ทดสอบความจำ
         </div>
         <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
-          ทีมนักพัฒนาอยากโฟกัสแค่อัปโหลดโค้ดเว็บขึ้นไปรัน ไม่อยากอัปเดต OS หรือดูแลฮาร์ดแวร์เองเลย ควรเลือกโมเดลไหน?
+          ทีมนักพัฒนาอยากโฟกัสแค่อัปโหลดโค้ดเว็บขึ้นไปรัน ไม่อยากอัปเดต OS หรือดูแลฮาร์ดแวร์เอง
+          <br className="hidden sm:inline" /> ควรเลือกโมเดลไหน?
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {(['iaas', 'paas', 'saas'] as const).map((opt) => (
@@ -204,7 +205,7 @@ export function Stage2ServiceModels({ onComplete }: StageProps) {
               key={opt}
               type="button"
               onClick={() => handleMatch(opt)}
-              className={`rounded-xl border-2 px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+              className={`whitespace-nowrap rounded-xl border-2 px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 matchAnswer === opt
                   ? opt === 'paas'
                     ? 'border-emerald-500 bg-emerald-500 text-white'

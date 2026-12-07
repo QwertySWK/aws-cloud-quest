@@ -1,4 +1,4 @@
-import type { StageDefinition } from '../../components/LessonRunner';
+import type { StageDefinition } from '../../types/course';
 import { Stage1CloudIntro } from './stages/Stage1CloudIntro';
 import { Stage2ServiceModels } from './stages/Stage2ServiceModels';
 import { Stage3DeploymentModels } from './stages/Stage3DeploymentModels';

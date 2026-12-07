@@ -7,7 +7,7 @@ import { CheckCircle2, Globe, ShieldCheck, Sparkles } from 'lucide-react';
 import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
 
-type RegionId = 'sg' | 'jp' | 'eu' | 'us';
+type RegionId = 'th' | 'sg' | 'jp' | 'eu' | 'us';
 
 const REGIONS: Record<
   RegionId,
@@ -21,12 +21,21 @@ const REGIONS: Record<
     priceTh: string;
   }
 > = {
+  th: {
+    code: 'ap-southeast-7',
+    name: 'Thailand',
+    coords: [100.5018, 13.7563],
+    latencyMs: 8,
+    complianceTh: 'เก็บข้อมูลในไทยตามกฎหมาย PDPA',
+    servicesTh: 'รองรับบริการหลักในไทย',
+    priceTh: 'ระดับกลาง',
+  },
   sg: {
     code: 'ap-southeast-1',
     name: 'Singapore',
     coords: [103.8198, 1.3521],
     latencyMs: 32,
-    complianceTh: 'ใกล้ไทยที่สุด เหมาะกับลูกค้าเอเชียตะวันออกเฉียงใต้',
+    complianceTh: 'ศูนย์กลางอาเซียน รองรับบริการครบมาก',
     servicesTh: 'รองรับบริการหลักครบถ้วน',
     priceTh: 'ระดับกลาง',
   },
@@ -54,7 +63,7 @@ const REGIONS: Record<
     coords: [-77.4875, 39.0438],
     latencyMs: 245,
     complianceTh: 'เหมาะกับผู้ใช้ฝั่งอเมริกา',
-    servicesTh: 'ได้ลองฟีเจอร์และบริการใหม่ของ AWS ก่อนใคร',
+    servicesTh: 'ได้ลองฟีเจอร์ใหม่ของ AWS ก่อนใคร',
     priceTh: 'ประหยัดที่สุดในกลุ่มหลัก',
   },
 };
@@ -64,7 +73,7 @@ const MAP_WIDTH = 800;
 const MAP_HEIGHT = 400;
 
 export function Stage1AwsRegions({ onComplete }: StageProps) {
-  const [selected, setSelected] = useState<RegionId>('sg');
+  const [selected, setSelected] = useState<RegionId>('th');
   const [quizChoice, setQuizChoice] = useState<number | null>(null);
 
   const region = REGIONS[selected];
@@ -97,11 +106,14 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
   }, []);
 
   const bkkPoint = projection(BKK_COORDS) ?? [0, 0];
-  const geodesicLinePath =
-    pathGenerator({
-      type: 'LineString',
-      coordinates: [BKK_COORDS, region.coords],
-    }) ?? '';
+  const isLocalRegion =
+    region.coords[0] === BKK_COORDS[0] && region.coords[1] === BKK_COORDS[1];
+  const geodesicLinePath = isLocalRegion
+    ? ''
+    : (pathGenerator({
+        type: 'LineString',
+        coordinates: [BKK_COORDS, region.coords],
+      }) ?? '');
 
   const handleQuiz = (idx: number) => {
     setQuizChoice(idx);
@@ -113,10 +125,10 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        <GlossaryTerm id="aws-region">AWS Region</GlossaryTerm> คือพื้นที่ทางภูมิศาสตร์ที่ตั้งกลุ่ม Data Center
-        เวลาเลือก Region ต้องดู 4 ปัจจัยคือ{' '}
-        <GlossaryTerm id="data-residency">Compliance</GlossaryTerm>,{' '}
-        <GlossaryTerm id="latency">Latency</GlossaryTerm>, บริการที่รองรับ และราคา ลองคลิกเลือก Region บนแผนที่โลกจริงด้านล่างได้เลย
+        <GlossaryTerm id="aws-region">AWS Region</GlossaryTerm> คือพื้นที่ทางภูมิศาสตร์ที่ตั้งกลุ่ม Data Center{' '}
+        <br className="hidden sm:inline" />
+        เลือกจาก 4 ปัจจัยหลักคือ <GlossaryTerm id="data-residency">Compliance</GlossaryTerm>,{' '}
+        <GlossaryTerm id="latency">Latency</GlossaryTerm>, บริการที่รองรับ และราคา
       </p>
 
       {/* Real Natural Earth Vector World Map */}
@@ -154,14 +166,26 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
           </g>
 
           {/* True Geodesic Great-Circle Arc from Bangkok to Selected Region */}
-          <path
-            d={geodesicLinePath}
-            fill="none"
-            stroke="#F59E0B"
-            strokeWidth="2.5"
-            strokeDasharray="6 4"
-            strokeLinecap="round"
-          />
+          {geodesicLinePath ? (
+            <path
+              d={geodesicLinePath}
+              fill="none"
+              stroke="#F59E0B"
+              strokeWidth="2.5"
+              strokeDasharray="6 4"
+              strokeLinecap="round"
+            />
+          ) : (
+            <circle
+              cx={bkkPoint[0]}
+              cy={bkkPoint[1]}
+              r="20"
+              fill="none"
+              stroke="#F59E0B"
+              strokeWidth="2"
+              strokeDasharray="4 3"
+            />
+          )}
 
           {/* Bangkok Real Coordinate Pin */}
           <g>
@@ -194,20 +218,29 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
             </text>
           </g>
 
-          {/* 4 Real-Coordinate Clickable AWS Region Pins */}
+          {/* 5 Real-Coordinate Clickable AWS Region Pins */}
           {(Object.keys(REGIONS) as RegionId[]).map((key) => {
             const r = REGIONS[key];
             const [px, py] = projection(r.coords) ?? [0, 0];
             const isSelected = selected === key;
-            const labelYOffset = key === 'sg' ? 14 : -26;
+            const labelXOffset = key === 'th' ? 10 : -38;
+            const labelYOffset = key === 'sg' ? 14 : key === 'th' ? -24 : -26;
+            const textX = px + labelXOffset + 38;
 
             return (
               <g
                 key={key}
                 onClick={() => setSelected(key)}
-                className="cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelected(key);
+                  }
+                }}
+                className="cursor-pointer focus:outline-none"
                 role="button"
                 tabIndex={0}
+                aria-label={`เลือก Region ${r.name} (${r.code})`}
               >
                 <circle
                   cx={px}
@@ -224,7 +257,7 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
                   strokeWidth="1.8"
                 />
                 <rect
-                  x={px - 38}
+                  x={px + labelXOffset}
                   y={py + labelYOffset}
                   width="76"
                   height="18"
@@ -234,7 +267,7 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
                   strokeWidth="1"
                 />
                 <text
-                  x={px}
+                  x={textX}
                   y={py + labelYOffset + 12}
                   textAnchor="middle"
                   fill={isSelected ? '#0F172A' : '#F1F5F9'}
@@ -248,28 +281,58 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
           })}
         </svg>
 
+        {/* Compact 5-Region Pill Selector for Mobile & Keyboard */}
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="เลือก AWS Region">
+          {(Object.keys(REGIONS) as RegionId[]).map((key) => {
+            const r = REGIONS[key];
+            const isSelected = selected === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setSelected(key)}
+                aria-pressed={isSelected}
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'border-amber-500 bg-amber-500 text-slate-950'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-500/60'
+                }`}
+              >
+                <span>{r.name}</span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    isSelected ? 'text-slate-900/80' : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  {r.code}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* 4 Factors Live Readout */}
         <div key={selected} className="animate-pop-in mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
-            <div className="text-[11px] font-bold text-slate-500">1. Latency โดยประมาณจากไทย</div>
+            <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">1. Latency โดยประมาณจากไทย</div>
             <div className="mt-1 text-base font-extrabold text-amber-600 dark:text-amber-400">
               ~{region.latencyMs} ms
             </div>
           </div>
           <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
-            <div className="text-[11px] font-bold text-slate-500">2. Compliance</div>
+            <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">2. Compliance</div>
             <div className="mt-1 text-xs font-bold text-slate-800 dark:text-slate-200">
               {region.complianceTh}
             </div>
           </div>
           <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
-            <div className="text-[11px] font-bold text-slate-500">3. Services</div>
+            <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">3. Services</div>
             <div className="mt-1 text-xs font-bold text-slate-800 dark:text-slate-200">
               {region.servicesTh}
             </div>
           </div>
           <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
-            <div className="text-[11px] font-bold text-slate-500">4. Pricing</div>
+            <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">4. Pricing</div>
             <div className="mt-1 text-xs font-bold text-slate-800 dark:text-slate-200">
               {region.priceTh}
             </div>
@@ -284,7 +347,9 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
-          กฎหมายยุโรปบังคับให้ข้อมูลลูกค้าชาวเยอรมันต้องเก็บไว้ในสหภาพยุโรปเท่านั้น ปัจจัยหลักที่บังคับการเลือก Region คือข้อใด?
+          กฎหมายยุโรปบังคับให้ข้อมูลลูกค้าชาวเยอรมันต้องเก็บไว้ในสหภาพยุโรปเท่านั้น{' '}
+          <br className="hidden sm:inline" />
+          ปัจจัยหลักที่บังคับการเลือก Region คือข้อใด?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[
@@ -317,7 +382,7 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
             ) : (
               <span className="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-300">
                 <Sparkles className="h-4 w-4" />
-                ระวังนะ! แม้ Region อื่นจะถูกกว่า แต่ถ้ากฎหมายห้ามข้อมูลออกนอกพื้นที่ ต้องยึด Compliance ก่อนเสมอ
+                ระวังนะ! แม้ Region อื่นจะถูกกว่า แต่ถ้ากฎหมายกำหนด ต้องยึด Compliance ก่อนเสมอ
               </span>
             )}
           </div>

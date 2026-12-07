@@ -21,8 +21,10 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         ภายใน 1 Region จะมีหลาย <GlossaryTerm id="availability-zone">Availability Zones</GlossaryTerm>{' '}
-        ที่แยกไฟฟ้าและเน็ตเวิร์กอิสระจากกัน ลองกดสลับ <strong>Single-AZ vs Multi-AZ</strong> แล้วจำลองไฟดับดูผลลัพธ์ของ{' '}
-        <GlossaryTerm id="high-availability">High Availability</GlossaryTerm> ครับ
+        ที่แยกไฟฟ้าและเน็ตเวิร์กอิสระจากกัน{' '}
+        <br className="hidden sm:inline" />
+        ลองสลับ <strong>Single-AZ / Multi-AZ</strong> แล้วจำลองไฟดับเพื่อดู{' '}
+        <GlossaryTerm id="high-availability">High Availability</GlossaryTerm>
       </p>
 
       {/* Interactive Multi-AZ Disaster Simulator */}
@@ -32,7 +34,7 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
             <button
               type="button"
               onClick={() => setMultiAz(false)}
-              className={`rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+              className={`whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 !multiAz
                   ? 'border-slate-900 bg-slate-900 text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
                   : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
@@ -43,7 +45,7 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
             <button
               type="button"
               onClick={() => setMultiAz(true)}
-              className={`rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+              className={`whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 multiAz
                   ? 'border-emerald-500 bg-emerald-500 text-white'
                   : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
@@ -219,7 +221,7 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
-          คำแนะนำมาตรฐานของ AWS เพื่อให้แอปมีความพร้อมใช้งานสูง High Availability ภายใน 1 Region คืออะไร?
+          คำแนะนำมาตรฐานของ AWS เพื่อให้แอปมี High Availability ภายใน 1 Region คืออะไร?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[
