@@ -17,7 +17,7 @@ export function Stage3AwsOrganizations({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         เมื่อองค์กรมีหลายบัญชี AWS เราใช้ <GlossaryTerm id="aws-organizations">AWS Organizations</GlossaryTerm>{' '}
         จัดกลุ่มบัญชีเป็น OUs เพื่อรวมบิลด้วย <GlossaryTerm id="consolidated-billing">Consolidated Billing</GlossaryTerm>{' '}
         และตั้งกฎคุมสิทธิ์ด้วย <GlossaryTerm id="scp">SCP</GlossaryTerm>

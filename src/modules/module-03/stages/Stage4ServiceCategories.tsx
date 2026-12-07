@@ -85,7 +85,7 @@ export function Stage4ServiceCategories({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         ก่อนจะเจาะลึกทีละบริการใน Module 4–10 มาทำความคุ้นเคยกับ <strong>6 กลุ่มบริการหลักของ AWS</strong>{' '}
         แล้วลองจับคู่โจทย์ด้านล่างให้ครบ 4 ข้อเพื่อปลดล็อกด่านบอสครับ
       </p>

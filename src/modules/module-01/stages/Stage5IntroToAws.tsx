@@ -54,7 +54,7 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         AWS มีบริการหลัก 4 กลุ่ม และสั่งงานได้ 3 ช่องทางคือ{' '}
         <GlossaryTerm id="aws-console">Management Console</GlossaryTerm>,{' '}
         <GlossaryTerm id="aws-cli">AWS CLI</GlossaryTerm> และ{' '}

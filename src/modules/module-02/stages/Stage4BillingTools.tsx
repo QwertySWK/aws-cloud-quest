@@ -74,7 +74,7 @@ export function Stage4BillingTools({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         ข้อสอบชอบถามให้เลือกเครื่องมือคุมงบให้ถูกงานระหว่าง{' '}
         <GlossaryTerm id="aws-pricing-calculator">Pricing Calculator</GlossaryTerm>,{' '}
         <GlossaryTerm id="aws-cost-explorer">Cost Explorer</GlossaryTerm>,{' '}

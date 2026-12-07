@@ -58,7 +58,7 @@ export function Stage1CloudIntro({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <GlossaryTerm id="cloud-computing">Cloud Computing</GlossaryTerm> คือการเช่าทรัพยากรไอทีแบบ{' '}
         <GlossaryTerm id="on-demand">On-Demand</GlossaryTerm> ผ่านอินเทอร์เน็ต จ่ายตามจริงแบบ{' '}
         <GlossaryTerm id="pay-as-you-go">Pay-as-you-go</GlossaryTerm> เปลี่ยนเครื่องจริงให้เป็น{' '}

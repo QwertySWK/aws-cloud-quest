@@ -277,7 +277,7 @@ export function BossMinigame({
           {current.scenarioTh}
         </div>
 
-        <h3 className="mt-4 text-balance text-lg font-extrabold text-slate-900 dark:text-white">
+        <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">
           {current.questionTh}
         </h3>
 

@@ -45,7 +45,7 @@ export function Stage2TcoCalculator({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <GlossaryTerm id="tco">Total Cost of Ownership</GlossaryTerm> คือการเทียบต้นทุนจริงตลอดอายุการใช้งาน
         ลองติ๊กเปิด-ปิด <strong>ต้นทุนแฝง</strong> ของการตั้ง Server เองเพื่อดูว่าทำไม On-Premises มักแพงกว่าที่เห็นแค่ราคาเครื่อง
       </p>

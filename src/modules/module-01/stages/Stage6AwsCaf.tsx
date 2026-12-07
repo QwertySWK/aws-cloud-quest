@@ -120,7 +120,7 @@ export function Stage6AwsCaf({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         วางแผนย้ายองค์กรขึ้น Cloud ครบ 6 มุมมองด้วย <GlossaryTerm id="aws-caf">AWS CAF</GlossaryTerm>{' '}
         แบ่งเป็นฝั่ง <GlossaryTerm id="caf-business-perspectives">Business</GlossaryTerm> และ{' '}
         <GlossaryTerm id="caf-technical-perspectives">Technical</GlossaryTerm> กดคลิกแต่ละส่วนของวงล้อได้เลย

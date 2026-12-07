@@ -94,7 +94,7 @@ export function Stage4SixAdvantages({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         ลองปรับ Traffic ด้านล่างเพื่อเทียบ <GlossaryTerm id="capex">CapEx</GlossaryTerm>{' '}
         ที่ซื้อเครื่องเผื่อไว้ล่วงหน้า กับ <GlossaryTerm id="opex">OpEx</GlossaryTerm> และ{' '}
         <GlossaryTerm id="elasticity">Elasticity</GlossaryTerm> ที่ขยายตามการใช้งานจริง

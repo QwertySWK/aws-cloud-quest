@@ -16,7 +16,7 @@ export function Stage3EdgeLocations({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         นอกจาก Regions และ AZs แล้ว AWS ยังมี <GlossaryTerm id="edge-location">Edge Locations</GlossaryTerm>{' '}
         กระจายตามเมืองใหญ่ทั่วโลก สำหรับ <GlossaryTerm id="amazon-cloudfront">Amazon CloudFront</GlossaryTerm>{' '}
         และ <GlossaryTerm id="amazon-route53">Amazon Route 53</GlossaryTerm> เพื่อลด Latency ให้ต่ำที่สุด

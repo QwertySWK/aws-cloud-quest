@@ -71,7 +71,7 @@ export function Stage2ServiceModels({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         บริการ Cloud แบ่งเป็น 3 ระดับคือ <GlossaryTerm id="iaas">IaaS</GlossaryTerm>,{' '}
         <GlossaryTerm id="paas">PaaS</GlossaryTerm> และ <GlossaryTerm id="saas">SaaS</GlossaryTerm>{' '}
         กดที่ภาพด้านล่างเพื่อสลับดูว่าชั้นไหนที่คุณดูแล vs AWS ดูแล

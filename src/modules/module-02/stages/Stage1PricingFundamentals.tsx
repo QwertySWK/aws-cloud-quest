@@ -51,7 +51,7 @@ export function Stage1PricingFundamentals({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         ค่าใช้จ่ายบน AWS ขับเคลื่อนด้วย <GlossaryTerm id="cost-drivers">3 Cost Drivers</GlossaryTerm>{' '}
         หลัก พร้อมสิทธิ์ทดลอง <GlossaryTerm id="aws-free-tier">AWS Free Tier</GlossaryTerm> และสามารถประเมินงบล่วงหน้าด้วย{' '}
         <GlossaryTerm id="aws-pricing-calculator">AWS Pricing Calculator</GlossaryTerm>

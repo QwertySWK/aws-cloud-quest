@@ -66,7 +66,7 @@ export function Stage3DeploymentModels({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         รูปแบบการวางระบบมี 3 แบบคือ{' '}
         <GlossaryTerm id="cloud-based-deployment">Cloud-based</GlossaryTerm>,{' '}
         <GlossaryTerm id="on-premises">On-Premises</GlossaryTerm> และ{' '}

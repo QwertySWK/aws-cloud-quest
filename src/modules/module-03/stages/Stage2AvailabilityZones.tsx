@@ -19,7 +19,7 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         ภายใน 1 Region จะมีหลาย <GlossaryTerm id="availability-zone">Availability Zones</GlossaryTerm>{' '}
         ที่แยกไฟฟ้าและเน็ตเวิร์กอิสระจากกัน ลองกดสลับ <strong>Single-AZ vs Multi-AZ</strong> แล้วจำลองไฟดับดูผลลัพธ์ของ{' '}
         <GlossaryTerm id="high-availability">High Availability</GlossaryTerm> ครับ

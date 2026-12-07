@@ -112,7 +112,7 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <GlossaryTerm id="aws-region">AWS Region</GlossaryTerm> คือพื้นที่ทางภูมิศาสตร์ที่ตั้งกลุ่ม Data Center
         เวลาเลือก Region ต้องดู 4 ปัจจัยคือ{' '}
         <GlossaryTerm id="data-residency">Compliance</GlossaryTerm>,{' '}

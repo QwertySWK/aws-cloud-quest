@@ -65,7 +65,7 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         AWS Support Plans แบ่งเป็น 4 ระดับหลักตามความเร่งด่วนของงาน และมีผู้เชี่ยวชาญส่วนตัว{' '}
         <GlossaryTerm id="tam">TAM</GlossaryTerm> เฉพาะในระดับ Enterprise กดเทียบแต่ละแพ็กเกจด้านล่างได้เลย
       </p>
