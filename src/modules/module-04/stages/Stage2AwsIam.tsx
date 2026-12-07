@@ -20,21 +20,21 @@ const IAM_ITEMS: Record<
     name: 'IAM User',
     icon: User,
     shortTh: 'ตัวตนถาวรสำหรับคนหรือแอป 1 คน',
-    detailTh: 'บัญชีผู้ใช้แต่ละคนที่มีชื่อล็อกอิน รหัสผ่าน หรือ Access Key แยกของตัวเอง โดยเริ่มต้น User ใหม่จะไม่มีสิทธิ์ทำอะไรเลยจนกว่าจะแนบ Policy',
+    detailTh: 'บัญชีผู้ใช้แต่ละคนที่มีรหัสผ่านหรือ Access Key แยกของตัวเอง โดยค่าเริ่มต้นจะไม่มีสิทธิ์ใดๆ จนกว่าจะแนบ Policy',
     whenTh: 'สร้างแยกให้พนักงานแต่ละคน ห้ามแชร์รหัสผ่านร่วมกัน',
   },
   group: {
     name: 'IAM Group',
     icon: Users,
     shortTh: 'กลุ่มรวม Users เพื่อแจกสิทธิ์ทีเดียว',
-    detailTh: 'รวบรวม IAM Users ที่ทำหน้าที่คล้ายกัน เช่น กลุ่ม Developers หรือ Admins แล้วแนบ Policy ให้ทั้งกลุ่มพร้อมกัน จัดการง่ายกว่าแจกทีละคน',
+    detailTh: 'รวบรวม IAM Users ที่ทำหน้าที่คล้ายกัน เช่น Developers หรือ Admins แล้วแนบ Policy ให้ทั้งกลุ่มพร้อมกัน',
     whenTh: 'เมื่อทีมมีหลายคนและต้องการสิทธิ์ชุดเดียวกัน',
   },
   role: {
     name: 'IAM Role',
     icon: KeyRound,
     shortTh: 'สิทธิ์ชั่วคราว ไม่ต้องฝังรหัสผ่านถาวร',
-    detailTh: 'มอบสิทธิ์ชั่วคราวให้บริการ AWS เช่น EC2 หรือ Lambda เข้าไปอ่านไฟล์ใน S3 ได้อย่างปลอดภัยโดยไม่ต้องเก็บ Access Key ไว้ในโค้ด',
+    detailTh: 'มอบสิทธิ์ชั่วคราวให้บริการ AWS เช่น EC2 หรือ Lambda เข้าอ่านไฟล์ S3 ได้อย่างปลอดภัยโดยไม่ฝัง Access Key ในโค้ด',
     whenTh: 'ให้เครื่อง EC2, Lambda หรือผู้ใช้ข้ามบัญชีสวมสิทธิ์ทำงานชั่วคราว',
   },
   policy: {
@@ -149,9 +149,7 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
-          แอปที่รันบน Amazon EC2 ต้องการดึงไฟล์จาก Amazon S3 อย่างปลอดภัย{' '}
-          <br className="hidden sm:inline" />
-          โดยไม่ฝัง Access Key ถาวรไว้ในโค้ด ควรใช้อะไร?
+          แอปบน EC2 อยากอ่านไฟล์ S3 โดยไม่ฝัง Access Key ถาวรในโค้ด ควรใช้อะไร?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[

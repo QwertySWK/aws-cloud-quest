@@ -175,9 +175,16 @@ export function Stage6AwsCaf({ onComplete }: StageProps) {
                 <g
                   key={p.id}
                   onClick={() => setSelectedId(p.id)}
-                  className="cursor-pointer transition-all"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedId(p.id);
+                    }
+                  }}
+                  className="cursor-pointer transition-all focus:outline-none"
                   role="button"
                   tabIndex={0}
+                  aria-label={`เลือกมุมมอง ${p.name}`}
                 >
                   <path d={path} className={`${fillClass} transition-all duration-200`} />
                   <text

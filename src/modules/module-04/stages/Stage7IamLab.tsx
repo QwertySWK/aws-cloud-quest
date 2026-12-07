@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  AlertTriangle,
+  ArrowRight,
+  Check,
   CheckCircle2,
   ChevronRight,
-  Circle,
   ExternalLink,
   HardDrive,
   KeyRound,
@@ -13,6 +15,7 @@ import {
   Server,
   ShieldAlert,
   ShieldCheck,
+  Swords,
   Trash2,
   Users,
   User as UserIcon,
@@ -34,6 +37,7 @@ type ActionId = 's3:GetObject' | 's3:DeleteObject' | 'ec2:DescribeInstances' | '
 
 interface PolicyDef {
   id: PolicyId;
+  shortName: string;
   descTh: string;
   actions: ActionId[];
 }
@@ -41,21 +45,25 @@ interface PolicyDef {
 const POLICIES: PolicyDef[] = [
   {
     id: 'AmazonS3ReadOnlyAccess',
+    shortName: 'S3ReadOnly',
     descTh: 'อ่านและดูรายการไฟล์ใน S3 ได้อย่างเดียว (ลบไม่ได้)',
     actions: ['s3:GetObject'],
   },
   {
     id: 'AmazonS3FullAccess',
+    shortName: 'S3FullAccess',
     descTh: 'สิทธิ์เต็ม S3 ทั้งอ่าน สร้าง และลบไฟล์ได้ทั้งหมด',
     actions: ['s3:GetObject', 's3:DeleteObject'],
   },
   {
     id: 'AmazonEC2ReadOnlyAccess',
+    shortName: 'EC2ReadOnly',
     descTh: 'ดูรายการเครื่อง EC2 ได้อย่างเดียว (เปิด/ปิดไม่ได้)',
     actions: ['ec2:DescribeInstances'],
   },
   {
     id: 'AmazonEC2FullAccess',
+    shortName: 'EC2FullAccess',
     descTh: 'สิทธิ์เต็ม EC2 ดูรายการและเปิด-ปิดเครื่องได้ทั้งหมด',
     actions: ['ec2:DescribeInstances', 'ec2:RunInstances'],
   },
@@ -112,19 +120,20 @@ export function Stage7IamLab({ onComplete }: StageProps) {
 
   const completedRef = useRef(false);
 
-  // Mission checks matching AWS Academy Lab 1
+  // Granular mission checks matching AWS Academy Lab 1
   const s3Group = groups['S3-Support'];
   const ec2Group = groups['EC2-Admin'];
 
-  const task1Done =
-    s3Group.policies.includes('AmazonS3ReadOnlyAccess') &&
-    !s3Group.policies.includes('AmazonS3FullAccess') &&
-    s3Group.members.includes('user-1') &&
-    !evaluateAction('user-1', 's3:DeleteObject', groups).allowed;
+  const s3HasReadOnly = s3Group.policies.includes('AmazonS3ReadOnlyAccess');
+  const s3HasOverPrivilege = s3Group.policies.includes('AmazonS3FullAccess');
+  const s3HasUser1 = s3Group.members.includes('user-1');
+  const user1CanDelete = evaluateAction('user-1', 's3:DeleteObject', groups).allowed;
 
-  const task2Done =
-    ec2Group.policies.includes('AmazonEC2FullAccess') && ec2Group.members.includes('user-2');
+  const ec2HasFull = ec2Group.policies.includes('AmazonEC2FullAccess');
+  const ec2HasUser2 = ec2Group.members.includes('user-2');
 
+  const task1Done = s3HasReadOnly && !s3HasOverPrivilege && s3HasUser1 && !user1CanDelete;
+  const task2Done = ec2HasFull && ec2HasUser2;
   const task3Done = testedUser1Read && testedUser1DeleteBlocked && testedUser2Ec2;
 
   const completedTasksCount = [task1Done, task2Done, task3Done].filter(Boolean).length;
@@ -136,6 +145,24 @@ export function Stage7IamLab({ onComplete }: StageProps) {
       onComplete();
     }
   }, [allDone, onComplete]);
+
+  const jumpToGroup = (groupId: GroupId, tab: GroupTab = 'permissions') => {
+    setNav('groups');
+    setSelectedGroup(groupId);
+    setGroupTab(tab);
+    setShowAttachPicker(false);
+    setShowAddUserPicker(false);
+  };
+
+  const jumpToSignIn = (userId?: UserId) => {
+    setNav('signin');
+    if (userId) {
+      setSignedInUser(userId);
+      setLastBanner(null);
+    }
+    setShowAttachPicker(false);
+    setShowAddUserPicker(false);
+  };
 
   const togglePolicy = (groupId: GroupId, policyId: PolicyId) => {
     setGroups((prev) => {
@@ -173,7 +200,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
       setLastBanner({
         allowed: true,
         action,
-        messageTh: `สำเร็จ! ${signedInUser} สามารถ "${labelTh}" ได้`,
+        messageTh: `อนุญาตสำเร็จ: ${signedInUser} สามารถ "${labelTh}" ได้`,
         detail: `Allowed by ${res.sourcePolicy} (Group: ${res.sourceGroup})`,
       });
     } else {
@@ -213,38 +240,58 @@ export function Stage7IamLab({ onComplete }: StageProps) {
   const getUserGroups = (userId: UserId): GroupId[] =>
     (Object.keys(groups) as GroupId[]).filter((g) => groups[g].members.includes(userId));
 
+  const getUserPolicies = (userId: UserId): PolicyId[] => {
+    const found = new Set<PolicyId>();
+    for (const gId of getUserGroups(userId)) {
+      for (const pol of groups[gId].policies) {
+        found.add(pol);
+      }
+    }
+    return Array.from(found);
+  };
+
+  const totalAttachedPolicies =
+    groups['S3-Support'].policies.length + groups['EC2-Admin'].policies.length;
+
+  const activeUserGroups = getUserGroups(signedInUser);
+  const activeUserPolicies = getUserPolicies(signedInUser);
+
   return (
     <div className="space-y-5">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        ซ้อมมือก่อนเข้า Lab 1 บน Canvas ด้วยหน้าจำลอง{' '}
-        <GlossaryTerm id="aws-iam">AWS IAM Console</GlossaryTerm> ที่มีชื่อเมนูและปุ่มตรงกับของจริง
+        ซ้อมมือก่อนเข้า Lab 1 จริง ด้วยหน้าจำลอง{' '}
+        <GlossaryTerm id="aws-iam">AWS IAM Console</GlossaryTerm> ที่มีชื่อเมนูและสิทธิ์ตรงกับของจริง
       </p>
 
-      {/* Mini-Boss Compact HP & 3-Step Mission Bar */}
-      <div className="rounded-2xl border-2 border-violet-300/80 bg-violet-50/40 p-4 dark:border-violet-500/40 dark:bg-violet-950/25">
+      {/* Mini-Boss Header & 3 Structured Mission Cards */}
+      <div className="rounded-2xl border border-violet-200/90 bg-gradient-to-br from-violet-50/70 via-white to-slate-50/70 p-4 shadow-sm dark:border-violet-500/35 dark:from-violet-950/35 dark:via-slate-900 dark:to-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="whitespace-nowrap rounded-md bg-violet-600 px-2 py-0.5 text-[10px] font-black tracking-wider text-white">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-violet-600 px-2.5 py-1 text-[10px] font-black tracking-wider text-white shadow-sm">
+              <Swords className="h-3 w-3" />
               MINI-BOSS
             </span>
-            <span className="text-sm font-extrabold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
               IAM Gatekeeper · Lab 1 Clickthrough
-            </span>
+            </h3>
             {allDone && (
-              <span className="whitespace-nowrap rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-                DEFEATED! +60 XP
+              <span className="animate-pop-in inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                ผ่านภารกิจครบ! +60 XP
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-violet-700 dark:text-violet-300">HP</span>
+            <div className="flex items-center gap-2 rounded-xl bg-white/90 px-2.5 py-1.5 ring-1 ring-slate-200/80 dark:bg-slate-950/70 dark:ring-slate-800">
+              <span className="text-[11px] font-extrabold text-violet-700 dark:text-violet-300">
+                HP {3 - completedTasksCount}/3
+              </span>
               <div className="flex gap-1">
                 {[0, 1, 2].map((i) => (
                   <div
                     key={i}
-                    className={`h-2.5 w-7 rounded-full transition-all ${
+                    className={`h-2 w-6 rounded-full transition-all duration-300 ${
                       i < 3 - completedTasksCount
                         ? 'bg-gradient-to-r from-violet-500 to-rose-500'
                         : 'bg-slate-200 dark:bg-slate-800'
@@ -256,7 +303,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 cursor-pointer"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" />
               รีเซ็ต
@@ -264,42 +311,190 @@ export function Stage7IamLab({ onComplete }: StageProps) {
           </div>
         </div>
 
-        <ul className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
-          {[
-            {
-              done: task1Done,
-              text: '1. เข้า S3-Support → Attach AmazonS3ReadOnlyAccess + Add user-1',
-            },
-            {
-              done: task2Done,
-              text: '2. เข้า EC2-Admin → Attach AmazonEC2FullAccess + Add user-2',
-            },
-            {
-              done: task3Done,
-              text: '3. ไป Sign-in Test → เทสต์ user-1 (อ่าน/ลบ S3) และ user-2 (เปิด EC2)',
-            },
-          ].map((m, idx) => (
-            <li
-              key={idx}
-              className={`flex items-start gap-2 rounded-xl border px-3 py-2 ${
-                m.done
-                  ? 'border-emerald-300 bg-emerald-50/80 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-200'
-                  : 'border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
-              }`}
-            >
-              {m.done ? (
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-              ) : (
-                <Circle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-              )}
-              <span className="leading-relaxed">{m.text}</span>
-            </li>
-          ))}
-        </ul>
+        {/* 3 Clean Interactive Quest Cards with Sub-Checklist Pills */}
+        <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
+          {/* Mission 1 */}
+          <button
+            type="button"
+            onClick={() => jumpToGroup('S3-Support', s3HasReadOnly && !s3HasUser1 ? 'users' : 'permissions')}
+            className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition-all cursor-pointer ${
+              task1Done
+                ? 'border-emerald-300 bg-emerald-50/75 dark:border-emerald-500/40 dark:bg-emerald-500/15'
+                : 'border-slate-200 bg-white hover:border-amber-400 hover:shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-500/60'
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                  ภารกิจ 1
+                </span>
+                {task1Done ? (
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-slate-400 transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400">
+                    เปิดกลุ่ม
+                    <ArrowRight className="h-3 w-3" />
+                  </span>
+                )}
+              </div>
+              <div className="mt-1 text-xs font-extrabold text-slate-900 dark:text-white">
+                ตั้งสิทธิ์กลุ่ม S3-Support
+              </div>
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              <span
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                  s3HasReadOnly && !s3HasOverPrivilege
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200'
+                    : s3HasOverPrivilege
+                      ? 'bg-rose-100 text-rose-800 dark:bg-rose-500/25 dark:text-rose-200'
+                      : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {s3HasReadOnly && !s3HasOverPrivilege && <Check className="h-2.5 w-2.5" />}
+                S3ReadOnly
+              </span>
+              <span
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                  s3HasUser1
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {s3HasUser1 && <Check className="h-2.5 w-2.5" />}
+                + user-1
+              </span>
+            </div>
+          </button>
+
+          {/* Mission 2 */}
+          <button
+            type="button"
+            onClick={() => jumpToGroup('EC2-Admin', ec2HasFull && !ec2HasUser2 ? 'users' : 'permissions')}
+            className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition-all cursor-pointer ${
+              task2Done
+                ? 'border-emerald-300 bg-emerald-50/75 dark:border-emerald-500/40 dark:bg-emerald-500/15'
+                : 'border-slate-200 bg-white hover:border-amber-400 hover:shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-500/60'
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                  ภารกิจ 2
+                </span>
+                {task2Done ? (
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-slate-400 transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400">
+                    เปิดกลุ่ม
+                    <ArrowRight className="h-3 w-3" />
+                  </span>
+                )}
+              </div>
+              <div className="mt-1 text-xs font-extrabold text-slate-900 dark:text-white">
+                ตั้งสิทธิ์กลุ่ม EC2-Admin
+              </div>
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              <span
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                  ec2HasFull
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {ec2HasFull && <Check className="h-2.5 w-2.5" />}
+                EC2FullAccess
+              </span>
+              <span
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                  ec2HasUser2
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {ec2HasUser2 && <Check className="h-2.5 w-2.5" />}
+                + user-2
+              </span>
+            </div>
+          </button>
+
+          {/* Mission 3 */}
+          <button
+            type="button"
+            onClick={() => jumpToSignIn(!testedUser1Read || !testedUser1DeleteBlocked ? 'user-1' : 'user-2')}
+            className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition-all cursor-pointer ${
+              task3Done
+                ? 'border-emerald-300 bg-emerald-50/75 dark:border-emerald-500/40 dark:bg-emerald-500/15'
+                : 'border-slate-200 bg-white hover:border-amber-400 hover:shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-500/60'
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                  ภารกิจ 3
+                </span>
+                {task3Done ? (
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-slate-400 transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400">
+                    ไปทดสอบ
+                    <ArrowRight className="h-3 w-3" />
+                  </span>
+                )}
+              </div>
+              <div className="mt-1 text-xs font-extrabold text-slate-900 dark:text-white">
+                ทดสอบสิทธิ์ใน Sign-in Test
+              </div>
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              <span
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                  testedUser1Read
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {testedUser1Read && <Check className="h-2.5 w-2.5" />}
+                u1 อ่าน S3
+              </span>
+              <span
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                  testedUser1DeleteBlocked
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {testedUser1DeleteBlocked && <Check className="h-2.5 w-2.5" />}
+                u1 ลบไม่ได้
+              </span>
+              <span
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                  testedUser2Ec2
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {testedUser2Ec2 && <Check className="h-2.5 w-2.5" />}
+                u2 เปิด EC2
+              </span>
+            </div>
+          </button>
+        </div>
+
+        {/* Least-Privilege Warning if user accidentally attaches S3FullAccess to S3-Support */}
+        {s3HasOverPrivilege && (
+          <div className="animate-pop-in mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+            <span>
+              เกินหลัก Least Privilege: กลุ่ม S3-Support ควรมีแค่ AmazonS3ReadOnlyAccess (ให้เอา AmazonS3FullAccess ออก)
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Authentic-Style Simulated AWS IAM Console Window */}
-      <div className="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-md dark:border-slate-700 dark:bg-slate-950">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md dark:border-slate-700 dark:bg-slate-950">
         {/* AWS Console Top Nav Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 bg-[#232F3E] px-4 py-2.5 text-xs text-white">
           <div className="flex items-center gap-3">
@@ -309,13 +504,13 @@ export function Stage7IamLab({ onComplete }: StageProps) {
               </span>
               <span className="whitespace-nowrap">IAM Management Console</span>
             </span>
-            <span className="hidden text-slate-400 sm:inline">|</span>
-            <span className="hidden text-[11px] text-slate-300 sm:inline">
+            <span className="hidden text-slate-500 sm:inline">|</span>
+            <span className="hidden font-mono text-[11px] text-slate-300 sm:inline">
               {nav === 'signin' ? `Signed in as: ${signedInUser}` : 'Signed in as: lab-admin'}
             </span>
           </div>
 
-          <span className="whitespace-nowrap rounded bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+          <span className="whitespace-nowrap rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
             Global
           </span>
         </div>
@@ -323,8 +518,8 @@ export function Stage7IamLab({ onComplete }: StageProps) {
         {/* Console Body: Left Sidebar + Main Workspace */}
         <div className="grid min-h-[380px] md:grid-cols-12">
           {/* Left IAM Navigation Sidebar */}
-          <aside className="border-b border-slate-200 bg-slate-50 p-3 md:col-span-3 md:border-r md:border-b-0 dark:border-slate-800 dark:bg-slate-900/70">
-            <div className="mb-2 px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+          <aside className="border-b border-slate-200 bg-slate-50/90 p-3 md:col-span-3 md:border-r md:border-b-0 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="mb-2 px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
               Access management
             </div>
             <nav className="flex flex-row gap-1 overflow-x-auto md:flex-col">
@@ -346,14 +541,19 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                       setShowAttachPicker(false);
                       setShowAddUserPicker(false);
                     }}
-                    className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-left text-xs font-bold transition-colors cursor-pointer ${
+                    className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-left text-xs font-bold transition-colors cursor-pointer ${
                       active
-                        ? 'bg-amber-500 text-slate-950'
+                        ? 'bg-amber-500 text-slate-950 shadow-xs'
                         : 'text-slate-700 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800'
                     }`}
                   >
-                    <Icon className="h-3.5 w-3.5 shrink-0" />
-                    <span>{label}</span>
+                    <span className="inline-flex items-center gap-2">
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
+                      <span>{label}</span>
+                    </span>
+                    {id === 'signin' && task1Done && task2Done && !task3Done && !active && (
+                      <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
+                    )}
                   </button>
                 );
               })}
@@ -372,7 +572,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                   <button
                     type="button"
                     onClick={() => setNav('groups')}
-                    className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-left hover:border-amber-400 dark:border-slate-800 dark:bg-slate-900 cursor-pointer"
+                    className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-left transition-colors hover:border-amber-400 dark:border-slate-800 dark:bg-slate-900 cursor-pointer"
                   >
                     <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                       User groups
@@ -384,7 +584,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                   <button
                     type="button"
                     onClick={() => setNav('users')}
-                    className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-left hover:border-amber-400 dark:border-slate-800 dark:bg-slate-900 cursor-pointer"
+                    className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-left transition-colors hover:border-amber-400 dark:border-slate-800 dark:bg-slate-900 cursor-pointer"
                   >
                     <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                       Users
@@ -393,12 +593,12 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                       2
                     </div>
                   </button>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
                     <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                      Policies
+                      Attached policies
                     </div>
                     <div className="mt-1 text-2xl font-extrabold text-slate-800 dark:text-slate-200">
-                      {POLICIES.length}
+                      {totalAttachedPolicies}
                     </div>
                   </div>
                 </div>
@@ -408,11 +608,11 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                     Sign-in URL for IAM users in this account
                   </div>
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[11px] text-sky-700 dark:border-slate-700 dark:bg-slate-950 dark:text-sky-300">
-                    <span>https://123456789012.signin.aws.amazon.com/console</span>
+                    <span className="truncate">https://123456789012.signin.aws.amazon.com/console</span>
                     <button
                       type="button"
-                      onClick={() => setNav('signin')}
-                      className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-amber-500 px-2.5 py-1 font-sans text-[11px] font-extrabold text-slate-950 hover:bg-amber-400 cursor-pointer"
+                      onClick={() => jumpToSignIn()}
+                      className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-amber-500 px-2.5 py-1 font-sans text-[11px] font-extrabold text-slate-950 transition-colors hover:bg-amber-400 cursor-pointer"
                     >
                       <ExternalLink className="h-3 w-3" />
                       เปิดหน้า Sign-in Test
@@ -466,17 +666,16 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                             <td className="px-4 py-3">
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setSelectedGroup(gId);
-                                  setGroupTab('permissions');
-                                }}
+                                onClick={() => jumpToGroup(gId, 'permissions')}
                                 className="font-extrabold text-sky-600 hover:underline dark:text-sky-400 cursor-pointer"
                               >
                                 {gId}
                               </button>
                             </td>
                             <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
-                              {groups[gId].members.length}
+                              {groups[gId].members.length > 0
+                                ? groups[gId].members.join(', ')
+                                : '0'}
                             </td>
                             <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
                               {groups[gId].policies.length > 0
@@ -489,23 +688,29 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                     </table>
                   </div>
                 ) : (
-                  /* Group Detail View (just like real AWS Console!) */
+                  /* Group Detail View */
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
-                        {selectedGroup}
-                      </h3>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                          {selectedGroup}
+                        </h3>
+                        {((selectedGroup === 'S3-Support' && task1Done) ||
+                          (selectedGroup === 'EC2-Admin' && task2Done)) && (
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                            <Check className="h-3 w-3" />
+                            ตั้งค่าครบแล้ว
+                          </span>
+                        )}
+                      </div>
+
                       <div className="flex gap-1.5">
                         {(['S3-Support', 'EC2-Admin'] as const).map((gId) => (
                           <button
                             key={gId}
                             type="button"
-                            onClick={() => {
-                              setSelectedGroup(gId);
-                              setShowAttachPicker(false);
-                              setShowAddUserPicker(false);
-                            }}
-                            className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
+                            onClick={() => jumpToGroup(gId, 'permissions')}
+                            className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
                               selectedGroup === gId
                                 ? 'bg-amber-500 text-slate-950'
                                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
@@ -517,8 +722,8 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                       </div>
                     </div>
 
-                    {/* AWS Console Inner Tabs: Users | Permissions */}
-                    <div className="flex gap-4 border-b border-slate-200 dark:border-slate-800">
+                    {/* AWS Console Inner Tabs: Permissions | Users */}
+                    <div className="flex gap-5 border-b border-slate-200 dark:border-slate-800">
                       {(
                         [
                           { id: 'permissions', label: `Permissions (${groups[selectedGroup].policies.length})` },
@@ -533,7 +738,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                             setShowAttachPicker(false);
                             setShowAddUserPicker(false);
                           }}
-                          className={`border-b-2 pb-2 text-xs font-extrabold transition-colors cursor-pointer ${
+                          className={`whitespace-nowrap border-b-2 pb-2 text-xs font-extrabold transition-colors cursor-pointer ${
                             groupTab === tab.id
                               ? 'border-amber-500 text-amber-600 dark:text-amber-400'
                               : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
@@ -554,7 +759,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                           <button
                             type="button"
                             onClick={() => setShowAttachPicker((prev) => !prev)}
-                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-400 cursor-pointer"
+                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 transition-colors hover:bg-amber-400 cursor-pointer"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             Attach policies
@@ -616,7 +821,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                                 className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-900"
                               >
                                 <div className="flex items-center gap-2">
-                                  <KeyRound className="h-3.5 w-3.5 text-amber-500" />
+                                  <KeyRound className="h-3.5 w-3.5 shrink-0 text-amber-500" />
                                   <span className="font-mono font-bold text-slate-900 dark:text-white">
                                     {polId}
                                   </span>
@@ -624,13 +829,29 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                                 <button
                                   type="button"
                                   onClick={() => togglePolicy(selectedGroup, polId)}
-                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 hover:underline dark:text-rose-400 cursor-pointer"
+                                  className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-bold text-rose-600 hover:underline dark:text-rose-400 cursor-pointer"
                                 >
                                   <Trash2 className="h-3 w-3" />
                                   Remove
                                 </button>
                               </div>
                             ))}
+
+                            {/* Helpful next-step nudge to Users tab */}
+                            {groups[selectedGroup].members.length === 0 && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setGroupTab('users');
+                                  setShowAttachPicker(false);
+                                  setShowAddUserPicker(true);
+                                }}
+                                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-600 hover:underline dark:text-sky-400 cursor-pointer"
+                              >
+                                ต่อไป: เพิ่มสมาชิกในแท็บ Users
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </button>
+                            )}
                           </div>
                         )}
                       </div>
@@ -646,7 +867,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                           <button
                             type="button"
                             onClick={() => setShowAddUserPicker((prev) => !prev)}
-                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-400 cursor-pointer"
+                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 transition-colors hover:bg-amber-400 cursor-pointer"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             Add users
@@ -662,7 +883,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                                   key={uId}
                                   type="button"
                                   onClick={() => toggleMember(selectedGroup, uId)}
-                                  className={`inline-flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-bold cursor-pointer ${
+                                  className={`inline-flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                                     inGroup
                                       ? 'border-emerald-500 bg-emerald-500 text-white'
                                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
@@ -693,12 +914,34 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                                 <button
                                   type="button"
                                   onClick={() => toggleMember(selectedGroup, uId)}
-                                  className="text-[11px] font-bold text-rose-600 hover:underline dark:text-rose-400 cursor-pointer"
+                                  className="whitespace-nowrap text-[11px] font-bold text-rose-600 hover:underline dark:text-rose-400 cursor-pointer"
                                 >
                                   Remove
                                 </button>
                               </div>
                             ))}
+
+                            {/* Helpful next-step nudge */}
+                            {selectedGroup === 'S3-Support' && task1Done && !task2Done && (
+                              <button
+                                type="button"
+                                onClick={() => jumpToGroup('EC2-Admin', 'permissions')}
+                                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-600 hover:underline dark:text-sky-400 cursor-pointer"
+                              >
+                                ต่อไป: ตั้งค่ากลุ่ม EC2-Admin
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                            {task1Done && task2Done && !task3Done && (
+                              <button
+                                type="button"
+                                onClick={() => jumpToSignIn('user-1')}
+                                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-600 hover:underline dark:text-emerald-400 cursor-pointer"
+                              >
+                                ตั้งค่าครบทั้ง 2 กลุ่มแล้ว! ไปทดสอบใน Sign-in Test
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </button>
+                            )}
                           </div>
                         )}
                       </div>
@@ -735,11 +978,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                             <td className="px-4 py-3">
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setSignedInUser(uId);
-                                  setLastBanner(null);
-                                  setNav('signin');
-                                }}
+                                onClick={() => jumpToSignIn(uId)}
                                 className="whitespace-nowrap font-bold text-sky-600 hover:underline dark:text-sky-400 cursor-pointer"
                               >
                                 Test sign-in →
@@ -754,7 +993,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
               </div>
             )}
 
-            {/* VIEW 4: SIGN-IN TEST (Simulate Incognito AWS Console as user-1 / user-2) */}
+            {/* VIEW 4: SIGN-IN TEST */}
             {nav === 'signin' && (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -763,7 +1002,7 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                       IAM User Sign-in Simulator
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      เลือกบัญชีแล้วลองกดใช้งาน Amazon S3 และ Amazon EC2 เหมือนล็อกอินในแท็บใหม่
+                      สลับบัญชีแล้วลองกดใช้งาน S3 และ EC2 เพื่อเช็กผลลัพธ์ของ Policy ที่ตั้งไว้
                     </p>
                   </div>
 
@@ -776,9 +1015,9 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                           setSignedInUser(uId);
                           setLastBanner(null);
                         }}
-                        className={`whitespace-nowrap rounded-lg px-3 py-1.5 font-mono text-xs font-extrabold cursor-pointer ${
+                        className={`whitespace-nowrap rounded-lg px-3 py-1.5 font-mono text-xs font-extrabold transition-colors cursor-pointer ${
                           signedInUser === uId
-                            ? 'bg-amber-500 text-slate-950'
+                            ? 'bg-amber-500 text-slate-950 shadow-xs'
                             : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200'
                         }`}
                       >
@@ -788,50 +1027,124 @@ export function Stage7IamLab({ onComplete }: StageProps) {
                   </div>
                 </div>
 
+                {/* Live Active Identity Summary Bar */}
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/90 px-3.5 py-2.5 text-[11px] dark:border-slate-800 dark:bg-slate-900">
+                  <span className="font-bold text-slate-500 dark:text-slate-400">
+                    สิทธิ์ปัจจุบันของ <strong className="font-mono text-slate-900 dark:text-white">{signedInUser}</strong>:
+                  </span>
+                  {activeUserGroups.length === 0 ? (
+                    <span className="rounded-md bg-slate-200/80 px-2 py-0.5 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                      ยังไม่อยู่ในกลุ่มใด (Default Implicit Deny)
+                    </span>
+                  ) : (
+                    <>
+                      {activeUserGroups.map((g) => (
+                        <span
+                          key={g}
+                          className="whitespace-nowrap rounded-md bg-sky-100 px-2 py-0.5 font-bold text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
+                        >
+                          Group: {g}
+                        </span>
+                      ))}
+                      {activeUserPolicies.map((p) => (
+                        <span
+                          key={p}
+                          className="whitespace-nowrap rounded-md bg-amber-100 px-2 py-0.5 font-mono font-bold text-amber-900 dark:bg-amber-500/20 dark:text-amber-300"
+                        >
+                          {p}
+                        </span>
+                      ))}
+                    </>
+                  )}
+                </div>
+
                 {/* Live AWS Service Test Cards */}
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900">
                     <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900 dark:text-white">
                       <HardDrive className="h-4 w-4 text-amber-500" />
                       Amazon S3 Console
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-3 grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => runConsoleAction('s3:GetObject', 'อ่านไฟล์ S3')}
-                        className="whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-amber-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
+                        className={`flex flex-col items-start rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
+                          signedInUser === 'user-1' && testedUser1Read
+                            ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-500/40 dark:bg-emerald-500/15'
+                            : 'border-slate-200 bg-white hover:border-amber-400 dark:border-slate-700 dark:bg-slate-800'
+                        }`}
                       >
-                        View bucket files
+                        <span className="flex w-full items-center justify-between gap-1 text-xs font-bold text-slate-900 dark:text-white">
+                          <span className="whitespace-nowrap">View files</span>
+                          {signedInUser === 'user-1' && testedUser1Read && (
+                            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          )}
+                        </span>
+                        <span className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                          s3:GetObject
+                        </span>
                       </button>
+
                       <button
                         type="button"
                         onClick={() => runConsoleAction('s3:DeleteObject', 'ลบไฟล์ S3')}
-                        className="whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-rose-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
+                        className={`flex flex-col items-start rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
+                          signedInUser === 'user-1' && testedUser1DeleteBlocked
+                            ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-500/40 dark:bg-emerald-500/15'
+                            : 'border-slate-200 bg-white hover:border-rose-400 dark:border-slate-700 dark:bg-slate-800'
+                        }`}
                       >
-                        Delete object
+                        <span className="flex w-full items-center justify-between gap-1 text-xs font-bold text-slate-900 dark:text-white">
+                          <span className="whitespace-nowrap">Delete object</span>
+                          {signedInUser === 'user-1' && testedUser1DeleteBlocked && (
+                            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          )}
+                        </span>
+                        <span className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                          s3:DeleteObject
+                        </span>
                       </button>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900">
                     <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900 dark:text-white">
                       <Server className="h-4 w-4 text-sky-500" />
                       Amazon EC2 Console
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-3 grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => runConsoleAction('ec2:DescribeInstances', 'ดูรายการ EC2')}
-                        className="whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-amber-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
+                        className="flex flex-col items-start rounded-xl border border-slate-200 bg-white p-2.5 text-left transition-all hover:border-amber-400 dark:border-slate-700 dark:bg-slate-800 cursor-pointer"
                       >
-                        View instances
+                        <span className="whitespace-nowrap text-xs font-bold text-slate-900 dark:text-white">
+                          View instances
+                        </span>
+                        <span className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                          ec2:Describe
+                        </span>
                       </button>
+
                       <button
                         type="button"
                         onClick={() => runConsoleAction('ec2:RunInstances', 'เปิดเครื่อง EC2')}
-                        className="whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-amber-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
+                        className={`flex flex-col items-start rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
+                          signedInUser === 'user-2' && testedUser2Ec2
+                            ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-500/40 dark:bg-emerald-500/15'
+                            : 'border-slate-200 bg-white hover:border-amber-400 dark:border-slate-700 dark:bg-slate-800'
+                        }`}
                       >
-                        Launch instance
+                        <span className="flex w-full items-center justify-between gap-1 text-xs font-bold text-slate-900 dark:text-white">
+                          <span className="whitespace-nowrap">Launch EC2</span>
+                          {signedInUser === 'user-2' && testedUser2Ec2 && (
+                            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          )}
+                        </span>
+                        <span className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                          ec2:RunInstances
+                        </span>
                       </button>
                     </div>
                   </div>

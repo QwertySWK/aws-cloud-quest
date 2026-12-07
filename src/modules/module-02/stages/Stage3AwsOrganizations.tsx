@@ -44,7 +44,7 @@ export function Stage3AwsOrganizations({ onComplete }: StageProps) {
           <button
             type="button"
             onClick={() => setConsolidated((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
               consolidated
                 ? 'border-emerald-500 bg-emerald-500 text-white'
                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
@@ -139,8 +139,8 @@ export function Stage3AwsOrganizations({ onComplete }: StageProps) {
           <Zap className="h-4 w-4" />
           เช็กความเข้าใจสั้นๆ
         </div>
-        <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
-          ข้อดีสำคัญอีกอย่างของ Consolidated Billing นอกจากการรวมใบแจ้งหนี้เป็นบิลเดียวคืออะไร?
+        <p className="mt-1.5 text-left text-sm font-bold leading-relaxed text-slate-900 dark:text-white">
+          นอกจากรวมบิลเป็นใบเดียว Consolidated Billing มีข้อดีสำคัญอะไรอีก?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[

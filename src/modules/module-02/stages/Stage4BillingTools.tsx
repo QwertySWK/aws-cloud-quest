@@ -10,28 +10,28 @@ const TOOLS: { key: ToolKey; name: string; icon: typeof Calculator; whenTh: stri
     key: 'calculator',
     name: 'Pricing Calculator',
     icon: Calculator,
-    whenTh: 'ประเมินงบประมาณล่วงหน้า ก่อนเริ่มสร้างระบบจริง',
+    whenTh: 'ประเมินงบประมาณล่วงหน้า\nก่อนเริ่มสร้างระบบจริงบน AWS',
     accent: 'text-sky-600 bg-sky-100 dark:bg-sky-500/20 dark:text-sky-300',
   },
   {
     key: 'explorer',
     name: 'Cost Explorer',
     icon: BarChart3,
-    whenTh: 'ดูกราฟค่าใช้จ่ายย้อนหลัง 12 เดือน และคาดการณ์แนวโน้ม',
+    whenTh: 'ดูกราฟค่าใช้จ่ายย้อนหลัง 12 เดือน\nพร้อมคาดการณ์แนวโน้มในอนาคต',
     accent: 'text-amber-600 bg-amber-100 dark:bg-amber-500/20 dark:text-amber-300',
   },
   {
     key: 'budgets',
     name: 'AWS Budgets',
     icon: BellRing,
-    whenTh: 'ตั้งเพดานงบและส่งแจ้งเตือนทันทีเมื่อค่าใช้จ่ายใกล้เกิน',
+    whenTh: 'ตั้งเพดานงบและส่งแจ้งเตือนทันที\nเมื่อยอดใช้จ่ายกำลังจะเกินงบ',
     accent: 'text-rose-600 bg-rose-100 dark:bg-rose-500/20 dark:text-rose-300',
   },
   {
     key: 'cur',
     name: 'Cost & Usage Report',
     icon: FileSpreadsheet,
-    whenTh: 'ไฟล์บิลละเอียดที่สุดระดับรายชั่วโมง ส่งลง S3 ไปวิเคราะห์ต่อ',
+    whenTh: 'ไฟล์บิลละเอียดสุดระดับรายชั่วโมง\nส่งออกลง S3 เพื่อนำไปทำ BI ต่อ',
     accent: 'text-emerald-600 bg-emerald-100 dark:bg-emerald-500/20 dark:text-emerald-300',
   },
 ];
@@ -39,22 +39,22 @@ const TOOLS: { key: ToolKey; name: string; icon: typeof Calculator; whenTh: stri
 const SCENARIOS: { id: string; text: string; answer: ToolKey }[] = [
   {
     id: 't1',
-    text: 'อยากให้ระบบส่งอีเมลเตือนทันทีถ้าค่าใช้จ่ายเดือนนี้กำลังจะเกิน $500',
+    text: 'อยากให้ส่งอีเมลเตือนทันทีถ้าค่าใช้จ่ายเดือนนี้กำลังจะเกิน $500',
     answer: 'budgets',
   },
   {
     id: 't2',
-    text: 'ก่อนเริ่มโปรเจกต์ อยากรู้คร่าวๆ ว่าถ้าเปิด EC2 3 เครื่อง + RDS 1 ตัวจะเสียเดือนละกี่บาท',
+    text: 'ก่อนเริ่มโปรเจกต์ อยากประเมินว่าเปิด EC2 3 เครื่อง + RDS 1 ตัวจะเสียเดือนละเท่าไร',
     answer: 'calculator',
   },
   {
     id: 't3',
-    text: 'อยากเปิดดูกราฟว่า 6 เดือนที่ผ่านมาบริการ AWS ตัวไหนกินงบเยอะที่สุด',
+    text: 'อยากเปิดดูกราฟว่า 6 เดือนที่ผ่านมาบริการ AWS ตัวไหนกินงบเยอะสุด',
     answer: 'explorer',
   },
   {
     id: 't4',
-    text: 'ทีมบัญชีต้องการไฟล์ตารางข้อมูลค่าใช้จ่ายละเอียดยิบรายชั่วโมงไปวิเคราะห์ต่อ',
+    text: 'ทีมบัญชีอยากได้ไฟล์บิลละเอียดระดับรายชั่วโมงไปวิเคราะห์ต่อ',
     answer: 'cur',
   },
 ];
@@ -97,7 +97,7 @@ export function Stage4BillingTools({ onComplete }: StageProps) {
               </div>
               <div>
                 <h3 className="whitespace-nowrap text-sm font-extrabold text-slate-900 dark:text-white">{tool.name}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   {tool.whenTh}
                 </p>
               </div>

@@ -8,12 +8,31 @@ import {
   RotateCcw,
   RotateCw,
   Search,
+  Shuffle,
   Trophy,
   X,
 } from 'lucide-react';
 import { GLOSSARY_ENTRIES } from '../data/glossary';
 
 type DrawerMode = 'list' | 'flashcards';
+
+const MODULE_FILTER_OPTIONS = Array.from(
+  new Set(GLOSSARY_ENTRIES.map((e) => e.moduleId))
+)
+  .sort()
+  .map((id) => ({
+    id,
+    label: `M${Number(id.replace('module-', ''))}`,
+  }));
+
+function shuffleIds(ids: string[]): string[] {
+  const copy = [...ids];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 interface GlossaryDrawerProps {
   isOpen: boolean;
@@ -37,6 +56,7 @@ export function GlossaryDrawer({
   const [mode, setMode] = useState<DrawerMode>('list');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'saved'>('all');
+  const [moduleFilter, setModuleFilter] = useState<string>('all');
   const [queueIds, setQueueIds] = useState<string[]>([]);
   const [masteredIds, setMasteredIds] = useState<string[]>([]);
   const [sessionTotal, setSessionTotal] = useState<number>(0);
@@ -57,6 +77,7 @@ export function GlossaryDrawer({
     setMode('list');
     setQuery('');
     setFilter('all');
+    setModuleFilter('all');
   }, [focusTermId]);
 
   useEffect(() => {
@@ -68,13 +89,12 @@ export function GlossaryDrawer({
   }, [isOpen, focusTermId, query, filter, mode]);
 
   const deckIds = useMemo(() => {
-    if (filter === 'saved') {
-      return GLOSSARY_ENTRIES.filter((entry) => savedIds.includes(entry.id)).map(
-        (entry) => entry.id,
-      );
-    }
-    return GLOSSARY_ENTRIES.map((entry) => entry.id);
-  }, [filter, savedIds]);
+    return GLOSSARY_ENTRIES.filter((entry) => {
+      if (filter === 'saved' && !savedIds.includes(entry.id)) return false;
+      if (moduleFilter !== 'all' && entry.moduleId !== moduleFilter) return false;
+      return true;
+    }).map((entry) => entry.id);
+  }, [filter, moduleFilter, savedIds]);
 
   const startFlashcardSession = useCallback((ids: string[]) => {
     setQueueIds(ids);
@@ -83,13 +103,13 @@ export function GlossaryDrawer({
     setIsFlipped(false);
   }, []);
 
-  // Reset session when entering flashcards mode or switching filter
+  // Reset session when entering flashcards mode or switching filters
   useEffect(() => {
     if (mode !== 'flashcards') return;
     startFlashcardSession(deckIds);
-    // Intentionally depend on mode, filter, and deckIds.length===0 transitions via filter change
+    // Intentionally depend on mode and filter controls
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, filter]);
+  }, [mode, filter, moduleFilter]);
 
   // If user had 0 saved cards and bookmarks new ones while in saved flashcards mode
   useEffect(() => {
@@ -102,6 +122,7 @@ export function GlossaryDrawer({
     const q = query.trim().toLowerCase();
     return GLOSSARY_ENTRIES.filter((entry) => {
       if (filter === 'saved' && !savedIds.includes(entry.id)) return false;
+      if (moduleFilter !== 'all' && entry.moduleId !== moduleFilter) return false;
       if (!q) return true;
       return (
         entry.termEn.toLowerCase().includes(q) ||
@@ -109,17 +130,17 @@ export function GlossaryDrawer({
         entry.explanationTh.toLowerCase().includes(q)
       );
     });
-  }, [query, filter, savedIds]);
+  }, [query, filter, moduleFilter, savedIds]);
 
   const currentCardId = queueIds[0];
   const currentEntry = currentCardId ? ENTRY_BY_ID.get(currentCardId) : undefined;
 
-  const handleFlipCard = () => {
+  const handleFlipCard = useCallback(() => {
     setIsFlipped((prev) => !prev);
     onFlipSfx?.();
-  };
+  }, [onFlipSfx]);
 
-  const handleReviewAgain = () => {
+  const handleReviewAgain = useCallback(() => {
     if (!currentCardId) return;
     setQueueIds((prev) => {
       if (prev.length <= 1) return prev;
@@ -127,15 +148,52 @@ export function GlossaryDrawer({
     });
     setIsFlipped(false);
     onFlipSfx?.();
-  };
+  }, [currentCardId, onFlipSfx]);
 
-  const handleMarkMastered = () => {
+  const handleMarkMastered = useCallback(() => {
     if (!currentCardId) return;
     setMasteredIds((prev) => (prev.includes(currentCardId) ? prev : [...prev, currentCardId]));
     setQueueIds((prev) => prev.slice(1));
     setIsFlipped(false);
     onFlipSfx?.();
-  };
+  }, [currentCardId, onFlipSfx]);
+
+  const handleShuffleDeck = useCallback(() => {
+    startFlashcardSession(shuffleIds(deckIds));
+    onFlipSfx?.();
+  }, [deckIds, startFlashcardSession, onFlipSfx]);
+
+  // Flashcards keyboard shortcuts: Space to flip, ArrowLeft review again, ArrowRight mastered
+  useEffect(() => {
+    if (!isOpen || mode !== 'flashcards' || !currentEntry) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.key === ' ') {
+        e.preventDefault();
+        handleFlipCard();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handleReviewAgain();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleMarkMastered();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, mode, currentEntry, handleFlipCard, handleReviewAgain, handleMarkMastered]);
 
   if (!isOpen) return null;
 
@@ -250,6 +308,35 @@ export function GlossaryDrawer({
               ที่บันทึกไว้ · {savedIds.length}
             </button>
           </div>
+
+          {/* Module filter pills */}
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="กรองตามโมดูล">
+            <button
+              type="button"
+              onClick={() => setModuleFilter('all')}
+              className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
+                moduleFilter === 'all'
+                  ? 'bg-amber-500 text-slate-950'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+              }`}
+            >
+              ทุกโมดูล
+            </button>
+            {MODULE_FILTER_OPTIONS.map((mod) => (
+              <button
+                key={mod.id}
+                type="button"
+                onClick={() => setModuleFilter(mod.id)}
+                className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
+                  moduleFilter === mod.id
+                    ? 'bg-amber-500 text-slate-950'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                }`}
+              >
+                {mod.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {mode === 'list' ? (
@@ -341,13 +428,26 @@ export function GlossaryDrawer({
               <div className="flex flex-1 flex-col gap-4">
                 {/* Session progress */}
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-bold text-slate-800 dark:text-slate-100">
                       จำได้แล้ว {masteredCount} / {sessionTotal} คำ
                     </span>
-                    <span className="text-slate-500 dark:text-slate-400">
-                      {queueIds.length > 0 ? `เหลือ ${queueIds.length} คำ` : 'ครบทุกคำแล้ว'}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-slate-500 dark:text-slate-400">
+                        {queueIds.length > 0 ? `เหลือ ${queueIds.length} คำ` : 'ครบทุกคำแล้ว'}
+                      </span>
+                      {deckIds.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={handleShuffleDeck}
+                          className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 cursor-pointer"
+                          title="สุ่มลำดับการ์ดใหม่"
+                        >
+                          <Shuffle className="h-3 w-3" />
+                          <span>สุ่ม</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div
@@ -508,6 +608,9 @@ export function GlossaryDrawer({
                         <span>จำได้แล้ว</span>
                       </button>
                     </div>
+                    <p className="hidden text-center text-[11px] text-slate-400 sm:block">
+                      คีย์ลัด: Space พลิกการ์ด · ← ทบทวนอีกที · → จำได้แล้ว
+                    </p>
                   </>
                 )}
               </div>

@@ -17,23 +17,24 @@ const DRIVERS: Record<
 > = {
   compute: {
     title: 'Compute',
-    subtitle: 'คิดตามชั่วโมงหรือวินาทีที่เปิดใช้งาน',
-    detailTh: 'ค่าพลังประมวลผล เช่น Amazon EC2 หรือ Lambda ยิ่งสเปกเครื่องสูงหรือเปิดนานยิ่งจ่ายเพิ่ม ปิดเครื่องเมื่อไรก็หยุดคิดค่า Compute ทันที',
-    tipTh: 'หากรู้ว่าจะใช้นาน 1–3 ปี จองแบบ Reserved หรือ Savings Plans จะลดราคาได้สูงสุดถึง ~72%',
+    subtitle: 'คิดตามเวลาที่เปิดใช้งาน',
+    detailTh:
+      'ค่าพลังประมวลผล เช่น EC2 หรือ Lambda ยิ่งสเปกสูงหรือเปิดนานยิ่งจ่ายเพิ่ม ปิดเครื่องเมื่อไรหยุดคิดเงินทันที',
+    tipTh: 'หากรันต่อเนื่อง 1–3 ปี จองแบบ Reserved หรือ Savings Plans จะลดราคาได้สูงสุด ~72%',
   },
   storage: {
     title: 'Storage',
     subtitle: 'คิดตามปริมาณ GB ต่อเดือน',
-    detailTh: 'ค่าพื้นที่เก็บข้อมูล เช่น Amazon S3 หรือ EBS คิดตามปริมาณจริงที่เก็บ ยิ่งเก็บเยอะยิ่งได้เรทราคาต่อ GB ถูกลงแบบขั้นบันได',
-    tipTh: 'Volume Discount: บน S3 ยิ่งเก็บข้อมูลหลาย TB ราคาต่อ GB จะยิ่งถูกลงอัตโนมัติ',
+    detailTh:
+      'ค่าพื้นที่เก็บข้อมูล เช่น Amazon S3 หรือ EBS คิดตามขนาดจริงที่เก็บ ยิ่งเก็บเยอะราคาต่อ GB ยิ่งถูกลง',
+    tipTh: 'Volume Discount บน S3 ยิ่งเก็บข้อมูลหลาย TB เรทราคาต่อ GB จะยิ่งถูกลงอัตโนมัติ',
   },
   transfer: {
     title: 'Data Transfer',
     subtitle: 'ขาเข้าฟรี · ขาออกและข้าม AZ คิดเงิน',
     detailTh:
-      'กฎเหล็กออกสอบบ่อยมาก: Inbound ขาเข้า AWS มักฟรี แต่ Outbound ออกสู่อินเทอร์เน็ต, Cross-Region และ Cross-AZ ภายใน Region เดียวกันมีค่าบริการ',
-    tipTh:
-      'จำง่ายๆ: Inbound เข้า AWS ฟรี · Outbound ออกเน็ต, Cross-Region และ Cross-AZ ใน Region เดียวกันคิดค่าบริการ',
+      'ข้อมูลขาเข้า AWS (Inbound) มักฟรี แต่ข้อมูลขาออกสู่อินเทอร์เน็ต, Cross-Region และ Cross-AZ มีค่าบริการ',
+    tipTh: 'จำง่ายๆ: ขาเข้า AWS ฟรี · ขาออกเน็ต, Cross-Region และ Cross-AZ ใน Region เดียวกันคิดเงิน',
   },
 };
 

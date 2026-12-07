@@ -6,19 +6,19 @@ import { GlossaryTerm } from '../../../components/GlossaryTerm';
 const EDGE_QUIZ_OPTIONS = [
   {
     label: 'Amazon Route 53',
-    feedback: 'Route 53 คือบริการ DNS สำหรับแปลงชื่อโดเมนครับ ส่วนบริการ CDN ที่แคชวิดีโอและรูปภาพคือ Amazon CloudFront',
+    feedback: 'Route 53 คือบริการ DNS แปลงชื่อโดเมนครับ ส่วน CDN ที่แคชไฟล์คือ Amazon CloudFront',
   },
   {
     label: 'Amazon CloudFront',
-    feedback: 'เป๊ะเลย! Amazon CloudFront คือบริการ CDN ที่กระจายและแคชไฟล์ผ่าน Edge Locations ทั่วโลก',
+    feedback: 'เป๊ะเลย! Amazon CloudFront คือ CDN ที่กระจายและแคชไฟล์ผ่าน Edge Locations ทั่วโลก',
   },
   {
     label: 'Amazon VPC',
-    feedback: 'Amazon VPC ใช้สร้างเครือข่ายส่วนตัวภายใน Region ครับ ส่วนบริการ CDN ที่แคชไฟล์ผ่าน Edge Locations คือ Amazon CloudFront',
+    feedback: 'Amazon VPC ใช้สร้างเครือข่ายส่วนตัวใน Region ครับ ส่วน CDN แคชไฟล์คือ Amazon CloudFront',
   },
   {
     label: 'AWS Direct Connect',
-    feedback: 'Direct Connect คือสายเชื่อมต่อส่วนตัวจาก On-Premises เข้า AWS ครับ ส่วนบริการ CDN ที่แคชไฟล์คือ Amazon CloudFront',
+    feedback: 'Direct Connect คือสายเชื่อมต่อส่วนตัวเข้า AWS ครับ ส่วน CDN แคชไฟล์คือ Amazon CloudFront',
   },
 ];
 
@@ -167,7 +167,7 @@ export function Stage3EdgeLocations({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
-          บริการใดของ AWS ที่ใช้ Edge Locations แคชวิดีโอและรูปภาพให้ผู้ใช้ทั่วโลกโหลดไวขึ้น?
+          บริการใดของ AWS ใช้ Edge Locations แคชวิดีโอและรูปให้ผู้ใช้ทั่วโลกโหลดไว?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {EDGE_QUIZ_OPTIONS.map((opt, idx) => (

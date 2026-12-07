@@ -26,7 +26,7 @@ const REGIONS: Record<
     name: 'Thailand',
     coords: [100.5018, 13.7563],
     latencyMs: 8,
-    complianceTh: 'เก็บข้อมูลในไทยตามกฎหมาย PDPA',
+    complianceTh: 'เก็บข้อมูลในไทยตาม PDPA',
     servicesTh: 'รองรับบริการหลักในไทย',
     priceTh: 'ระดับกลาง',
   },
@@ -35,8 +35,8 @@ const REGIONS: Record<
     name: 'Singapore',
     coords: [103.8198, 1.3521],
     latencyMs: 32,
-    complianceTh: 'ศูนย์กลางอาเซียน รองรับบริการครบมาก',
-    servicesTh: 'รองรับบริการหลักครบถ้วน',
+    complianceTh: 'ศูนย์กลางอาเซียน มาตรฐานครบ',
+    servicesTh: 'บริการหลักครบถ้วน',
     priceTh: 'ระดับกลาง',
   },
   jp: {
@@ -45,17 +45,17 @@ const REGIONS: Record<
     coords: [139.6917, 35.6895],
     latencyMs: 85,
     complianceTh: 'เหมาะกับข้อมูลที่ต้องอยู่ในญี่ปุ่น',
-    servicesTh: 'รองรับบริการใหม่ๆ รวดเร็ว',
-    priceTh: 'ระดับกลาง-สูง',
+    servicesTh: 'บริการใหม่เข้าถึงได้ไว',
+    priceTh: 'ระดับกลาง–สูง',
   },
   eu: {
     code: 'eu-central-1',
     name: 'Frankfurt',
     coords: [8.6821, 50.1109],
     latencyMs: 175,
-    complianceTh: 'รองรับกฎหมายข้อมูลยุโรป GDPR เข้มงวด',
-    servicesTh: 'รองรับบริการหลักครบถ้วน',
-    priceTh: 'ระดับกลาง-สูง',
+    complianceTh: 'รองรับกฎหมาย GDPR ยุโรปเข้มงวด',
+    servicesTh: 'บริการหลักครบถ้วน',
+    priceTh: 'ระดับกลาง–สูง',
   },
   us: {
     code: 'us-east-1',
@@ -63,8 +63,8 @@ const REGIONS: Record<
     coords: [-77.4875, 39.0438],
     latencyMs: 245,
     complianceTh: 'เหมาะกับผู้ใช้ฝั่งอเมริกา',
-    servicesTh: 'ได้ลองฟีเจอร์ใหม่ของ AWS ก่อนใคร',
-    priceTh: 'ประหยัดที่สุดในกลุ่มหลัก',
+    servicesTh: 'ได้ลองฟีเจอร์ใหม่ก่อนใคร',
+    priceTh: 'ประหยัดสุดในกลุ่มหลัก',
   },
 };
 
@@ -347,14 +347,12 @@ export function Stage1AwsRegions({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
-          กฎหมายยุโรปบังคับให้ข้อมูลลูกค้าชาวเยอรมันต้องเก็บไว้ในสหภาพยุโรปเท่านั้น{' '}
-          <br className="hidden sm:inline" />
-          ปัจจัยหลักที่บังคับการเลือก Region คือข้อใด?
+          กฎหมายยุโรปบังคับให้เก็บข้อมูลลูกค้าใน EU ปัจจัยหลักที่ต้องยึดคือข้อใด?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[
             'Data Governance & Compliance',
-            'เลือก Region ที่ราคาถูกที่สุดในโลกเสมอ',
+            'เลือก Region ที่ถูกที่สุดเสมอ',
           ].map((opt, idx) => (
             <button
               key={idx}

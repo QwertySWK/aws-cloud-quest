@@ -313,6 +313,13 @@ describe('DESIGN_RULES.md automated typography & UI guardrails', () => {
         if (line.includes('bg-amber-500') && /\btext-white\b/.test(line)) {
           violations.push(`${file}:${idx + 1}`);
         }
+        if (
+          file.includes('LessonRunner.tsx') &&
+          line.includes('from-amber-500') &&
+          /\btext-white\b/.test(line)
+        ) {
+          violations.push(`${file}:${idx + 1}`);
+        }
       });
     }
     expect(violations).toEqual([]);

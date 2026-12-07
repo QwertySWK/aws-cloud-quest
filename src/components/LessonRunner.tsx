@@ -286,9 +286,9 @@ export function LessonRunner({
               <button
                 type="button"
                 onClick={() => handleStageSelect(safeStageIndex + 1)}
-                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-bold shadow-sm transition-transform hover:scale-[1.02] cursor-pointer ${
+                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-extrabold shadow-sm transition-transform hover:scale-[1.02] cursor-pointer ${
                   isCurrentCompleted
-                    ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white'
+                    ? 'bg-amber-500 text-slate-950 hover:bg-amber-400'
                     : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
                 }`}
               >

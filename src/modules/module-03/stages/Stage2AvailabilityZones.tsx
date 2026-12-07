@@ -58,7 +58,7 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
           <button
             type="button"
             onClick={() => setAzADown((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
               azADown
                 ? 'bg-rose-600 text-white shadow-sm'
                 : 'bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300'
@@ -221,7 +221,7 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
-          คำแนะนำมาตรฐานของ AWS เพื่อให้แอปมี High Availability ภายใน 1 Region คืออะไร?
+          คำแนะนำมาตรฐาน AWS เพื่อให้แอปมี High Availability ใน 1 Region คือข้อใด?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[

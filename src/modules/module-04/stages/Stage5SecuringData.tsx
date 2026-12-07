@@ -6,19 +6,19 @@ import { GlossaryTerm } from '../../../components/GlossaryTerm';
 const DATA_SECURITY_QUIZ_OPTIONS = [
   {
     label: 'AWS Shield',
-    feedback: 'AWS Shield ใช้ป้องกันการโจมตีแบบ DDoS ครับ ส่วนบริการจัดการกุญแจเข้ารหัสคือ AWS KMS',
+    feedback: 'AWS Shield ใช้ป้องกัน DDoS ครับ ส่วนบริการจัดการกุญแจเข้ารหัสคือ AWS KMS',
   },
   {
     label: 'AWS WAF',
-    feedback: 'AWS WAF คือ Web Application Firewall สำหรับกรองคำขอเว็บอันตรายครับ ส่วนตัวจัดการกุญแจเข้ารหัสคือ AWS KMS',
+    feedback: 'AWS WAF คือไฟร์วอลล์กรองคำขอเว็บอันตรายครับ ตัวจัดการกุญแจเข้ารหัสคือ AWS KMS',
   },
   {
     label: 'AWS KMS',
-    feedback: 'ถูกต้อง! AWS KMS ใช้สร้างและจัดการกุญแจเข้ารหัสข้อมูล Encryption at Rest ทั่วทั้งบริการ AWS',
+    feedback: 'ถูกต้อง! AWS KMS ใช้สร้างและจัดการกุญแจ Encryption at Rest ทั่วทั้งบริการ AWS',
   },
   {
     label: 'AWS CloudTrail',
-    feedback: 'AWS CloudTrail ใช้บันทึกประวัติการเรียก API (Audit Log) ครับ ส่วนตัวจัดการกุญแจเข้ารหัสคือ AWS KMS',
+    feedback: 'AWS CloudTrail ใช้บันทึกประวัติ API (Audit Log) ครับ ตัวจัดการกุญแจคือ AWS KMS',
   },
 ];
 
@@ -49,7 +49,7 @@ export function Stage5SecuringData({ onComplete }: StageProps) {
           <button
             type="button"
             onClick={() => setInTransit((prev) => !prev)}
-            className={`inline-flex flex-wrap items-center gap-1.5 rounded-xl border-2 px-3.5 py-2 text-left text-xs font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-left text-xs font-extrabold transition-all cursor-pointer ${
               inTransit
                 ? 'border-emerald-500 bg-emerald-500 text-white'
                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
@@ -62,7 +62,7 @@ export function Stage5SecuringData({ onComplete }: StageProps) {
           <button
             type="button"
             onClick={() => setAtRest((prev) => !prev)}
-            className={`inline-flex flex-wrap items-center gap-1.5 rounded-xl border-2 px-3.5 py-2 text-left text-xs font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-left text-xs font-extrabold transition-all cursor-pointer ${
               atRest
                 ? 'border-amber-500 bg-amber-500 text-slate-950'
                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
@@ -163,7 +163,7 @@ export function Stage5SecuringData({ onComplete }: StageProps) {
           เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
-          บริการใดของ AWS ที่ใช้สร้างและควบคุมกุญแจเข้ารหัสข้อมูล สำหรับ Encryption at Rest บน S3, EBS และ RDS?
+          บริการใดของ AWS ใช้สร้างและคุมกุญแจ Encryption at Rest บน S3, EBS และ RDS?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {DATA_SECURITY_QUIZ_OPTIONS.map((opt, idx) => (

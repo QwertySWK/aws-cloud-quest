@@ -13,19 +13,19 @@ const STANDARDS = [
 const COMPLIANCE_QUIZ_OPTIONS = [
   {
     label: 'AWS Config',
-    feedback: 'AWS Config ใช้ติดตามการเปลี่ยนแปลงค่าตั้งค่าทรัพยากรครับ บริการดาวน์โหลดเอกสาร Compliance คือ AWS Artifact',
+    feedback: 'AWS Config ใช้ติดตามการเปลี่ยนค่าตั้งค่าทรัพยากรครับ บริการโหลดใบรับรองคือ AWS Artifact',
   },
   {
     label: 'AWS Artifact',
-    feedback: 'ครบทั้ง 6 ด่านแล้ว! AWS Artifact คือศูนย์ดาวน์โหลดใบรับรอง Compliance ของ AWS พร้อมลุยด่านบอสเลยครับ',
+    feedback: 'เป๊ะเลย! AWS Artifact คือศูนย์ดาวน์โหลดใบรับรอง Compliance ของ AWS พร้อมลุย Lab ด่านถัดไปครับ',
   },
   {
     label: 'AWS CloudTrail',
-    feedback: 'AWS CloudTrail ใช้บันทึกประวัติการเรียก API ในบัญชีครับ บริการดาวน์โหลดเอกสาร Compliance คือ AWS Artifact',
+    feedback: 'AWS CloudTrail ใช้บันทึกประวัติ API ในบัญชีครับ บริการโหลดใบรับรองคือ AWS Artifact',
   },
   {
     label: 'AWS Shield',
-    feedback: 'AWS Shield ใช้ป้องกัน DDoS ครับ บริการดาวน์โหลดเอกสาร Compliance คือ AWS Artifact',
+    feedback: 'AWS Shield ใช้ป้องกัน DDoS ครับ บริการโหลดใบรับรอง Compliance คือ AWS Artifact',
   },
 ];
 
@@ -54,8 +54,8 @@ export function Stage6Compliance({ onComplete }: StageProps) {
             <FileCheck2 className="h-5 w-5 text-amber-500" />
             AWS Artifact
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            พอร์ทัล Self-service สำหรับดาวน์โหลดรายงานและใบรับรอง Compliance ของ AWS ไปส่งให้ผู้ตรวจสอบ
+          <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            {'พอร์ทัล Self-service ดาวน์โหลดใบรับรอง\nและรายงาน Compliance ของ AWS ให้ผู้ตรวจสอบ'}
           </p>
         </div>
 
@@ -64,8 +64,8 @@ export function Stage6Compliance({ onComplete }: StageProps) {
             <ClipboardCheck className="h-5 w-5 text-sky-500" />
             AWS Config
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            ตรวจสอบและบันทึกประวัติการเปลี่ยนค่าตั้งค่าทรัพยากร AWS ว่ายังตรงตามกฎความปลอดภัยหรือไม่
+          <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            {'ตรวจสอบและบันทึกประวัติการเปลี่ยนค่าตั้งค่า\nว่าทรัพยากร AWS ยังตรงตามกฎความปลอดภัยไหม'}
           </p>
         </div>
       </div>
@@ -90,10 +90,10 @@ export function Stage6Compliance({ onComplete }: StageProps) {
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">
         <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
           <Zap className="h-4 w-4" />
-          เช็กความเข้าใจก่อนลุยด่านบอส Module 4
+          เช็กความเข้าใจสั้นๆ
         </div>
         <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
-          ผู้ตรวจสอบภายนอกขอเอกสารใบรับรอง ISO 27001 และรายงาน SOC ของ AWS คุณควรเข้าไปดาวน์โหลดจากบริการใด?
+          ผู้ตรวจสอบขอใบรับรอง ISO 27001 และรายงาน SOC ของ AWS ควรโหลดจากบริการใด?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {COMPLIANCE_QUIZ_OPTIONS.map((opt, idx) => (

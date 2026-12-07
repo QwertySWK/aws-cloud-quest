@@ -51,7 +51,7 @@ const SUPPORT_PLANS: Record<
   },
   'enterprise-on-ramp': {
     name: 'Enterprise On-Ramp',
-    forWho: 'ระบบ Production สำคัญที่ต้องการทีม TAM แบบแชร์ในงบย่อมเยากว่า Enterprise',
+    forWho: 'ระบบ Production สำคัญที่ต้องการทีม Pooled TAMs ในงบย่อมเยา',
     response: 'วิกฤตธุรกิจ < 30 นาที · 24/7',
     channels: ['ซัพพอร์ต 24/7', 'ทีม Concierge', 'Pooled TAMs'],
     trustedAdvisor: 'ครบทุกหัวข้อ Full Checks',
@@ -169,9 +169,8 @@ export function Stage5SupportPlans({ onComplete }: StageProps) {
           <Zap className="h-4 w-4" />
           เช็กความเข้าใจก่อนลุยด่านบอส Module 2
         </div>
-        <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
-          องค์กรรันระบบ Mission-Critical ต้องการเวลาตอบกลับวิกฤตไม่เกิน 15 นาที
-          <br className="hidden sm:inline" /> พร้อม Dedicated TAM ประจำทีม ต้องเลือกแพ็กเกจใด?
+        <p className="mt-1 text-left text-sm font-bold leading-relaxed text-slate-900 dark:text-white">
+          ระบบสำคัญต้องตอบกลับวิกฤต &lt; 15 นาที พร้อม Dedicated TAM ควรเลือกแพ็กเกจใด?
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {PLAN_ORDER.map((k) => (

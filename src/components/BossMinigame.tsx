@@ -6,6 +6,7 @@ import {
   Clock,
   Flame,
   Heart,
+  LogOut,
   RotateCcw,
   ShieldAlert,
   SlidersHorizontal,
@@ -383,6 +384,59 @@ export function BossMinigame({
     setIndex((prev) => prev + 1);
   };
 
+  const handleExitToSetup = () => {
+    clearEffectTimers();
+    setShowDamageTint(false);
+    setPhase('setup');
+  };
+
+  // Keyboard shortcuts during Boss Battle: 1-4 / A-D to pick option, Enter / Space to advance
+  const handleSelectRef = useRef(handleSelect);
+  handleSelectRef.current = handleSelect;
+  const handleNextRef = useRef(handleNext);
+  handleNextRef.current = handleNext;
+
+  useEffect(() => {
+    if (phase !== 'battle') return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (!isAnswered && current) {
+        const keyMap: Record<string, number> = {
+          '1': 0,
+          '2': 1,
+          '3': 2,
+          '4': 3,
+          a: 0,
+          b: 1,
+          c: 2,
+          d: 3,
+        };
+        const idx = keyMap[e.key.toLowerCase()];
+        if (idx !== undefined && idx < current.options.length) {
+          e.preventDefault();
+          handleSelectRef.current(idx);
+        }
+      } else if (isAnswered && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        handleNextRef.current();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [phase, isAnswered, current]);
+
   // =========================================================================
   // PHASE 1: PRE-BATTLE SETUP SCREEN
   // =========================================================================
@@ -505,6 +559,12 @@ export function BossMinigame({
               </div>
             </div>
 
+            {/* Combo 3x Retry Mechanic Hint */}
+            <div className="mt-4 flex items-center gap-2 rounded-xl border border-violet-200/80 bg-violet-50/70 px-3 py-2 text-left text-xs font-semibold text-violet-900 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-200">
+              <RotateCcw className="h-3.5 w-3.5 shrink-0 text-violet-600 dark:text-violet-400" />
+              <span>กติกาแก้มือ: หากพลาดและยังมีหัวใจ ตอบถูกติดกัน 3 ข้อจะวนกลับมาแก้มือได้</span>
+            </div>
+
             {/* Start CTA */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
               <button
@@ -625,36 +685,47 @@ export function BossMinigame({
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+        <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <button
             type="button"
             onClick={() => startBattle(difficulty, countChoice)}
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-amber-400 cursor-pointer"
+            className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm transition-colors cursor-pointer ${
+              !passed
+                ? 'bg-amber-500 font-extrabold text-slate-950 hover:bg-amber-400 shadow-xs'
+                : 'border border-slate-200 bg-white font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+            }`}
           >
             <RotateCcw className="h-4 w-4" />
             สุ่มโจทย์เล่นใหม่
           </button>
+
+          <button
+            type="button"
+            onClick={onBackToRoadmap}
+            className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm transition-colors cursor-pointer ${
+              passed
+                ? 'bg-amber-500 font-extrabold text-slate-950 hover:bg-amber-400 shadow-xs'
+                : 'border border-slate-200 bg-white font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+            }`}
+          >
+            กลับแผนที่ 10 โมดูล
+          </button>
+
           <button
             type="button"
             onClick={() => setPhase('setup')}
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
           >
             <SlidersHorizontal className="h-4 w-4" />
             เปลี่ยนความยาก
           </button>
+
           <button
             type="button"
             onClick={onBackToLessons}
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
           >
             ทบทวนบทเรียน
-          </button>
-          <button
-            type="button"
-            onClick={onBackToRoadmap}
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:opacity-95 cursor-pointer"
-          >
-            กลับแผนที่ 10 โมดูล
           </button>
         </div>
       </div>
@@ -790,6 +861,17 @@ export function BossMinigame({
           <div className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold text-amber-600 dark:text-amber-400">
             <Sparkles className="h-3.5 w-3.5" />+{earnedXp} XP
           </div>
+
+          {/* Exit to Setup */}
+          <button
+            type="button"
+            onClick={handleExitToSetup}
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 cursor-pointer"
+            title="กลับไปหน้าเลือกระดับบอส"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>ออก</span>
+          </button>
         </div>
         </div>
 
@@ -954,11 +1036,14 @@ export function BossMinigame({
                 </div>
               )}
 
-              <div className="mt-4 flex justify-end">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="hidden text-[11px] font-medium opacity-70 sm:inline">
+                  คีย์ลัด: กด 1–4 เลือกคำตอบ · กด Enter ไปต่อ
+                </span>
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-amber-400 cursor-pointer"
+                  className="ml-auto inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-amber-400 cursor-pointer"
                 >
                   {hearts <= 0 || index >= deck.length - 1
                     ? 'ดูสรุปคะแนน'

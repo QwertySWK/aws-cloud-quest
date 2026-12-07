@@ -183,14 +183,27 @@ export function App() {
         {route.kind === 'roadmap' && (
           <RoadmapView
             progress={progress}
-            onSelectModule={(moduleId, startAtBoss) =>
+            onSelectModule={(moduleId, startAtBoss) => {
+              let targetStageIndex = 0;
+              if (!startAtBoss) {
+                const modMeta = COURSE_ROADMAP.find((m) => m.id === moduleId);
+                if (modMeta) {
+                  for (let i = 0; i < modMeta.stageCount; i += 1) {
+                    const stageId = `m${modMeta.number}-stage-${i + 1}`;
+                    if (!progress.completedStages.includes(stageId)) {
+                      targetStageIndex = i;
+                      break;
+                    }
+                  }
+                }
+              }
               navigate({
                 kind: 'module',
                 moduleId,
                 mode: startAtBoss ? 'boss' : 'lessons',
-                stageIndex: 0,
-              })
-            }
+                stageIndex: targetStageIndex,
+              });
+            }}
             onResetProgress={resetProgress}
           />
         )}
