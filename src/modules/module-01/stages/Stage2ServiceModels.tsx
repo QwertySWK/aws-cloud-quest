@@ -44,14 +44,14 @@ const MODEL_CONFIG: Record<
   paas: {
     name: 'PaaS',
     youManageCount: 2,
-    tagline: 'ไม่ต้องยุ่งกับ OS หรือฮาร์ดแวร์\nโฟกัสแค่เขียนโค้ดและ Data ของคุณ',
+    tagline: 'ไม่ต้องยุ่งกับ OS หรือ Hardware\nโฟกัสแค่เขียนโค้ดและ Data ของคุณ',
     analogy: 'เช่าคอนโดพร้อมเฟอร์นิเจอร์\nหิ้วกระเป๋าเข้าอยู่ได้เลย',
     examples: ['AWS Elastic Beanstalk', 'Heroku'],
   },
   saas: {
     name: 'SaaS',
     youManageCount: 0,
-    tagline: 'ซอฟต์แวร์สำเร็จรูป ล็อกอินใช้ได้ทันที\nผู้ให้บริการดูแลทุกชั้นให้ครบ',
+    tagline: 'Software สำเร็จรูป ล็อกอินใช้ได้ทันที\nผู้ให้บริการดูแลทุกชั้นให้ครบ',
     analogy: 'ไปกินข้าวที่ร้านอาหาร\nนั่งโต๊ะสั่งทานได้เลยไม่ต้องล้างจาน',
     examples: ['Gmail', 'Google Docs', 'Dropbox', 'Zoom'],
   },
@@ -202,7 +202,7 @@ export function Stage2ServiceModels({ onComplete }: StageProps) {
           มินิโจทย์ทดสอบความจำ
         </div>
         <p className="mt-1 text-left text-sm font-bold leading-relaxed text-slate-900 dark:text-white">
-          อยากโฟกัสแค่โค้ดเว็บ ไม่อยากดูแล OS หรือฮาร์ดแวร์เอง ควรเลือกโมเดลไหน?
+          อยากโฟกัสแค่โค้ดเว็บ ไม่อยากดูแล OS หรือ Hardware เอง ควรเลือกโมเดลไหน?
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {(['iaas', 'paas', 'saas'] as const).map((opt) => (

@@ -1,6 +1,5 @@
 import type { BossQuestion, BossScoreRecord } from '../types/course';
 
-export const MAX_HEARTS = 3;
 export const BASE_QUESTION_XP = 25;
 export const COMBO_BONUS_XP = 10;
 export const BOSS_CLEAR_BONUS_XP = 100;

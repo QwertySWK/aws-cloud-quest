@@ -124,7 +124,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     id: 'm2-boss-8',
     sectionRef: 'Section 2.5',
     scenarioTh:
-      'เว็บรันระบบจริง ต้องการซัพพอร์ต 24/7 ตอบกลับ < 30 นาที พร้อมทีม Pooled TAMs',
+      'เว็บรันระบบจริง ต้องการ Support 24/7 ตอบกลับ < 30 นาที พร้อมทีม Pooled TAMs',
     questionTh: 'ควรเลือก AWS Support Plan แพ็กเกจใด?',
     options: ['Developer', 'Business', 'Enterprise On-Ramp', 'Enterprise'],
     correctIndex: 2,

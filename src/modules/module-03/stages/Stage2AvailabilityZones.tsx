@@ -21,7 +21,7 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         ภายใน 1 Region จะมีหลาย <GlossaryTerm id="availability-zone">Availability Zones</GlossaryTerm>{' '}
-        ที่แยกไฟฟ้าและเน็ตเวิร์กอิสระจากกัน{' '}
+        ที่แยกไฟฟ้าและ Network อิสระจากกัน{' '}
         <br className="hidden sm:inline" />
         ลองสลับ <strong>Single-AZ / Multi-AZ</strong> แล้วจำลองไฟดับเพื่อดู{' '}
         <GlossaryTerm id="high-availability">High Availability</GlossaryTerm>

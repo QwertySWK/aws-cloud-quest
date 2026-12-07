@@ -55,11 +55,11 @@ export const COURSE_ROADMAP: ModuleMeta[] = [
     titleEn: 'Networking and Content Delivery',
     titleTh: 'ระบบเครือข่าย VPC และ CloudFront',
     descriptionTh:
-      'พื้นฐานเน็ตเวิร์ก, การสร้าง Amazon VPC, Subnets, Route Tables, Security Groups, NACLs และ CloudFront',
-    sectionTags: ['Amazon VPC', 'Subnets & Routing', 'Security Groups', 'CloudFront'],
-    status: 'coming_soon',
-    estimatedMinutes: 20,
-    stageCount: 6,
+      'พื้นฐาน CIDR, การสร้าง Amazon VPC, Subnets, Route Tables, Security Groups, NACLs, Route 53 และ CloudFront',
+    sectionTags: ['5.1 CIDR', '5.2–5.3 VPC', '5.4 SG & NACL', '5.5 Route 53', '5.6 CloudFront'],
+    status: 'available',
+    estimatedMinutes: 22,
+    stageCount: 7,
   },
   {
     id: 'module-06',

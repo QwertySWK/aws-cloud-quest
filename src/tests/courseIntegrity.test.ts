@@ -10,6 +10,8 @@ import { MODULE_3_BOSS_QUESTIONS } from '../modules/module-03/bossQuestions';
 import { MODULE_3_STAGES } from '../modules/module-03';
 import { MODULE_4_BOSS_QUESTIONS } from '../modules/module-04/bossQuestions';
 import { MODULE_4_STAGES } from '../modules/module-04';
+import { MODULE_5_BOSS_QUESTIONS } from '../modules/module-05/bossQuestions';
+import { MODULE_5_STAGES } from '../modules/module-05';
 import {
   calculateQuestionXp,
   DIFFICULTY_CONFIG,
@@ -133,12 +135,38 @@ describe('Course roadmap & Module 1 data integrity', () => {
     expect(coveredSections.has('Section 4.6')).toBe(true);
   });
 
-  it('has unique stage IDs and boss question IDs across all 4 modules', () => {
+  it('has valid Module 5 stages and boss questions covering Sections 5.1 to 5.6', () => {
+    expect(COURSE_ROADMAP[4].status).toBe('available');
+    expect(MODULE_5_STAGES).toHaveLength(COURSE_ROADMAP[4].stageCount);
+    expect(MODULE_5_BOSS_QUESTIONS.length).toBeGreaterThanOrEqual(12);
+
+    const coveredSections = new Set<string>();
+    for (const q of MODULE_5_BOSS_QUESTIONS) {
+      coveredSections.add(q.sectionRef);
+      expect(q.options.length).toBeGreaterThanOrEqual(4);
+      expect(q.correctIndex).toBeGreaterThanOrEqual(0);
+      expect(q.correctIndex).toBeLessThan(q.options.length);
+      expect(q.explanationTh.trim().length).toBeGreaterThan(10);
+      for (const termId of q.relatedTermIds) {
+        expect(GLOSSARY_MAP[termId]).toBeDefined();
+      }
+    }
+
+    expect(coveredSections.has('Section 5.1')).toBe(true);
+    expect(coveredSections.has('Section 5.2')).toBe(true);
+    expect(coveredSections.has('Section 5.3')).toBe(true);
+    expect(coveredSections.has('Section 5.4')).toBe(true);
+    expect(coveredSections.has('Section 5.5')).toBe(true);
+    expect(coveredSections.has('Section 5.6')).toBe(true);
+  });
+
+  it('has unique stage IDs and boss question IDs across all 5 modules', () => {
     const allStageIds = [
       ...MODULE_1_STAGES,
       ...MODULE_2_STAGES,
       ...MODULE_3_STAGES,
       ...MODULE_4_STAGES,
+      ...MODULE_5_STAGES,
     ].map((s) => s.id);
 
     const allQuestionIds = [
@@ -146,18 +174,20 @@ describe('Course roadmap & Module 1 data integrity', () => {
       ...MODULE_2_BOSS_QUESTIONS,
       ...MODULE_3_BOSS_QUESTIONS,
       ...MODULE_4_BOSS_QUESTIONS,
+      ...MODULE_5_BOSS_QUESTIONS,
     ].map((q) => q.id);
 
     expect(new Set(allStageIds).size).toBe(allStageIds.length);
     expect(new Set(allQuestionIds).size).toBe(allQuestionIds.length);
   });
 
-  it('follows the m{N}- stage ID prefix convention for all 4 modules', () => {
+  it('follows the m{N}- stage ID prefix convention for all 5 modules', () => {
     const moduleStagesByNumber = [
       { num: 1, stages: MODULE_1_STAGES },
       { num: 2, stages: MODULE_2_STAGES },
       { num: 3, stages: MODULE_3_STAGES },
       { num: 4, stages: MODULE_4_STAGES },
+      { num: 5, stages: MODULE_5_STAGES },
     ];
 
     for (const { num, stages } of moduleStagesByNumber) {
@@ -331,6 +361,7 @@ describe('DESIGN_RULES.md automated typography & UI guardrails', () => {
       ...MODULE_2_BOSS_QUESTIONS,
       ...MODULE_3_BOSS_QUESTIONS,
       ...MODULE_4_BOSS_QUESTIONS,
+      ...MODULE_5_BOSS_QUESTIONS,
     ];
 
     const violations: string[] = [];

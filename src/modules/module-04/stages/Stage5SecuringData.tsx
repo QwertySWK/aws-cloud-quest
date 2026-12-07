@@ -10,7 +10,7 @@ const DATA_SECURITY_QUIZ_OPTIONS = [
   },
   {
     label: 'AWS WAF',
-    feedback: 'AWS WAF คือไฟร์วอลล์กรองคำขอเว็บอันตรายครับ ตัวจัดการกุญแจเข้ารหัสคือ AWS KMS',
+    feedback: 'AWS WAF คือ Firewall กรองคำขอเว็บอันตรายครับ ตัวจัดการกุญแจเข้ารหัสคือ AWS KMS',
   },
   {
     label: 'AWS KMS',

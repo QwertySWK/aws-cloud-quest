@@ -55,7 +55,7 @@ export function Stage6Compliance({ onComplete }: StageProps) {
             AWS Artifact
           </div>
           <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            {'พอร์ทัล Self-service ดาวน์โหลดใบรับรอง\nและรายงาน Compliance ของ AWS ให้ผู้ตรวจสอบ'}
+            {'Portal แบบ Self-service ดาวน์โหลดใบรับรอง\nและรายงาน Compliance ของ AWS ให้ผู้ตรวจสอบ'}
           </p>
         </div>
 

@@ -66,5 +66,4 @@ export interface UserProgress {
   xp: number;
   bestBossScores: Record<string, BossScoreRecord>;
   savedGlossaryIds: string[];
-  missedQuestionIds: string[];
 }

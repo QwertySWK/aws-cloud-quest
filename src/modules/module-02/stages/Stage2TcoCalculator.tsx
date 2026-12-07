@@ -121,7 +121,7 @@ export function Stage2TcoCalculator({ onComplete }: StageProps) {
 
           {/* AWS Cloud Bar */}
           <text x="8" y="88" className="fill-emerald-700 text-[12px] font-extrabold dark:fill-emerald-400">
-            AWS Cloud · ${awsTotal}k (รวมฮาร์ดแวร์ ไฟ แอร์ และการดูแลแล้ว)
+            AWS Cloud · ${awsTotal}k (รวม Hardware ไฟ แอร์ และการดูแลแล้ว)
           </text>
           <rect x="8" y="98" width="580" height="28" rx="8" className="fill-slate-100 dark:fill-slate-800" />
           <rect

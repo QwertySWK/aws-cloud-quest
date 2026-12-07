@@ -8,8 +8,8 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
       'บริษัทเช่าเครื่อง Amazon EC2 รันเว็บและกำลังแบ่งหน้าที่ความปลอดภัยกับ AWS',
     questionTh: 'ตาม Shared Responsibility ข้อใดเป็นหน้าที่ของ AWS?',
     options: [
-      'การอัปเดตแพตช์ Guest OS บนเครื่อง EC2',
-      'การรักษาความปลอดภัยทางกายภาพของห้อง Data Center และฮาร์ดแวร์',
+      'การอัปเดต Patch ให้ Guest OS บนเครื่อง EC2',
+      'การรักษาความปลอดภัยทางกายภาพของห้อง Data Center และ Hardware',
       'การตั้งค่าสิทธิ์ IAM Users และการเปิด MFA',
       'การเข้ารหัสข้อมูลลูกค้าก่อนอัปโหลดขึ้น S3',
     ],
@@ -130,13 +130,13 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     questionTh: 'ข้อใดเป็นความรับผิดชอบของลูกค้าโดยตรง?',
     options: [
       'การควบคุมสิทธิ์เข้า-ออกห้อง Data Center ของ AWS',
-      'การอัปเดตแพตช์ Hypervisor และเครือข่ายหลักของ AWS',
-      'การตั้งค่า Security Groups และอัปเดตแพตช์ Guest OS บน EC2',
+      'การอัปเดต Patch ให้ Hypervisor และเครือข่ายหลักของ AWS',
+      'การตั้งค่า Security Groups และอัปเดต Patch ให้ Guest OS บน EC2',
       'การทำลายฮาร์ดดิสก์เก่าที่ปลดระวางในศูนย์ข้อมูล',
     ],
     correctIndex: 2,
     explanationTh:
-      'ลูกค้าดูแล Security IN the Cloud ทั้ง Security Groups, แพตช์ Guest OS และข้อมูลเอง',
+      'ลูกค้าดูแล Security IN the Cloud ทั้ง Security Groups, Patch Guest OS และข้อมูลเอง',
     relatedTermIds: ['shared-responsibility'],
   },
   {

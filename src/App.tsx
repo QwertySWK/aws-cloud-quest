@@ -59,6 +59,16 @@ const MODULE_REGISTRY: Record<string, () => Promise<ModuleContent>> = {
       bossQuestions: MODULE_4_BOSS_QUESTIONS,
     };
   },
+  'module-05': async () => {
+    const [{ MODULE_5_STAGES }, { MODULE_5_BOSS_QUESTIONS }] = await Promise.all([
+      import('./modules/module-05'),
+      import('./modules/module-05/bossQuestions'),
+    ]);
+    return {
+      stages: MODULE_5_STAGES,
+      bossQuestions: MODULE_5_BOSS_QUESTIONS,
+    };
+  },
 };
 
 export function App() {
@@ -69,8 +79,6 @@ export function App() {
     completeStage,
     recordBossResult,
     toggleSavedGlossary,
-    recordMissedQuestion,
-    clearMissedQuestion,
     resetProgress,
   } = useProgress();
   const { route, navigate } = useHashRoute();
@@ -80,17 +88,6 @@ export function App() {
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [focusTermId, setFocusTermId] = useState<string | null>(null);
   const [activeTermId, setActiveTermId] = useState<string | null>(null);
-
-  const handleQuestionAnswered = useCallback(
-    (questionId: string, isCorrect: boolean) => {
-      if (isCorrect) {
-        clearMissedQuestion(questionId);
-      } else {
-        recordMissedQuestion(questionId);
-      }
-    },
-    [clearMissedQuestion, recordMissedQuestion]
-  );
 
   const openDrawerWithTerm = useCallback((id?: string) => {
     setActiveTermId(null);
@@ -265,7 +262,6 @@ export function App() {
             onCompleteStage={completeStage}
             onFinishBoss={recordBossResult}
             onBackToRoadmap={() => navigate({ kind: 'roadmap' })}
-            onQuestionAnswered={handleQuestionAnswered}
             onSfx={playSfx}
           />
         )}

@@ -42,7 +42,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     id: 'infrastructure-as-software',
     termEn: 'Infrastructure as Software',
     pronunciationTh: 'อินฟราสตรัคเจอร์ แอส ซอฟต์แวร์',
-    shortTh: 'จัดการเครื่อง Server เหมือนซอฟต์แวร์',
+    shortTh: 'จัดการเครื่อง Server เหมือน Software',
     explanationTh:
       'เปลี่ยนเครื่องจริงที่ต้องเดินสายติดตั้งเอง\nให้กดสร้าง แก้ไข หรือลบทิ้งได้ผ่านโค้ดและหน้าเว็บ',
     analogyTh:
@@ -56,7 +56,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     pronunciationTh: 'ไอ-แอส',
     shortTh: 'เช่าเครื่องเสมือน ปรับแต่งเองได้เต็มที่',
     explanationTh:
-      'AWS ดูแลเครื่องจริงและห้องเซิร์ฟเวอร์ให้\nส่วนเราเลือก OS และลงโปรแกรมเอง เช่น EC2',
+      'AWS ดูแลเครื่องจริงและห้อง Server ให้\nส่วนเราเลือก OS และลงโปรแกรมเอง เช่น EC2',
     analogyTh:
       'เหมือนเช่าห้องเปล่าพร้อมน้ำไฟ\nจัดเฟอร์นิเจอร์และดูแลภายในเองได้ทั้งหมด',
     moduleId: 'module-01',
@@ -78,7 +78,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     id: 'saas',
     termEn: 'SaaS (Software as a Service)',
     pronunciationTh: 'แซส',
-    shortTh: 'ซอฟต์แวร์สำเร็จรูป ล็อกอินใช้ได้เลย',
+    shortTh: 'Software สำเร็จรูป ล็อกอินใช้ได้เลย',
     explanationTh:
       'ผู้ให้บริการดูแลครบทุกชั้นตั้งแต่ Server ยันแอป\nผู้ใช้แค่ล็อกอินเข้าใช้งานได้ทันที เช่น Gmail',
     analogyTh:
@@ -200,7 +200,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     pronunciationTh: 'เอดับเบิลยูเอส ซีแอลไอ',
     shortTh: 'สั่งงาน AWS ผ่านคำสั่งใน Terminal',
     explanationTh:
-      'พิมพ์คำสั่งใน Terminal เพื่อคุมบริการ AWS ได้ไว\nเหมาะกับเขียนสคริปต์ทำงานซ้ำๆ แบบอัตโนมัติ',
+      'พิมพ์คำสั่งใน Terminal เพื่อคุมบริการ AWS ได้ไว\nเหมาะกับเขียน Script ทำงานซ้ำๆ แบบอัตโนมัติ',
     analogyTh:
       'เหมือนคีย์ลัดชุดใหญ่ รันคำสั่งเดียว\nสร้าง Server 50 เครื่องเสร็จพร้อมกันทันที',
     moduleId: 'module-01',
@@ -406,7 +406,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     pronunciationTh: 'อะเวละบิลิตี้ โซน',
     shortTh: 'กลุ่ม Data Center อิสระใน Region เดียวกัน',
     explanationTh:
-      'โซนย่อยใน Region ที่แยกไฟฟ้า แอร์ และเน็ตเวิร์กขาดจากกัน\nช่วยกันไม่ให้ไฟดับจุดเดียวทำระบบล่มทั้งหมด',
+      'โซนย่อยใน Region ที่แยกไฟฟ้า แอร์ และ Network ขาดจากกัน\nช่วยกันไม่ให้ไฟดับจุดเดียวทำระบบล่มทั้งหมด',
     analogyTh:
       'เหมือนตึกคนละหลังในเมืองเดียวกัน\nถ้าตึก A ไฟดับ ตึก B ก็ยังทำงานต่อได้ทันที',
     moduleId: 'module-03',
@@ -573,7 +573,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     id: 'aws-waf',
     termEn: 'AWS WAF',
     pronunciationTh: 'เอดับเบิลยูเอส แวฟ',
-    shortTh: 'ไฟร์วอลล์คัดกรองคำขออันตรายหน้าเว็บ',
+    shortTh: 'Firewall คัดกรองคำขออันตรายหน้าเว็บ',
     explanationTh:
       'Web Application Firewall ที่ช่วยตรวจจับและบล็อก\nการโจมตีระดับเว็บ เช่น SQL Injection และ XSS',
     analogyTh:
@@ -599,7 +599,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     pronunciationTh: 'เอดับเบิลยูเอส อาร์ติแฟกต์',
     shortTh: 'ศูนย์ดาวน์โหลดใบรับรอง Compliance',
     explanationTh:
-      'พอร์ทัล Self-service สำหรับกดดาวน์โหลดใบรับรอง\nและรายงานมาตรฐาน AWS เช่น ISO 27001 และ SOC',
+      'Portal แบบ Self-service สำหรับกดดาวน์โหลดใบรับรอง\nและรายงานมาตรฐาน AWS เช่น ISO 27001 และ SOC',
     analogyTh:
       'เหมือนแฟ้มรวมใบเซอร์มาตรฐานทั้งหมดของ AWS\nที่กดดาวน์โหลดไปยื่นผู้ตรวจสอบได้เองทันที',
     moduleId: 'module-04',
@@ -616,6 +616,127 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
       'เหมือนระบบตรวจมาตรฐานโรงงาน คอยจดทุกการปรับค่า\nและแจ้งเตือนทันทีถ้ามีจุดไหนตั้งค่าผิดกฎ',
     moduleId: 'module-04',
     sectionRef: 'Section 4.6',
+  },
+  // Module 5: Networking and Content Delivery
+  {
+    id: 'cidr-block',
+    termEn: 'CIDR Block',
+    pronunciationTh: 'ไซเดอร์ บล็อก',
+    shortTh: 'วิธีกำหนดช่วง IP Address ให้เครือข่าย',
+    explanationTh:
+      'รูปแบบการเขียนช่วง IP เช่น 10.0.0.0/16\nยิ่งเลขหลัง / น้อย ยิ่งได้จำนวน IP มาก',
+    analogyTh:
+      'เหมือนการจองเลขที่บ้านทั้งซอยล่วงหน้า\nว่าจะแบ่งกี่แปลงให้เครื่อง Server มาอยู่',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.1',
+  },
+  {
+    id: 'amazon-vpc',
+    termEn: 'Amazon VPC',
+    pronunciationTh: 'อเมซอน วีพีซี',
+    shortTh: 'เครือข่ายส่วนตัวจำลองบน AWS Cloud',
+    explanationTh:
+      'เครือข่ายส่วนตัวที่แยกขาดจากลูกค้ารายอื่น\nกำหนด IP, Subnets และ Firewall เองได้หมด',
+    analogyTh:
+      'เหมือนรั้วหมู่บ้านส่วนตัวบนคลาวด์\nที่วางผังถนน ซอย และป้อมยามเองได้หมด',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.2',
+  },
+  {
+    id: 'subnet',
+    termEn: 'Subnet (Public & Private)',
+    pronunciationTh: 'ซับเน็ต',
+    shortTh: 'วงย่อยใน VPC แยกโซนหน้าบ้าน-หลังบ้าน',
+    explanationTh:
+      'แบ่งช่วง IP เป็นวงย่อยใน Availability Zone\nPublic ออกเน็ตได้ ส่วน Private ซ่อนไว้ภายใน',
+    analogyTh:
+      'เหมือนแบ่งตึกเป็นหน้าร้านที่ลูกค้าเข้าได้\nกับห้องเก็บเงินหลังร้านสำหรับคนในเท่านั้น',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.2',
+  },
+  {
+    id: 'internet-gateway',
+    termEn: 'Internet Gateway (IGW)',
+    pronunciationTh: 'อินเทอร์เน็ต เกตเวย์',
+    shortTh: 'ประตูเชื่อมต่อ VPC ออกสู่อินเทอร์เน็ต',
+    explanationTh:
+      'ประตูทางเข้า-ออกที่ติดกับ VPC เพื่อให้เครื่องใน\nPublic Subnet สื่อสารกับอินเทอร์เน็ตได้ตรงๆ',
+    analogyTh:
+      'เหมือนประตูใหญ่หน้าหมู่บ้านเชื่อมถนนหลวง\nถ้าไม่เปิดประตูนี้ รถข้างนอกจะเข้ามาไม่ได้',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.2',
+  },
+  {
+    id: 'nat-gateway',
+    termEn: 'NAT Gateway',
+    pronunciationTh: 'แนต เกตเวย์',
+    shortTh: 'ตัวกลางให้ Private Subnet ออกเน็ตขาเดียว',
+    explanationTh:
+      'วางใน Public Subnet เพื่อให้เครื่องใน Private\nออกเน็ตโหลด Patch ได้ โดยคนนอกเจาะเข้าไม่ได้',
+    analogyTh:
+      'เหมือนจุดรับฝากของหน้าประตูหมู่บ้าน\nคนในสั่งของข้างนอกได้ แต่คนนอกห้ามเข้าตึก',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.2',
+  },
+  {
+    id: 'route-table',
+    termEn: 'Route Table',
+    pronunciationTh: 'เราต์ เทเบิล',
+    shortTh: 'ตารางป้ายบอกทางว่า Packet ต้องวิ่งไปไหน',
+    explanationTh:
+      'ชุดกฎกำหนดเส้นทาง Traffic ในแต่ละ Subnet\nเช่น ส่ง 0.0.0.0/0 ออกไปที่ IGW หรือ NAT',
+    analogyTh:
+      'เหมือนป้ายบอกทางตามสี่แยกในหมู่บ้าน\nชี้ว่ารถคันไหนต้องออกประตูใหญ่หรือวิ่งในซอย',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.2',
+  },
+  {
+    id: 'vpc-peering',
+    termEn: 'VPC Peering',
+    pronunciationTh: 'วีพีซี เพียริง',
+    shortTh: 'เชื่อมต่อ 2 VPC คุยกันตรงผ่านสายภายใน',
+    explanationTh:
+      'เชื่อม 2 VPC ให้สื่อสารกันด้วย Private IP\nผ่านโครงข่ายส่วนตัว AWS ไม่ออกอินเทอร์เน็ต',
+    analogyTh:
+      'เหมือนสร้างสะพานเชื่อมระหว่าง 2 ตึกข้างกัน\nเดินหากันได้เลยไม่ต้องลงไปออกถนนใหญ่',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.3',
+  },
+  {
+    id: 'aws-direct-connect',
+    termEn: 'AWS Direct Connect',
+    pronunciationTh: 'เอดับเบิลยูเอส ไดเรกต์ คอนเนกต์',
+    shortTh: 'สายเชื่อมต่อส่วนตัวความเร็วสูงเข้า AWS',
+    explanationTh:
+      'ลากสายส่วนตัวจาก Data Center องค์กรเข้า AWS\nความเร็วคงที่ Latency ต่ำ ไม่ผ่านเน็ตสาธารณะ',
+    analogyTh:
+      'เหมือนสร้างทางด่วนส่วนตัวจากออฟฟิศเข้า AWS\nไม่ต้องไปรถติดรวมกับคนอื่นบนถนนสาธารณะ',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.3',
+  },
+  {
+    id: 'security-group',
+    termEn: 'Security Group',
+    pronunciationTh: 'ซีเคียวริตี้ กรุ๊ป',
+    shortTh: 'Firewall ระดับเครื่อง (Stateful · Allow เท่านั้น)',
+    explanationTh:
+      'คุม Traffic ระดับ EC2 Instance แบบ Stateful\nตั้งได้เฉพาะ Allow และเปิดขากลับให้อัตโนมัติ',
+    analogyTh:
+      'เหมือน รปภ. หน้าห้องที่จำหน้าแขกได้แม่น\nถ้าให้เข้าแล้ว ตอนเดินออกก็เปิดให้ผ่านทันที',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.4',
+  },
+  {
+    id: 'network-acl',
+    termEn: 'Network ACL (NACL)',
+    pronunciationTh: 'เน็ตเวิร์ก เอซีแอล',
+    shortTh: 'Firewall ระดับ Subnet (Stateless · Allow & Deny)',
+    explanationTh:
+      'กรอง Traffic ระดับ Subnet แบบ Stateless\nตั้งได้ทั้ง Allow/Deny เรียงตามเลขลำดับกฎ',
+    analogyTh:
+      'เหมือนด่านตรวจปากซอย เช็กบัตรทั้งเข้า-ออก\nและขึ้นบัญชีดำ (Deny) ห้ามคนบางกลุ่มเข้าได้',
+    moduleId: 'module-05',
+    sectionRef: 'Section 5.4',
   },
 ];
 

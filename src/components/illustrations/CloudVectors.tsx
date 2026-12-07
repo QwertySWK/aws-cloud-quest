@@ -109,7 +109,6 @@ export function HeroCloudVector() {
 
 export function ServiceModelIcon({ type }: { type: 'iaas' | 'paas' | 'saas' }) {
   if (type === 'iaas') {
-    // Clean geometric empty room blueprint
     return (
       <svg viewBox="0 0 120 80" className="h-20 w-full" aria-hidden="true">
         <rect
@@ -139,7 +138,6 @@ export function ServiceModelIcon({ type }: { type: 'iaas' | 'paas' | 'saas' }) {
           strokeWidth="1.5"
           strokeDasharray="4 4"
         />
-        {/* Door gap */}
         <path
           d="M 48 66 A 12 12 0 0 1 60 54"
           fill="none"
@@ -152,7 +150,6 @@ export function ServiceModelIcon({ type }: { type: 'iaas' | 'paas' | 'saas' }) {
   }
 
   if (type === 'paas') {
-    // Clean geometric furnished modern room
     return (
       <svg viewBox="0 0 120 80" className="h-20 w-full" aria-hidden="true">
         <rect
@@ -164,17 +161,14 @@ export function ServiceModelIcon({ type }: { type: 'iaas' | 'paas' | 'saas' }) {
           className="fill-amber-50 stroke-amber-500 dark:fill-amber-950/50 dark:stroke-amber-400"
           strokeWidth="2.2"
         />
-        {/* Sofa */}
         <rect x="28" y="42" width="38" height="16" rx="5" className="fill-amber-500" />
         <rect x="32" y="36" width="30" height="8" rx="3" className="fill-amber-400" />
-        {/* Desk + Lamp */}
         <rect x="74" y="40" width="20" height="18" rx="4" className="fill-slate-700 dark:fill-slate-300" />
         <circle cx="84" cy="28" r="6" className="fill-sky-400" />
       </svg>
     );
   }
 
-  // SaaS: Clean geometric cafe table with served plate
   return (
     <svg viewBox="0 0 120 80" className="h-20 w-full" aria-hidden="true">
       <rect
@@ -186,10 +180,8 @@ export function ServiceModelIcon({ type }: { type: 'iaas' | 'paas' | 'saas' }) {
         className="fill-emerald-50 stroke-emerald-500 dark:fill-emerald-950/50 dark:stroke-emerald-400"
         strokeWidth="2.2"
       />
-      {/* Table */}
       <rect x="30" y="48" width="60" height="6" rx="3" className="fill-slate-700 dark:fill-slate-300" />
       <rect x="57" y="54" width="6" height="10" rx="2" className="fill-slate-500" />
-      {/* Cloche / Ready Meal */}
       <path d="M 42 46 A 18 18 0 0 1 78 46 Z" className="fill-emerald-500" />
       <circle cx="60" cy="26" r="3.5" className="fill-amber-400" />
     </svg>

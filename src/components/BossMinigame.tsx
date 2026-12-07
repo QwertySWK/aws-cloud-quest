@@ -38,7 +38,6 @@ interface BossMinigameProps {
   onFinish: (record: BossScoreRecord, earnedXp: number) => void;
   onBackToRoadmap: () => void;
   onBackToLessons: () => void;
-  onQuestionAnswered?: (questionId: string, isCorrect: boolean) => void;
   onSfx?: (kind: SfxKind) => void;
 }
 
@@ -61,7 +60,6 @@ export function BossMinigame({
   onFinish,
   onBackToRoadmap,
   onBackToLessons,
-  onQuestionAnswered,
   onSfx,
 }: BossMinigameProps) {
   const [phase, setPhase] = useState<BossPhase>('setup');
@@ -243,7 +241,6 @@ export function BossMinigame({
       prev.includes(current.sectionRef) ? prev : [...prev, current.sectionRef]
     );
     triggerPlayerDamageFx();
-    onQuestionAnswered?.(current.id, false);
     onSfx?.('damage');
   }, [
     phase,
@@ -253,7 +250,6 @@ export function BossMinigame({
     current,
     hearts,
     triggerPlayerDamageFx,
-    onQuestionAnswered,
     onSfx,
   ]);
 
@@ -277,7 +273,6 @@ export function BossMinigame({
     setSelectedOption(optionIdx);
 
     const isCorrect = optionIdx === current.correctIndex;
-    onQuestionAnswered?.(current.id, isCorrect);
     onSfx?.(isCorrect ? 'slash' : 'damage');
 
     if (isCorrect) {

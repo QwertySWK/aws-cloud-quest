@@ -8,7 +8,7 @@ type Owner = 'aws' | 'customer';
 const SORT_TASKS: { id: string; text: string; owner: Owner }[] = [
   { id: 'sr1', text: 'ความปลอดภัยทางกายภาพของห้อง Data Center และสายไฟ', owner: 'aws' },
   { id: 'sr2', text: 'การเข้ารหัสข้อมูลลูกค้า และการตั้งค่าสิทธิ์ IAM Users', owner: 'customer' },
-  { id: 'sr3', text: 'การอัปเดตแพตช์ Guest OS บนเครื่อง Amazon EC2', owner: 'customer' },
+  { id: 'sr3', text: 'การอัปเดต Patch ให้ Guest OS บนเครื่อง Amazon EC2', owner: 'customer' },
   { id: 'sr4', text: 'การดูแลเครื่อง Server จริง, Storage Hardware และ Hypervisor', owner: 'aws' },
 ];
 
@@ -66,7 +66,7 @@ export function Stage1SharedResponsibility({ onComplete }: StageProps) {
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-300" />
         <p>
           <strong>Managed / Abstracted Services</strong> (เช่น S3, RDS, DynamoDB):{' '}
-          AWS ดูแลแพตช์ OS และโครงสร้างพื้นฐานให้ทั้งหมด{' '}
+          AWS ดูแล Patch OS และโครงสร้างพื้นฐานให้ทั้งหมด{' '}
           <br className="hidden sm:inline" />
           คุณจึงโฟกัสแค่ข้อมูล การเข้ารหัส และสิทธิ์การเข้าถึง (IAM &amp; Bucket Policies)
         </p>

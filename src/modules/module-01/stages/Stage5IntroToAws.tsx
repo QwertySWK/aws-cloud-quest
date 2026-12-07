@@ -253,7 +253,7 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
               <div className="mt-3 border-t border-slate-800 pt-2.5">
                 <div className="mb-1 text-[11px] font-extrabold text-amber-400">เหมาะกับ</div>
                 <p className="text-xs leading-relaxed text-slate-300">
-                  งานที่ทำซ้ำๆ หรือเขียนสคริปต์สั่งงานอัตโนมัติ พิมพ์คำสั่งเดียวเสร็จไวมาก
+                  งานที่ทำซ้ำๆ หรือเขียน Script สั่งงานอัตโนมัติ พิมพ์คำสั่งเดียวเสร็จไวมาก
                 </p>
               </div>
             </div>
@@ -338,7 +338,7 @@ s3.create_bucket(Bucket="my-student-project-bucket")`}
             {quizChoice === 'cli' ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
                 <CheckCircle2 className="h-4 w-4" />
-                ถูกต้อง! AWS CLI ออกแบบมาเพื่อสั่งงานผ่าน Terminal และเขียนสคริปต์ทำงานอัตโนมัติโดยเฉพาะ
+                ถูกต้อง! AWS CLI ออกแบบมาเพื่อสั่งงานผ่าน Terminal และเขียน Script ทำงานอัตโนมัติโดยเฉพาะ
               </span>
             ) : (
               <span className="text-rose-600 dark:text-rose-300">

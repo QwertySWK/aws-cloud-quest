@@ -26,7 +26,7 @@ const SIX_ADVANTAGES = [
     icon: Scale,
     titleEn: 'Massive Economies of Scale',
     titleTh: 'ต้นทุนถูกลงจากขนาดระดับโลก',
-    descTh: 'AWS ซื้อฮาร์ดแวร์รวมให้ลูกค้าทั่วโลก\nต้นทุนต่อหน่วยจึงถูกกว่าซื้อเองมาก',
+    descTh: 'AWS ซื้อ Hardware รวมให้ลูกค้าทั่วโลก\nต้นทุนต่อหน่วยจึงถูกกว่าซื้อเองมาก',
   },
   {
     num: 3,
@@ -46,7 +46,7 @@ const SIX_ADVANTAGES = [
     num: 5,
     icon: ServerOff,
     titleEn: 'Stop Running Datacenters',
-    titleTh: 'เลิกเสียเวลาดูแลห้องเซิร์ฟเวอร์',
+    titleTh: 'เลิกเสียเวลาดูแลห้อง Server',
     descTh: 'ให้ทีมโฟกัสที่การพัฒนาแอปและลูกค้า\nไม่ต้องคอยเฝ้าแอร์หรือเปลี่ยนฮาร์ดดิสก์',
   },
   {

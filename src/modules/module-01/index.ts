@@ -11,7 +11,7 @@ export const MODULE_1_STAGES: StageDefinition[] = [
     id: 'm1-stage-1',
     sectionRef: 'Section 1.1',
     titleTh: 'Cloud Computing คืออะไร?',
-    subtitleTh: 'เปรียบเทียบห้องเซิร์ฟเวอร์แบบเก่ากับ Infrastructure as Software',
+    subtitleTh: 'เปรียบเทียบห้อง Server แบบเก่ากับ Infrastructure as Software',
     xpReward: 40,
     Component: Stage1CloudIntro,
   },

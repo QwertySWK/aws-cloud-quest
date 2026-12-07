@@ -49,6 +49,15 @@ export const BOSS_META_BY_MODULE: Record<number, BossMeta> = {
     stageGlowLight: 'from-rose-100/80 via-slate-50 to-indigo-50/70',
     stageGlowDark: 'dark:from-rose-950/60 dark:via-slate-900 dark:to-indigo-950/30',
   },
+  5: {
+    nameEn: 'Packet Hydra',
+    titleTh: 'ไฮดร้าผู้คุมโครงข่าย',
+    accentBg: 'bg-cyan-100 dark:bg-cyan-500/20',
+    accentText: 'text-cyan-700 dark:text-cyan-300',
+    accentRing: 'ring-cyan-400/30',
+    stageGlowLight: 'from-cyan-100/80 via-slate-50 to-indigo-50/70',
+    stageGlowDark: 'dark:from-cyan-950/60 dark:via-slate-900 dark:to-indigo-950/30',
+  },
 };
 
 const DEFAULT_BOSS_META: BossMeta = {
@@ -403,6 +412,66 @@ function renderMonsterSvg(moduleNumber: number | undefined, state: BossMonsterSt
             strokeWidth="2"
           />
           <circle cx="120" cy="134" r="3.5" fill="#0F172A" />
+        </g>
+      );
+
+    case 5:
+      // Packet Hydra — Geometric cyan/indigo network guardian with 3 node heads & packet core
+      return (
+        <g>
+          {/* Network mesh backdrop links */}
+          <line x1="58" y1="68" x2="120" y2="124" stroke="#06B6D4" strokeWidth="2.2" strokeDasharray="5 4" opacity="0.65" />
+          <line x1="182" y1="68" x2="120" y2="124" stroke="#06B6D4" strokeWidth="2.2" strokeDasharray="5 4" opacity="0.65" />
+          <line x1="58" y1="68" x2="120" y2="48" stroke="#6366F1" strokeWidth="2" opacity="0.55" />
+          <line x1="182" y1="68" x2="120" y2="48" stroke="#6366F1" strokeWidth="2" opacity="0.55" />
+
+          {/* Left & Right Hydra Node Heads */}
+          <polygon
+            points="36,56 58,42 80,56 74,82 42,82"
+            fill="#164E63"
+            stroke="#22D3EE"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="58" cy="64" r="5" fill={state === 'defeated' ? '#64748B' : '#22D3EE'} />
+
+          <polygon
+            points="160,56 182,42 204,56 198,82 166,82"
+            fill="#164E63"
+            stroke="#22D3EE"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="182" cy="64" r="5" fill={state === 'defeated' ? '#64748B' : '#22D3EE'} />
+
+          {/* Central Armored Router Torso */}
+          <polygon
+            points="82,92 158,92 174,136 146,180 94,180 66,136"
+            fill="#0F172A"
+            stroke="#06B6D4"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <polygon points="82,92 120,108 158,92 146,180 120,162 94,180" fill="#1E293B" opacity="0.7" />
+
+          {/* Center Sovereign Head */}
+          <polygon
+            points="92,42 120,26 148,42 152,82 120,96 88,82"
+            fill="#1E1B4B"
+            stroke="#38BDF8"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {renderEyes(106, 134, 64, state, '#22D3EE')}
+
+          {/* Glowing Packet Routing Core */}
+          <polygon
+            points="120,114 140,136 120,158 100,136"
+            fill={state === 'defeated' ? '#475569' : '#06B6D4'}
+            stroke="#CFFAFE"
+            strokeWidth="2"
+          />
+          <circle cx="120" cy="136" r="6" fill={state === 'defeated' ? '#64748B' : '#FEF08A'} />
         </g>
       );
 

@@ -175,7 +175,7 @@ export const MODULE_1_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'AWS CLI สั่งงานผ่าน Terminal เหมาะกับเขียนสคริปต์ทำงานซ้ำๆ แบบอัตโนมัติ',
+      'AWS CLI สั่งงานผ่าน Terminal เหมาะกับเขียน Script ทำงานซ้ำๆ แบบอัตโนมัติ',
     relatedTermIds: ['aws-cli', 'aws-console', 'aws-sdk'],
   },
   {

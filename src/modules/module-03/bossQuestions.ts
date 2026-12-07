@@ -43,7 +43,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     questionTh: 'ข้อใดอธิบายความสัมพันธ์ของ Region กับ AZ ได้ถูกต้อง?',
     options: [
       '1 Availability Zone ประกอบด้วยหลาย Regions รวมกัน',
-      '1 Region ประกอบด้วยหลาย Availability Zones ที่แยกไฟฟ้าและเน็ตเวิร์กอิสระจากกัน',
+      '1 Region ประกอบด้วยหลาย Availability Zones ที่แยกไฟฟ้าและ Network อิสระจากกัน',
       'Availability Zone คือชื่อเรียกอีกแบบของ Edge Location',
       'Data Center ทุกแห่งใน Region ใช้หม้อแปลงไฟฟ้าชุดเดียวกัน',
     ],
@@ -61,7 +61,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     options: [
       'วาง Server ทั้งหมดไว้ใน AZ เดียวแต่เพิ่มสเปกเครื่องให้แรงขึ้น',
       'กระจายแอปพลิเคชันไว้หลาย Availability Zones (Multi-AZ)',
-      'เปิดใช้งาน Amazon CloudFront แต่ยังวางเว็บเซิร์ฟเวอร์ไว้ใน AZ เดียว',
+      'เปิดใช้งาน Amazon CloudFront แต่ยังวาง Web Server ไว้ใน AZ เดียว',
       'ย้ายไฟล์ทั้งหมดไปเก็บใน Edge Location แทนการรันใน Region',
     ],
     correctIndex: 1,
@@ -73,7 +73,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     id: 'm3-boss-5',
     sectionRef: 'Section 3.1',
     scenarioTh:
-      'เว็บสตรีมมิงมีเซิร์ฟเวอร์อยู่อเมริกา แต่อยากให้ผู้ชมในไทยและญี่ปุ่นดูลื่นไม่กระตุก',
+      'เว็บวิดีโอมี Server อยู่อเมริกา แต่อยากให้ผู้ชมในไทยและญี่ปุ่นดูลื่นไม่กระตุก',
     questionTh: 'บริการใดช่วยแคชคอนเทนต์ไว้ใกล้ผู้ชมทั่วโลก?',
     options: [
       'Edge Locations ร่วมกับ Amazon CloudFront',

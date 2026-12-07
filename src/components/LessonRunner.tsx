@@ -21,7 +21,6 @@ interface LessonRunnerProps {
   onCompleteStage: (stageId: string, xpReward: number) => void;
   onFinishBoss: (moduleId: string, record: BossScoreRecord, earnedXp: number) => void;
   onBackToRoadmap: () => void;
-  onQuestionAnswered?: (questionId: string, isCorrect: boolean) => void;
   onSfx?: (kind: SfxKind) => void;
 }
 
@@ -39,7 +38,6 @@ export function LessonRunner({
   onCompleteStage,
   onFinishBoss,
   onBackToRoadmap,
-  onQuestionAnswered,
   onSfx,
 }: LessonRunnerProps) {
   const [mode, setMode] = useState<'lessons' | 'boss'>(initialMode);
@@ -125,7 +123,6 @@ export function LessonRunner({
           onFinish={(record, xp) => onFinishBoss(moduleId, record, xp)}
           onBackToRoadmap={onBackToRoadmap}
           onBackToLessons={() => handleModeChange('lessons')}
-          onQuestionAnswered={onQuestionAnswered}
           onSfx={onSfx}
         />
       </main>

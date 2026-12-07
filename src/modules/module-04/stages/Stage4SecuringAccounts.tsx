@@ -22,14 +22,14 @@ const DEFENSES: { key: DefenseKey; name: string; icon: typeof Shield; descTh: st
     key: 'waf',
     name: 'AWS WAF',
     icon: Flame,
-    descTh: 'ไฟร์วอลล์สำหรับเว็บแอปพลิเคชัน\nบล็อก SQL Injection และ XSS',
+    descTh: 'Firewall สำหรับเว็บแอปพลิเคชัน\nบล็อก SQL Injection และ XSS',
   },
 ];
 
 const SCENARIOS: { id: string; text: string; answer: DefenseKey }[] = [
   { id: 'd1', text: 'มีคนแอบลบถัง S3 เมื่อคืน อยากเช็กประวัติว่า IAM User คนไหนสั่งลบ', answer: 'cloudtrail' },
   { id: 'd2', text: 'เว็บโดนยิง Traffic ปลอมจำนวนมหาศาลแบบ DDoS พยายามทำให้ระบบล่ม', answer: 'shield' },
-  { id: 'd3', text: 'มีแฮกเกอร์พยายามส่งโค้ด SQL Injection เข้ามาผ่านช่องค้นหาหน้าเว็บ', answer: 'waf' },
+  { id: 'd3', text: 'มี Hacker พยายามส่งโค้ด SQL Injection เข้ามาผ่านช่องค้นหาหน้าเว็บ', answer: 'waf' },
 ];
 
 export function Stage4SecuringAccounts({ onComplete }: StageProps) {
