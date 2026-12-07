@@ -45,6 +45,7 @@ export interface LessonStageMeta {
   titleTh: string;
   subtitleTh: string;
   xpReward: number;
+  isMiniBoss?: boolean;
 }
 
 export interface StageDefinition extends LessonStageMeta {
@@ -65,4 +66,5 @@ export interface UserProgress {
   xp: number;
   bestBossScores: Record<string, BossScoreRecord>;
   savedGlossaryIds: string[];
+  missedQuestionIds: string[];
 }

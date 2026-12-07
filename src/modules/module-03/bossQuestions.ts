@@ -6,7 +6,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 3.1',
     scenarioTh:
       'บริษัทมีกลุ่มลูกค้าหลักอยู่ในประเทศไทยและเอเชียตะวันออกเฉียงใต้ และต้องการให้หน้าเว็บตอบสนองไวที่สุดโดยไม่มีข้อจำกัดกฎหมายข้ามประเทศ',
-    questionTh: 'ปัจจัยใดที่ช่วยตัดสินใจเลือก Region ไทยหรือสิงคโปร์ได้ชัดที่สุด?',
+    questionTh: 'ปัจจัยใดสำคัญที่สุดในการเลือก Region ไทยหรือสิงคโปร์?',
     options: [
       'Proximity & Low Latency เพื่อให้อยู่ใกล้ผู้ใช้มากที่สุด',
       'Data Governance & Compliance ตามกฎหมายยุโรป (GDPR)',
@@ -40,7 +40,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 3.1',
     scenarioTh:
       'สถาปนิกคลาวด์กำลังอธิบายโครงสร้างภายในของ 1 AWS Region ให้ทีมพัฒนาฟัง',
-    questionTh: 'ข้อใดอธิบายความสัมพันธ์ของ Region กับ Availability Zone ได้ถูกต้อง?',
+    questionTh: 'ข้อใดอธิบายความสัมพันธ์ของ Region กับ AZ ได้ถูกต้อง?',
     options: [
       '1 Availability Zone ประกอบด้วยหลาย Regions รวมกัน',
       '1 Region ประกอบด้วยหลาย Availability Zones ที่แยกไฟฟ้าและเน็ตเวิร์กอิสระจากกัน',
@@ -74,7 +74,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 3.1',
     scenarioTh:
       'แพลตฟอร์มสตรีมมิงมีเซิร์ฟเวอร์หลักอยู่ที่อเมริกา แต่ต้องการให้ผู้ชมในไทย ญี่ปุ่น และยุโรปเปิดดูวิดีโอได้ลื่นไม่กระตุก',
-    questionTh: 'โครงสร้างและบริการใดช่วยแคชคอนเทนต์ไว้ใกล้ผู้ชมทั่วโลก?',
+    questionTh: 'บริการใดช่วยแคชคอนเทนต์ไว้ใกล้ผู้ชมทั่วโลก?',
     options: [
       'Edge Locations ร่วมกับ Amazon CloudFront',
       'Availability Zones ร่วมกับ Amazon Route 53',
@@ -108,7 +108,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 3.2',
     scenarioTh:
       'ทีมพัฒนาต้องการเชื่อมต่อโดเมนบริษัทและกระจายไฟล์เว็บไซต์ผ่านเครือข่ายของ AWS',
-    questionTh: 'บริการ Amazon Route 53 และ Amazon CloudFront อยู่ในหมวดหมู่ใด?',
+    questionTh: 'Amazon Route 53 และ CloudFront อยู่ในหมวดหมู่ใด?',
     options: ['Compute', 'Storage', 'Networking', 'Database'],
     correctIndex: 2,
     explanationTh:

@@ -86,7 +86,7 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 4.4',
     scenarioTh:
       'เว็บอีคอมเมิร์ซต้องการป้องกันการโจมตี 2 แบบคือ การยิง Traffic ปลอมแบบ DDoS และการเจาะระบบด้วย SQL Injection',
-    questionTh: 'คู่บริการใดของ AWS ที่ออกแบบมารับมือภัยคุกคามทั้งสองนี้?',
+    questionTh: 'คู่บริการใดของ AWS รับมือภัยคุกคามทั้งสองนี้ได้ตรงจุด?',
     options: [
       'AWS Shield สำหรับ DDoS และ AWS WAF สำหรับ SQL Injection',
       'AWS WAF สำหรับ DDoS และ AWS CloudTrail สำหรับ SQL Injection',

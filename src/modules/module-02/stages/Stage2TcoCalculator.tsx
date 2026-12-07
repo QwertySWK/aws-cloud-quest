@@ -77,7 +77,7 @@ export function Stage2TcoCalculator({ onComplete }: StageProps) {
                   isBase ? 'cursor-default opacity-90' : 'cursor-pointer'
                 } ${
                   active
-                    ? 'border-slate-800 bg-slate-900 text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                    ? 'border-amber-500 bg-amber-500 text-slate-950'
                     : 'border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
                 }`}
               >

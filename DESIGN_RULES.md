@@ -42,6 +42,7 @@
 ## กฎข้อที่ 4: กราฟิก SVG เรขาคณิตคมชัดและข้อมูลจริง (Iconic Geometric Vector SVG & Real Data)
 
 - **งานภาพและไอคอน:** ใช้ Flat Geometric Vector SVG สไตล์ Brilliant.org ที่เรียบ คม ชัดเจน มีโครงสร้างเรขาคณิตสะอาดตา หลีกเลี่ยงกราฟิกที่รกหรือสไตล์ AI slop
+- **ความสม่ำเสมอของสีปุ่มใน Light & Dark Mode:** ปุ่มหลัก (Primary CTA) และแท็บที่เลือก (Active) ต้องใช้สีเดียวกันทั้ง 2 ธีม (`bg-amber-500 text-slate-950 hover:bg-amber-400`) ห้ามสลับเป็นสีดำใน Light Mode แล้วเป็นสีส้มใน Dark Mode
 - **ข้อมูลและแผนที่:** ใช้ข้อมูลภูมิศาสตร์และราคาที่เป็นความจริง เช่น:
   - แผนที่โลกอ้างอิงจาก Natural Earth
   - ระดับและราคาของ AWS S3 จริง (S3 Standard, Intelligent-Tiering, Glacier ฯลฯ)

@@ -1,4 +1,4 @@
-import { BookOpen, Cloud, Map, Moon, Sparkles, Sun } from 'lucide-react';
+import { BookOpen, Cloud, Map, Moon, Sparkles, Sun, Volume2, VolumeX } from 'lucide-react';
 import type { ThemeMode } from '../hooks/useTheme';
 
 interface NavbarProps {
@@ -9,6 +9,8 @@ interface NavbarProps {
   onOpenGlossary: () => void;
   onGoRoadmap: () => void;
   showBackToRoadmap: boolean;
+  soundEnabled?: boolean;
+  onToggleSound?: () => void;
 }
 
 export function Navbar({
@@ -19,6 +21,8 @@ export function Navbar({
   onOpenGlossary,
   onGoRoadmap,
   showBackToRoadmap,
+  soundEnabled = true,
+  onToggleSound,
 }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
@@ -75,6 +79,22 @@ export function Navbar({
             <Sparkles className="h-3.5 w-3.5 text-amber-500" />
             <span>{xp} XP</span>
           </div>
+
+          {onToggleSound && (
+            <button
+              type="button"
+              onClick={onToggleSound}
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              aria-label={soundEnabled ? 'ปิดเสียงเอฟเฟกต์' : 'เปิดเสียงเอฟเฟกต์'}
+              title={soundEnabled ? 'ปิดเสียงเอฟเฟกต์' : 'เปิดเสียงเอฟเฟกต์'}
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-4 w-4 text-amber-500" />
+              ) : (
+                <VolumeX className="h-4 w-4 text-slate-400" />
+              )}
+            </button>
+          )}
 
           <button
             type="button"

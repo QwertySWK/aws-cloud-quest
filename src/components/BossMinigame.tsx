@@ -28,6 +28,7 @@ import {
   selectBossQuestions,
   type BossDifficulty,
 } from '../utils/scoring';
+import type { SfxKind } from '../utils/sound';
 
 interface BossMinigameProps {
   moduleNumber?: number;
@@ -36,12 +37,20 @@ interface BossMinigameProps {
   onFinish: (record: BossScoreRecord, earnedXp: number) => void;
   onBackToRoadmap: () => void;
   onBackToLessons: () => void;
+  onQuestionAnswered?: (questionId: string, isCorrect: boolean) => void;
+  onSfx?: (kind: SfxKind) => void;
 }
 
 type BossPhase = 'setup' | 'battle' | 'result';
 type QuestionCountChoice = '5' | '8' | 'all';
 
+interface BattleDeckItem {
+  question: BossQuestion;
+  isRetry: boolean;
+}
+
 const DAMAGE_PER_HIT = 100;
+const RETRY_STREAK_REQUIRED = 3;
 const DIFFICULTY_ORDER: BossDifficulty[] = ['easy', 'normal', 'hard'];
 
 export function BossMinigame({
@@ -51,12 +60,15 @@ export function BossMinigame({
   onFinish,
   onBackToRoadmap,
   onBackToLessons,
+  onQuestionAnswered,
+  onSfx,
 }: BossMinigameProps) {
   const [phase, setPhase] = useState<BossPhase>('setup');
   const [difficulty, setDifficulty] = useState<BossDifficulty>('normal');
   const [countChoice, setCountChoice] = useState<QuestionCountChoice>('8');
 
-  const [deck, setDeck] = useState<BossQuestion[]>([]);
+  const [deck, setDeck] = useState<BattleDeckItem[]>([]);
+  const [initialTotal, setInitialTotal] = useState(0);
   const [index, setIndex] = useState(0);
   const [hearts, setHearts] = useState(DIFFICULTY_CONFIG.normal.hearts);
   const [combo, setCombo] = useState(0);
@@ -66,6 +78,11 @@ export function BossMinigame({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [timedOut, setTimedOut] = useState(false);
   const [wrongSections, setWrongSections] = useState<string[]>([]);
+
+  // 3-streak retry mechanic for missed questions while player still has hearts
+  const [missedQueue, setMissedQueue] = useState<BossQuestion[]>([]);
+  const [retryStreak, setRetryStreak] = useState(0);
+  const [retryTriggeredForNext, setRetryTriggeredForNext] = useState(false);
 
   // RPG combat visual states
   const [bossHp, setBossHp] = useState(0);
@@ -150,7 +167,8 @@ export function BossMinigame({
     const sampled = selectBossQuestions(questions, requestedCount);
     const totalHp = Math.max(1, sampled.length) * DAMAGE_PER_HIT;
 
-    setDeck(sampled);
+    setDeck(sampled.map((q) => ({ question: q, isRetry: false })));
+    setInitialTotal(sampled.length);
     setIndex(0);
     setHearts(diffCfg.hearts);
     setCombo(0);
@@ -160,6 +178,9 @@ export function BossMinigame({
     setSelectedOption(null);
     setTimedOut(false);
     setWrongSections([]);
+    setMissedQueue([]);
+    setRetryStreak(0);
+    setRetryTriggeredForNext(false);
     setBossMaxHp(totalHp);
     setBossHp(totalHp);
     setMonsterState('idle');
@@ -170,7 +191,9 @@ export function BossMinigame({
     setPhase('battle');
   };
 
-  const current = deck[index];
+  const currentItem = deck[index];
+  const current = currentItem?.question;
+  const isCurrentRetry = currentItem?.isRetry ?? false;
   const isAnswered = selectedOption !== null || timedOut;
 
   // Countdown timer effect for Normal / Hard difficulties
@@ -204,20 +227,58 @@ export function BossMinigame({
       return;
     }
 
+    const nextHearts = Math.max(0, hearts - 1);
     setTimedOut(true);
     setCombo(0);
-    setHearts((prev) => Math.max(0, prev - 1));
+    setRetryStreak(0);
+    setRetryTriggeredForNext(false);
+    setHearts(nextHearts);
+    if (nextHearts > 0) {
+      setMissedQueue((prev) =>
+        prev.some((q) => q.id === current.id) ? prev : [...prev, current]
+      );
+    }
     setWrongSections((prev) =>
       prev.includes(current.sectionRef) ? prev : [...prev, current.sectionRef]
     );
     triggerPlayerDamageFx();
-  }, [phase, isAnswered, config.timeLimitSec, timeLeft, current, triggerPlayerDamageFx]);
+    onQuestionAnswered?.(current.id, false);
+    onSfx?.('damage');
+  }, [
+    phase,
+    isAnswered,
+    config.timeLimitSec,
+    timeLeft,
+    current,
+    hearts,
+    triggerPlayerDamageFx,
+    onQuestionAnswered,
+    onSfx,
+  ]);
+
+  // Tense heartbeat countdown pulse on the final 5 seconds
+  useEffect(() => {
+    if (
+      phase !== 'battle' ||
+      isAnswered ||
+      config.timeLimitSec === null ||
+      timeLeft === null ||
+      timeLeft <= 0 ||
+      timeLeft > 5
+    ) {
+      return;
+    }
+    onSfx?.('tick');
+  }, [phase, isAnswered, config.timeLimitSec, timeLeft, onSfx]);
 
   const handleSelect = (optionIdx: number) => {
     if (isAnswered || phase !== 'battle' || !current) return;
     setSelectedOption(optionIdx);
 
     const isCorrect = optionIdx === current.correctIndex;
+    onQuestionAnswered?.(current.id, isCorrect);
+    onSfx?.(isCorrect ? 'slash' : 'damage');
+
     if (isCorrect) {
       const nextCombo = combo + 1;
       const isCrit = nextCombo >= 2;
@@ -228,13 +289,54 @@ export function BossMinigame({
 
       setCombo(nextCombo);
       setMaxCombo((prev) => Math.max(prev, nextCombo));
-      setScore((prev) => prev + 1);
+      setScore((prev) => Math.min(initialTotal, prev + 1));
       setEarnedXp((prev) => prev + questionXp);
       setBossHp(nextHp);
       triggerMonsterHitFx(DAMAGE_PER_HIT, isCrit, nextHp);
+
+      if (isCurrentRetry) {
+        setWrongSections((prev) => {
+          const stillMissedSameSection = missedQueue.some(
+            (q) => q.sectionRef === current.sectionRef
+          );
+          return stillMissedSameSection
+            ? prev
+            : prev.filter((sec) => sec !== current.sectionRef);
+        });
+      }
+
+      // 3-streak retry unlock: if player still has hearts and missed questions queued
+      if (hearts > 0 && missedQueue.length > 0) {
+        const nextRetryStreak = retryStreak + 1;
+        if (nextRetryStreak >= RETRY_STREAK_REQUIRED) {
+          const [retryQuestion, ...restMissed] = missedQueue;
+          setMissedQueue(restMissed);
+          setRetryStreak(0);
+          setRetryTriggeredForNext(true);
+          setDeck((prev) => [
+            ...prev.slice(0, index + 1),
+            { question: retryQuestion, isRetry: true },
+            ...prev.slice(index + 1),
+          ]);
+        } else {
+          setRetryStreak(nextRetryStreak);
+          setRetryTriggeredForNext(false);
+        }
+      } else {
+        setRetryStreak(0);
+        setRetryTriggeredForNext(false);
+      }
     } else {
+      const nextHearts = Math.max(0, hearts - 1);
       setCombo(0);
-      setHearts((prev) => Math.max(0, prev - 1));
+      setRetryStreak(0);
+      setRetryTriggeredForNext(false);
+      setHearts(nextHearts);
+      if (nextHearts > 0) {
+        setMissedQueue((prev) =>
+          prev.some((q) => q.id === current.id) ? prev : [...prev, current]
+        );
+      }
       setWrongSections((prev) =>
         prev.includes(current.sectionRef) ? prev : [...prev, current.sectionRef]
       );
@@ -249,7 +351,8 @@ export function BossMinigame({
     if (outOfHearts || isLast) {
       clearEffectTimers();
       setShowDamageTint(false);
-      const passed = isBossPassed(score, deck.length, hearts);
+      const totalForScore = Math.max(1, initialTotal);
+      const passed = isBossPassed(score, totalForScore, hearts);
       const clearBonus = passed
         ? Math.round(BOSS_CLEAR_BONUS_XP * config.xpMultiplier)
         : 0;
@@ -257,10 +360,13 @@ export function BossMinigame({
       setEarnedXp(totalXp);
       setMonsterState(passed ? 'defeated' : 'idle');
       setPhase('result');
+      if (passed) {
+        onSfx?.('victory');
+      }
       onFinish(
         {
           score,
-          total: deck.length,
+          total: totalForScore,
           maxCombo,
           heartsLeft: hearts,
           passed,
@@ -272,6 +378,7 @@ export function BossMinigame({
 
     setSelectedOption(null);
     setTimedOut(false);
+    setRetryTriggeredForNext(false);
     setTimeLeft(config.timeLimitSec);
     setIndex((prev) => prev + 1);
   };
@@ -292,7 +399,7 @@ export function BossMinigame({
       <div className="animate-pop-in mx-auto max-w-6xl">
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Left: Boss Preview Arena */}
-          <div className="flex lg:col-span-5">
+          <div className="flex lg:col-span-4">
             <BossMonster
               moduleNumber={moduleNumber}
               hp={previewMaxHp}
@@ -303,7 +410,7 @@ export function BossMinigame({
           </div>
 
           {/* Right: Setup Configuration Card */}
-          <div className="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-500">
                 <Swords className="h-5 w-5" />
@@ -427,8 +534,9 @@ export function BossMinigame({
   // PHASE 3: RESULT SCREEN
   // =========================================================================
   if (phase === 'result') {
-    const passed = isBossPassed(score, deck.length, hearts);
-    const accuracy = deck.length > 0 ? Math.round((score / deck.length) * 100) : 0;
+    const totalForScore = Math.max(1, initialTotal);
+    const passed = isBossPassed(score, totalForScore, hearts);
+    const accuracy = Math.round((score / totalForScore) * 100);
 
     return (
       <div className="animate-pop-in mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-lg sm:p-8 dark:border-slate-800 dark:bg-slate-900">
@@ -454,7 +562,7 @@ export function BossMinigame({
             {passed ? <Award className="h-6 w-6" /> : <ShieldAlert className="h-6 w-6" />}
           </span>
           <span className="whitespace-nowrap rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            ระดับ{config.labelTh} · {deck.length} ข้อ
+            ระดับ{config.labelTh} · {totalForScore} ข้อ
           </span>
         </div>
 
@@ -471,7 +579,7 @@ export function BossMinigame({
           <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800">
             <div className="text-xs text-slate-500 dark:text-slate-400">คะแนน</div>
             <div className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">
-              {score}/{deck.length}
+              {score}/{totalForScore}
             </div>
             <div className="text-[11px] font-semibold text-slate-500">{accuracy}%</div>
           </div>
@@ -521,7 +629,7 @@ export function BossMinigame({
           <button
             type="button"
             onClick={() => startBattle(difficulty, countChoice)}
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-800 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400 cursor-pointer"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-amber-400 cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             สุ่มโจทย์เล่นใหม่
@@ -562,9 +670,28 @@ export function BossMinigame({
 
   const isCorrect = selectedOption !== null && selectedOption === current.correctIndex;
   const isWrongOrTimeout = isAnswered && !isCorrect;
+  const timerPercent =
+    timeLeft !== null && config.timeLimitSec
+      ? Math.max(0, Math.min(100, (timeLeft / config.timeLimitSec) * 100))
+      : null;
+  const lowTimeUrgency =
+    timeLeft !== null && !isAnswered && timeLeft <= 10 && timeLeft > 0
+      ? Math.min(1, (11 - timeLeft) / 10)
+      : 0;
 
   return (
     <div className="mx-auto max-w-6xl">
+      {/* Progressive Red Urgency Screen Vignette when timer <= 10s */}
+      {lowTimeUrgency > 0 && (
+        <div
+          aria-hidden="true"
+          style={{ opacity: 0.15 + lowTimeUrgency * 0.7 }}
+          className={`pointer-events-none fixed inset-0 z-40 transition-opacity duration-700 bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.03)_30%,rgba(225,29,72,0.52)_100%)] shadow-[inset_0_0_120px_rgba(225,29,72,0.8)] ${
+            timeLeft !== null && timeLeft <= 5 ? 'animate-pulse' : ''
+          }`}
+        />
+      )}
+
       {/* Full-viewport Red Damage Tint Vignette Flash */}
       {showDamageTint && (
         <div
@@ -575,7 +702,8 @@ export function BossMinigame({
       )}
 
       {/* HUD Header */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-500">
             <Swords className="h-4 w-4" />
@@ -590,26 +718,28 @@ export function BossMinigame({
               </span>
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              ข้อ {index + 1}/{deck.length} · {current.sectionRef}
+              {isCurrentRetry
+                ? `รอบแก้มือ · ${current.sectionRef}`
+                : `ข้อ ${deck.slice(0, index + 1).filter((item) => !item.isRetry).length}/${initialTotal} · ${current.sectionRef}`}
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {/* Timer Pill (Normal & Hard) */}
+          {/* Prominent Timer Pill (Normal & Hard) */}
           {timeLeft !== null && (
             <div
-              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-1 text-xs font-extrabold transition-colors ${
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-sm font-black tracking-tight transition-all ${
                 timeLeft <= 5
-                  ? 'bg-rose-500 text-white'
+                  ? 'scale-105 bg-rose-600 text-white shadow-md ring-2 ring-rose-500/50 animate-pulse'
                   : timeLeft <= 10
-                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
-                    : 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300'
+                    ? 'bg-amber-500 text-slate-950 shadow-xs'
+                    : 'bg-sky-100 text-sky-900 dark:bg-sky-500/20 dark:text-sky-200'
               }`}
               aria-label={`เวลาที่เหลือ ${timeLeft} วินาที`}
             >
-              <Clock className="h-3.5 w-3.5" />
-              {timeLeft}s
+              <Clock className="h-4 w-4" />
+              <span>{timeLeft}s</span>
             </div>
           )}
 
@@ -639,17 +769,51 @@ export function BossMinigame({
             {combo}x
           </div>
 
+          {/* 3-Streak Missed Question Retry Gauge */}
+          {hearts > 0 && (missedQueue.length > 0 || retryTriggeredForNext) && (
+            <div
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-1 text-xs font-extrabold transition-all ${
+                retryTriggeredForNext
+                  ? 'bg-violet-600 text-white shadow-xs'
+                  : 'border border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300'
+              }`}
+              title="ตอบถูกติดกัน 3 ข้อเพื่อวนกลับมาแก้มือข้อที่พลาด"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              {retryTriggeredForNext
+                ? 'พร้อมแก้มือ!'
+                : `แก้มือ ${retryStreak}/${RETRY_STREAK_REQUIRED}`}
+            </div>
+          )}
+
           {/* XP */}
           <div className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold text-amber-600 dark:text-amber-400">
             <Sparkles className="h-3.5 w-3.5" />+{earnedXp} XP
           </div>
         </div>
+        </div>
+
+        {/* Full-Width Live Countdown Bar */}
+        {timerPercent !== null && (
+          <div className="h-2.5 w-full bg-slate-100 dark:bg-slate-800">
+            <div
+              className={`h-full transition-all duration-1000 ease-linear ${
+                timeLeft !== null && timeLeft <= 5
+                  ? 'bg-rose-600'
+                  : timeLeft !== null && timeLeft <= 10
+                    ? 'bg-amber-500'
+                    : 'bg-sky-500'
+              }`}
+              style={{ width: `${timerPercent}%` }}
+            />
+          </div>
+        )}
       </div>
 
-      {/* Responsive 2-column Battle Grid: Boss above on < lg, 8+4 split on lg: */}
-      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-        {/* Boss Monster Arena (4 cols on lg:, compact above on smaller screens) */}
-        <div className="order-1 lg:order-2 lg:sticky lg:top-6 lg:col-span-4">
+      {/* Responsive 2-column Battle Grid: Boss stays anchored on the left just like Setup */}
+      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+        {/* Left: Boss Monster Arena (4 cols on lg:, same width & position as Setup) */}
+        <div className="flex lg:col-span-4">
           <BossMonster
             moduleNumber={moduleNumber}
             hp={bossHp}
@@ -661,21 +825,29 @@ export function BossMinigame({
           />
         </div>
 
-        {/* Question Card (8 cols on lg:) */}
+        {/* Right: Question Card (8 cols on lg:, wide enough for clean full Thai sentences) */}
         <div
           key={`${current.id}-${index}`}
-          className={`animate-pop-in order-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7 lg:order-1 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900 ${
+          className={`animate-pop-in flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900 ${
             isWrongOrTimeout ? 'animate-shake' : ''
           }`}
         >
-          <div className="rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
-            <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-              สถานการณ์จำลอง
-            </span>
-            {current.scenarioTh}
+          <div className="rounded-2xl bg-slate-50 px-4 py-3.5 text-sm leading-relaxed text-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
+            <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                สถานการณ์จำลอง
+              </span>
+              {isCurrentRetry && (
+                <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-violet-600 px-2.5 py-0.5 text-[11px] font-extrabold text-white">
+                  <RotateCcw className="h-3 w-3" />
+                  รอบแก้มือ (Combo 3x)
+                </span>
+              )}
+            </div>
+            <p className="leading-relaxed">{current.scenarioTh}</p>
           </div>
 
-          <h3 className="mt-4 text-base font-extrabold leading-snug text-slate-900 sm:text-lg dark:text-white">
+          <h3 className="mt-4 text-base font-extrabold leading-relaxed text-slate-900 sm:text-[17px] dark:text-white">
             {current.questionTh}
           </h3>
 
@@ -738,7 +910,9 @@ export function BossMinigame({
             >
               <div className="font-extrabold">
                 {isCorrect
-                  ? `โจมตีสำเร็จ! สร้างความเสียหาย -${DAMAGE_PER_HIT} HP`
+                  ? isCurrentRetry
+                    ? `แก้มือสำเร็จ! ฟันบอสคืน -${DAMAGE_PER_HIT} HP`
+                    : `โจมตีสำเร็จ! สร้างความเสียหาย -${DAMAGE_PER_HIT} HP`
                   : timedOut
                     ? `หมดเวลา! ${bossMeta.nameEn} โจมตีสวนกลับ เสียหัวใจ 1 ดวง`
                     : `ยังไม่ถูก! ${bossMeta.nameEn} โจมตีสวนกลับ เสียหัวใจ 1 ดวง`}
@@ -746,6 +920,13 @@ export function BossMinigame({
               <p className="mt-1.5 text-xs leading-relaxed sm:text-sm">
                 {current.explanationTh}
               </p>
+
+              {retryTriggeredForNext && (
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3 py-1.5 text-xs font-extrabold text-white">
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  ตอบถูกติดกัน 3 ข้อ! ปลดล็อกรอบแก้มือข้อที่เคยพลาด
+                </div>
+              )}
 
               {current.relatedTermIds.length > 0 && (
                 <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
@@ -760,9 +941,13 @@ export function BossMinigame({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400 cursor-pointer"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-amber-400 cursor-pointer"
                 >
-                  {hearts <= 0 || index >= deck.length - 1 ? 'ดูสรุปคะแนน' : 'ข้อถัดไป'}
+                  {hearts <= 0 || index >= deck.length - 1
+                    ? 'ดูสรุปคะแนน'
+                    : retryTriggeredForNext
+                      ? 'แก้มือข้อที่พลาด!'
+                      : 'ข้อถัดไป'}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>

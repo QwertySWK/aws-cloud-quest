@@ -9,26 +9,31 @@ export function HeroCloudVector() {
       {/* Subtle geometric dot grid */}
       <defs>
         <pattern id="heroDots" width="24" height="24" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.2" fill="#334155" />
+          <circle cx="2" cy="2" r="1.2" className="fill-slate-300 dark:fill-slate-700" />
         </pattern>
       </defs>
-      <rect width="420" height="250" rx="16" fill="#131C31" />
-      <rect width="420" height="250" rx="16" fill="url(#heroDots)" opacity="0.55" />
+      <rect width="420" height="250" rx="16" className="fill-slate-50 dark:fill-[#131C31]" />
+      <rect width="420" height="250" rx="16" fill="url(#heroDots)" opacity="0.6" />
 
-      {/* Clean connector lines */}
-      <path d="M 110 176 L 170 132" stroke="#38BDF8" strokeWidth="2.5" strokeDasharray="5 5" />
-      <path d="M 210 184 L 210 144" stroke="#F59E0B" strokeWidth="2.5" />
-      <path d="M 310 176 L 250 132" stroke="#10B981" strokeWidth="2.5" strokeDasharray="5 5" />
+      {/* Clean connector lines flush to cloud bottom (y=134) */}
+      <path d="M 100 174 L 166 134" stroke="#0EA5E9" strokeWidth="2.5" strokeDasharray="5 5" />
+      <path d="M 210 182 L 210 134" stroke="#F59E0B" strokeWidth="2.5" />
+      <path d="M 320 174 L 254 134" stroke="#10B981" strokeWidth="2.5" strokeDasharray="5 5" />
 
       {/* Central Flat Geometric Cloud */}
-      <g className="animate-float-slow">
+      <g>
         <path
           d="M 140 134 H 284 A 28 28 0 0 0 288 78 A 42 42 0 0 0 208 62 A 34 34 0 0 0 144 82 A 26 26 0 0 0 140 134 Z"
-          fill="#1E293B"
+          className="fill-white dark:fill-[#1E293B]"
           stroke="#F59E0B"
           strokeWidth="3"
           strokeLinejoin="round"
         />
+        {/* Crisp junction dots where wires meet cloud */}
+        <circle cx="166" cy="134" r="3.5" fill="#0EA5E9" />
+        <circle cx="210" cy="134" r="3.5" fill="#F59E0B" />
+        <circle cx="254" cy="134" r="3.5" fill="#10B981" />
+
         {/* Inner crisp geometric emblem */}
         <rect x="184" y="88" width="52" height="28" rx="8" fill="#F59E0B" />
         <text
@@ -53,12 +58,12 @@ export function HeroCloudVector() {
           width="96"
           height="46"
           rx="12"
-          fill="#1E293B"
-          stroke="#38BDF8"
+          className="fill-white dark:fill-[#1E293B]"
+          stroke="#0EA5E9"
           strokeWidth="2.2"
         />
-        <rect x="64" y="188" width="18" height="18" rx="4" fill="#38BDF8" />
-        <text x="90" y="201" fill="#F8FAFC" fontSize="11" fontWeight="700">
+        <rect x="64" y="188" width="18" height="18" rx="4" fill="#0EA5E9" />
+        <text x="90" y="201" className="fill-slate-800 dark:fill-slate-50" fontSize="11" fontWeight="700">
           Compute
         </text>
       </g>
@@ -71,12 +76,12 @@ export function HeroCloudVector() {
           width="96"
           height="46"
           rx="12"
-          fill="#1E293B"
+          className="fill-white dark:fill-[#1E293B]"
           stroke="#F59E0B"
           strokeWidth="2.2"
         />
         <circle cx="183" cy="205" r="9" fill="#F59E0B" />
-        <text x="199" y="209" fill="#F8FAFC" fontSize="11" fontWeight="700">
+        <text x="199" y="209" className="fill-slate-800 dark:fill-slate-50" fontSize="11" fontWeight="700">
           Storage
         </text>
       </g>
@@ -89,12 +94,12 @@ export function HeroCloudVector() {
           width="96"
           height="46"
           rx="12"
-          fill="#1E293B"
+          className="fill-white dark:fill-[#1E293B]"
           stroke="#10B981"
           strokeWidth="2.2"
         />
         <polygon points="293,187 302,205 284,205" fill="#10B981" />
-        <text x="309" y="201" fill="#F8FAFC" fontSize="11" fontWeight="700">
+        <text x="309" y="201" className="fill-slate-800 dark:fill-slate-50" fontSize="11" fontWeight="700">
           Network
         </text>
       </g>

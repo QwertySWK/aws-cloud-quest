@@ -11,6 +11,7 @@ function createDefaultProgress(): UserProgress {
     xp: 0,
     bestBossScores: {},
     savedGlossaryIds: [],
+    missedQuestionIds: [],
   };
 }
 
@@ -77,6 +78,7 @@ function loadProgress(): UserProgress {
       xp,
       bestBossScores: sanitizeBossScores(parsed.bestBossScores),
       savedGlossaryIds: toStringArray(parsed.savedGlossaryIds),
+      missedQuestionIds: toStringArray(parsed.missedQuestionIds),
     };
   } catch {
     return createDefaultProgress();
@@ -146,6 +148,26 @@ export function useProgress() {
     });
   }, []);
 
+  const recordMissedQuestion = useCallback((questionId: string) => {
+    setProgress((prev) => {
+      if (prev.missedQuestionIds.includes(questionId)) return prev;
+      return {
+        ...prev,
+        missedQuestionIds: [...prev.missedQuestionIds, questionId],
+      };
+    });
+  }, []);
+
+  const clearMissedQuestion = useCallback((questionId: string) => {
+    setProgress((prev) => {
+      if (!prev.missedQuestionIds.includes(questionId)) return prev;
+      return {
+        ...prev,
+        missedQuestionIds: prev.missedQuestionIds.filter((id) => id !== questionId),
+      };
+    });
+  }, []);
+
   const resetProgress = useCallback(() => {
     skipNextPersistRef.current = true;
     setProgress(createDefaultProgress());
@@ -161,6 +183,8 @@ export function useProgress() {
     completeStage,
     recordBossResult,
     toggleSavedGlossary,
+    recordMissedQuestion,
+    clearMissedQuestion,
     resetProgress,
   };
 }

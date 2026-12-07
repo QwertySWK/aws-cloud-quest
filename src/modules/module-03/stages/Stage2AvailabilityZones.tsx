@@ -36,7 +36,7 @@ export function Stage2AvailabilityZones({ onComplete }: StageProps) {
               onClick={() => setMultiAz(false)}
               className={`whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 !multiAz
-                  ? 'border-slate-900 bg-slate-900 text-white dark:border-amber-500 dark:bg-amber-500 dark:text-slate-950'
+                  ? 'border-amber-500 bg-amber-500 text-slate-950'
                   : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
             >

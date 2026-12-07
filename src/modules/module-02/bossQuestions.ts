@@ -74,7 +74,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 2.3',
     scenarioTh:
       'หัวหน้าฝ่ายไอทีต้องการตั้งกฎจากส่วนกลางเพื่อห้ามทุกบัญชีลูกในแผนก Dev เปิดใช้งานเครื่อง EC2 สเปก GPU ราคาแพง',
-    questionTh: 'ควรใช้ฟีเจอร์ใดใน AWS Organizations เพื่อคุมสิทธิ์ระดับบัญชี?',
+    questionTh: 'ฟีเจอร์ใดของ AWS Organizations ใช้คุมสิทธิ์ระดับบัญชี?',
     options: [
       'Consolidated Billing',
       'Service Control Policies (SCP)',
@@ -137,7 +137,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 2.1',
     scenarioTh:
       'สตาร์ทอัพสื่อออนไลน์อัปโหลดไฟล์วิดีโอขนาด 5 TB จากออฟฟิศขึ้น Amazon S3 และสตรีมวิดีโอออกไปยังผู้ชมผ่านอินเทอร์เน็ตอีก 2 TB ต่อเดือน',
-    questionTh: 'กิจกรรมด้าน Data Transfer ใดที่ทำให้เกิดค่าใช้จ่ายหลักบน AWS?',
+    questionTh: 'Data Transfer แบบใดที่ทำให้เกิดค่าใช้จ่ายหลักบน AWS?',
     options: [
       'Inbound Data Transfer จากอินเทอร์เน็ตเข้าสู่ AWS',
       'Outbound Data Transfer จาก AWS ออกสู่อินเทอร์เน็ต',
@@ -154,7 +154,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 2.2',
     scenarioTh:
       'ทีมไอทีเปรียบเทียบค่าซื้อเครื่อง Server ตั้งเองกับค่าเช่า AWS แล้วเห็นว่าซื้อเครื่องเองถูกกว่า เพราะคำนวณเฉพาะราคาฮาร์ดแวร์ตั้งต้นเท่านั้น',
-    questionTh: 'ต้นทุนแฝงใดที่ต้องนำมารวมด้วยเพื่อให้การเทียบ TCO ครบถ้วน?',
+    questionTh: 'ต้นทุนแฝงใดที่ต้องรวมด้วยเพื่อให้การเทียบ TCO ครบถ้วน?',
     options: [
       'ค่าไฟ ค่าแอร์ พื้นที่ห้อง Server และค่าจ้างทีมดูแลระบบ',
       'ส่วนลด Volume Discount จาก Consolidated Billing',

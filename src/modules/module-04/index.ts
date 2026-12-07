@@ -5,6 +5,7 @@ import { Stage3SecuringNewAccount } from './stages/Stage3SecuringNewAccount';
 import { Stage4SecuringAccounts } from './stages/Stage4SecuringAccounts';
 import { Stage5SecuringData } from './stages/Stage5SecuringData';
 import { Stage6Compliance } from './stages/Stage6Compliance';
+import { Stage7IamLab } from './stages/Stage7IamLab';
 
 export const MODULE_4_STAGES: StageDefinition[] = [
   {
@@ -54,5 +55,14 @@ export const MODULE_4_STAGES: StageDefinition[] = [
     subtitleTh: 'ดาวน์โหลดใบรับรองมาตรฐาน ISO, SOC, PCI-DSS และติดตามค่าตั้งค่าด้วย Config',
     xpReward: 45,
     Component: Stage6Compliance,
+  },
+  {
+    id: 'm4-stage-7',
+    sectionRef: 'Mini-Boss · Lab 4.1',
+    titleTh: 'Mini-Boss · IAM Gatekeeper',
+    subtitleTh: 'ปราบผู้เฝ้าประตู IAM ด้วยการลงมือตั้งค่า Groups, Policies และทดสอบล็อกอินจริง',
+    xpReward: 60,
+    isMiniBoss: true,
+    Component: Stage7IamLab,
   },
 ];

@@ -47,7 +47,7 @@ export const COURSE_ROADMAP: ModuleMeta[] = [
     sectionTags: ['4.1 Shared Resp.', '4.2 IAM', '4.3–4.4 Accounts', '4.5 Data', '4.6 Compliance'],
     status: 'available',
     estimatedMinutes: 18,
-    stageCount: 6,
+    stageCount: 7,
   },
   {
     id: 'module-05',

@@ -18,12 +18,14 @@ interface RoadmapViewProps {
   progress: UserProgress;
   onSelectModule: (moduleId: string, startAtBoss?: boolean) => void;
   onResetProgress: () => void;
+  onOpenMistakeReview?: () => void;
 }
 
 export function RoadmapView({
   progress,
   onSelectModule,
   onResetProgress,
+  onOpenMistakeReview,
 }: RoadmapViewProps) {
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
@@ -53,11 +55,11 @@ export function RoadmapView({
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      {/* Clean Hero Banner with Editorial Illustration */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-[#0F172A] text-white shadow-lg">
+      {/* Clean Hero Banner with Light & Dark Theme Support */}
+      <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-sm dark:border-slate-800/80 dark:bg-[#0F172A] dark:text-white dark:shadow-lg">
         <div className="grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold whitespace-nowrap text-amber-300">
+            <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold whitespace-nowrap text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
               <Sparkles className="h-3.5 w-3.5" />
               AWS Academy Cloud Foundations
             </div>
@@ -67,7 +69,7 @@ export function RoadmapView({
               <br />
               ให้เห็นภาพและสนุกขึ้น
             </h1>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               เรียนทีละด่านผ่านภาพจำลองและมินิเกม เข้าใจไวโดยไม่ต้องท่องจำ
             </p>
 
@@ -85,19 +87,30 @@ export function RoadmapView({
                     : `เริ่มเรียน Module ${nextModule.number}`}
               </button>
 
-              <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs">
-                <span className="font-extrabold text-amber-400">{progress.xp} XP</span>
-                <span className="text-slate-500">·</span>
-                <span className="text-slate-300">
+              {progress.missedQuestionIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onOpenMistakeReview?.()}
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 transition-colors hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25 cursor-pointer"
+                >
+                  <RotateCcw className="h-4 w-4 text-rose-500 dark:text-rose-400" />
+                  แก้มือข้อที่พลาด ({progress.missedQuestionIds.length})
+                </button>
+              )}
+
+              <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs dark:border-white/10 dark:bg-white/5">
+                <span className="font-extrabold text-amber-600 dark:text-amber-400">{progress.xp} XP</span>
+                <span className="text-slate-300 dark:text-slate-500">·</span>
+                <span className="text-slate-700 dark:text-slate-300">
                   ผ่าน {progress.completedModules.length}/{COURSE_ROADMAP.length} โมดูล
                 </span>
                 {progress.xp > 0 && (
                   <>
-                    <span className="text-slate-500">·</span>
+                    <span className="text-slate-300 dark:text-slate-500">·</span>
                     <button
                       type="button"
                       onClick={() => setShowResetConfirm(true)}
-                      className="inline-flex items-center gap-1 text-slate-400 hover:text-white cursor-pointer"
+                      className="inline-flex items-center gap-1 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
                       title="รีเซ็ตความคืบหน้า"
                     >
                       <RotateCcw className="h-3 w-3" />
@@ -110,7 +123,7 @@ export function RoadmapView({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-slate-700/70 bg-[#131C31] shadow-xl">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-xs dark:border-slate-700/70 dark:bg-[#131C31] dark:shadow-xl">
               <HeroCloudVector />
             </div>
           </div>
@@ -211,7 +224,7 @@ export function RoadmapView({
                     <button
                       type="button"
                       onClick={() => onSelectModule(mod.id, false)}
-                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition-transform hover:scale-[1.02] hover:bg-slate-800 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 shadow-xs transition-transform hover:scale-[1.02] hover:bg-amber-400 cursor-pointer"
                     >
                       <Play className="h-4 w-4 fill-current" />
                       {stageCompletedCount > 0 ? 'เรียนต่อ' : 'เริ่มเรียน'}

@@ -52,7 +52,7 @@ export const MODULE_1_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 1.2',
     scenarioTh:
       'เว็บขายของออนไลน์มีคนเข้าใช้งานพุ่งสูงขึ้น 10 เท่าเฉพาะช่วงแคมเปญ 11.11 แล้วลดลงกลับสู่ปกติในวันถัดมา การใช้ AWS ช่วยให้ไม่ต้องซื้อ Server ราคาแพงมารอรับแค่วันเดียวต่อปี',
-    questionTh: 'สถานการณ์นี้สะท้อนข้อได้เปรียบของ Cloud ข้อใดชัดที่สุด?',
+    questionTh: 'สถานการณ์นี้ตรงกับข้อได้เปรียบของ Cloud ข้อใด?',
     options: [
       'Stop Guessing Capacity & Trade CapEx for OpEx',
       'Benefit from Massive Economies of Scale',
@@ -149,7 +149,7 @@ export const MODULE_1_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 1.2',
     scenarioTh:
       'ทีมผลิตภัณฑ์อยากทดลองฟีเจอร์ AI ใหม่ จึงเปิดเครื่องทดสอบบน AWS ได้ภายใน 5 นาที แทนที่จะรอจัดซื้อ Server เป็นเดือน ทำให้ลองผิดลองถูกและออกฟีเจอร์ได้ไวขึ้นมาก',
-    questionTh: 'สถานการณ์นี้สะท้อนข้อได้เปรียบของ Cloud ข้อใดมากที่สุด?',
+    questionTh: 'สถานการณ์นี้ตรงกับข้อได้เปรียบของ Cloud ข้อใด?',
     options: [
       'Benefit from Massive Economies of Scale',
       'Increase Speed and Agility',

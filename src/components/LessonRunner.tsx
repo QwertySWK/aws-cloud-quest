@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Swords } from 'lucide-react';
 import type { BossQuestion, BossScoreRecord, StageDefinition } from '../types/course';
+import type { SfxKind } from '../utils/sound';
 import { BossMinigame } from './BossMinigame';
 
 export type { StageDefinition };
@@ -20,6 +21,8 @@ interface LessonRunnerProps {
   onCompleteStage: (stageId: string, xpReward: number) => void;
   onFinishBoss: (moduleId: string, record: BossScoreRecord, earnedXp: number) => void;
   onBackToRoadmap: () => void;
+  onQuestionAnswered?: (questionId: string, isCorrect: boolean) => void;
+  onSfx?: (kind: SfxKind) => void;
 }
 
 export function LessonRunner({
@@ -36,6 +39,8 @@ export function LessonRunner({
   onCompleteStage,
   onFinishBoss,
   onBackToRoadmap,
+  onQuestionAnswered,
+  onSfx,
 }: LessonRunnerProps) {
   const [mode, setMode] = useState<'lessons' | 'boss'>(initialMode);
   const [internalStageIndex, setInternalStageIndex] = useState(stageIndexProp ?? 0);
@@ -87,6 +92,7 @@ export function LessonRunner({
   const handleStageComplete = () => {
     if (!isCurrentCompleted) {
       onCompleteStage(currentStage.id, currentStage.xpReward);
+      onSfx?.('correct');
       setXpToast(currentStage.xpReward);
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
@@ -119,6 +125,8 @@ export function LessonRunner({
           onFinish={(record, xp) => onFinishBoss(moduleId, record, xp)}
           onBackToRoadmap={onBackToRoadmap}
           onBackToLessons={() => handleModeChange('lessons')}
+          onQuestionAnswered={onQuestionAnswered}
+          onSfx={onSfx}
         />
       </main>
     );
@@ -133,7 +141,13 @@ export function LessonRunner({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2 whitespace-nowrap">
-              <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-extrabold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+              <span
+                className={`rounded-md px-2 py-0.5 text-[11px] font-extrabold ${
+                  currentStage.isMiniBoss
+                    ? 'bg-violet-100 text-violet-800 dark:bg-violet-500/20 dark:text-violet-300'
+                    : 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
+                }`}
+              >
                 Module {moduleNumber} · {currentStage.sectionRef}
               </span>
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -176,22 +190,30 @@ export function LessonRunner({
                 <div
                   className={`h-2.5 w-full rounded-full transition-all ${
                     active
-                      ? 'bg-amber-500 ring-2 ring-amber-500/30'
+                      ? st.isMiniBoss
+                        ? 'bg-violet-500 ring-2 ring-violet-500/30'
+                        : 'bg-amber-500 ring-2 ring-amber-500/30'
                       : done
                         ? 'bg-emerald-500'
-                        : 'bg-slate-200 group-hover:bg-slate-300 dark:bg-slate-700 dark:group-hover:bg-slate-600'
+                        : st.isMiniBoss
+                          ? 'bg-violet-200 group-hover:bg-violet-300 dark:bg-violet-900/60 dark:group-hover:bg-violet-800'
+                          : 'bg-slate-200 group-hover:bg-slate-300 dark:bg-slate-700 dark:group-hover:bg-slate-600'
                   }`}
                 />
                 <span
                   className={`hidden whitespace-nowrap text-[10px] font-semibold sm:block ${
                     active
-                      ? 'text-amber-600 dark:text-amber-400'
+                      ? st.isMiniBoss
+                        ? 'text-violet-600 dark:text-violet-400'
+                        : 'text-amber-600 dark:text-amber-400'
                       : done
                         ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-slate-500 dark:text-slate-400'
+                        : st.isMiniBoss
+                          ? 'text-violet-600 dark:text-violet-400'
+                          : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
-                  ด่าน {idx + 1}
+                  {st.isMiniBoss ? 'Mini-Boss' : `ด่าน ${idx + 1}`}
                 </span>
               </button>
             );

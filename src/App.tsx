@@ -4,9 +4,11 @@ import { GlossaryContext } from './context/GlossaryContext';
 import { useTheme } from './hooks/useTheme';
 import { useProgress } from './hooks/useProgress';
 import { useHashRoute } from './hooks/useHashRoute';
+import { useSound } from './hooks/useSound';
 import { Navbar } from './components/Navbar';
 import { GlossaryDrawer } from './components/GlossaryDrawer';
 import { GlossarySideCard } from './components/GlossarySideCard';
+import { MistakeReviewModal } from './components/MistakeReviewModal';
 import { RoadmapView } from './components/RoadmapView';
 import { LessonRunner } from './components/LessonRunner';
 import { COURSE_ROADMAP } from './data/roadmap';
@@ -62,15 +64,35 @@ const MODULE_REGISTRY: Record<string, () => Promise<ModuleContent>> = {
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
-  const { progress, completeStage, recordBossResult, toggleSavedGlossary, resetProgress } =
-    useProgress();
+  const { soundEnabled, toggleSound, playSfx } = useSound();
+  const {
+    progress,
+    completeStage,
+    recordBossResult,
+    toggleSavedGlossary,
+    recordMissedQuestion,
+    clearMissedQuestion,
+    resetProgress,
+  } = useProgress();
   const { route, navigate } = useHashRoute();
 
   const [loadedModules, setLoadedModules] = useState<Record<string, ModuleContent>>({});
   const [loadError, setLoadError] = useState<string | null>(null);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [mistakeReviewOpen, setMistakeReviewOpen] = useState(false);
   const [focusTermId, setFocusTermId] = useState<string | null>(null);
   const [activeTermId, setActiveTermId] = useState<string | null>(null);
+
+  const handleQuestionAnswered = useCallback(
+    (questionId: string, isCorrect: boolean) => {
+      if (isCorrect) {
+        clearMissedQuestion(questionId);
+      } else {
+        recordMissedQuestion(questionId);
+      }
+    },
+    [clearMissedQuestion, recordMissedQuestion]
+  );
 
   const openDrawerWithTerm = useCallback((id?: string) => {
     setActiveTermId(null);
@@ -153,6 +175,8 @@ export function App() {
           savedCount={progress.savedGlossaryIds.length}
           theme={theme}
           onToggleTheme={toggleTheme}
+          soundEnabled={soundEnabled}
+          onToggleSound={toggleSound}
           onOpenGlossary={() => openDrawerWithTerm()}
           onGoRoadmap={() => navigate({ kind: 'roadmap' })}
           showBackToRoadmap={route.kind !== 'roadmap'}
@@ -170,6 +194,7 @@ export function App() {
               })
             }
             onResetProgress={resetProgress}
+            onOpenMistakeReview={() => setMistakeReviewOpen(true)}
           />
         )}
 
@@ -230,8 +255,18 @@ export function App() {
             onCompleteStage={completeStage}
             onFinishBoss={recordBossResult}
             onBackToRoadmap={() => navigate({ kind: 'roadmap' })}
+            onQuestionAnswered={handleQuestionAnswered}
+            onSfx={playSfx}
           />
         )}
+
+        <MistakeReviewModal
+          isOpen={mistakeReviewOpen}
+          missedQuestionIds={progress.missedQuestionIds}
+          onClose={() => setMistakeReviewOpen(false)}
+          onClearMissed={clearMissedQuestion}
+          onSfx={playSfx}
+        />
 
         <GlossarySideCard
           termId={activeTermId}
@@ -247,6 +282,7 @@ export function App() {
           savedIds={progress.savedGlossaryIds}
           onToggleSave={toggleSavedGlossary}
           focusTermId={focusTermId}
+          onFlipSfx={() => playSfx('flip')}
         />
       </div>
     </GlossaryContext.Provider>
