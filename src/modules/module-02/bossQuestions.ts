@@ -6,7 +6,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 2.1',
     scenarioTh:
       'บริษัทกำลังวางแผนย้ายไฟล์วิดีโอขนาด 10 TB ขึ้นไปเก็บไว้บน AWS Cloud และเปิดให้ลูกค้าดาวน์โหลดไฟล์จากอินเทอร์เน็ต',
-    questionTh: 'ข้อใดกล่าวถึงค่า Data Transfer บน AWS ได้ถูกต้องที่สุด?',
+    questionTh: 'ข้อใดอธิบายค่า Data Transfer บน AWS ได้ถูกต้อง?',
     options: [
       'คิดเงินทั้งขาเข้าและขาออกในอัตราเท่ากัน',
       'Inbound ขาเข้า AWS มักฟรี ส่วน Outbound ขาออกสู่อินเทอร์เน็ตคิดค่าบริการ',
@@ -23,7 +23,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 2.1',
     scenarioTh:
       'ทีมนักศึกษาอยากลองคำนวณงบประมาณรายเดือนล่วงหน้าก่อนจะไปกดสร้าง EC2 และฐานข้อมูล RDS จริงบน AWS',
-    questionTh: 'ควรใช้เครื่องมือใดของ AWS ในการประเมินราคาครั้งนี้?',
+    questionTh: 'ควรใช้เครื่องมือใดของ AWS ในการประเมินราคา?',
     options: [
       'AWS Cost Explorer',
       'AWS Pricing Calculator',
@@ -74,7 +74,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 2.3',
     scenarioTh:
       'หัวหน้าฝ่ายไอทีต้องการตั้งกฎจากส่วนกลางเพื่อห้ามทุกบัญชีลูกในแผนก Dev เปิดใช้งานเครื่อง EC2 สเปก GPU ราคาแพง',
-    questionTh: 'ควรใช้ฟีเจอร์ใดใน AWS Organizations เพื่อจำกัดสิทธิ์ระดับบัญชีนี้?',
+    questionTh: 'ควรใช้ฟีเจอร์ใดใน AWS Organizations เพื่อคุมสิทธิ์ระดับบัญชี?',
     options: [
       'AWS Cost Explorer',
       'Service Control Policies',
@@ -108,7 +108,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 2.4',
     scenarioTh:
       'ผู้จัดการฝ่ายวิศวกรรมอยากเปิดดูกราฟแนวโน้มค่าใช้จ่ายย้อนหลัง 12 เดือน เพื่อดูว่าบริการ AWS ตัวไหนที่ค่าใช้จ่ายพุ่งสูงขึ้นผิดปกติ',
-    questionTh: 'เครื่องมือใดเหมาะสมที่สุดสำหรับการดูกราฟวิเคราะห์ย้อนหลังนี้?',
+    questionTh: 'เครื่องมือใดเหมาะที่สุดสำหรับดูกราฟวิเคราะห์ย้อนหลัง?',
     options: [
       'AWS Pricing Calculator',
       'AWS Cost Explorer',

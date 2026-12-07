@@ -6,7 +6,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 3.1',
     scenarioTh:
       'บริษัทมีกลุ่มลูกค้าหลักอยู่ในประเทศไทยและสิงคโปร์ และต้องการให้หน้าเว็บโหลดตอบสนองไวที่สุดโดยไม่มีข้อจำกัดกฎหมายข้ามประเทศ',
-    questionTh: 'ปัจจัยใดที่ช่วยให้ตัดสินใจเลือก Region สิงคโปร์ได้ชัดเจนที่สุด?',
+    questionTh: 'ปัจจัยใดที่ช่วยตัดสินใจเลือก Region สิงคโปร์ได้ชัดที่สุด?',
     options: [
       'Proximity & Low Latency เพื่อให้อยู่ใกล้ผู้ใช้มากที่สุด',
       'ต้องการใช้แค่ AWS Basic Support',
@@ -40,7 +40,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 3.1',
     scenarioTh:
       'สถาปนิกคลาวด์กำลังอธิบายโครงสร้างภายในของ 1 AWS Region ให้ทีมพัฒนาฟัง',
-    questionTh: 'ข้อใดอธิบายความสัมพันธ์ระหว่าง Region กับ Availability Zone ได้ถูกต้องที่สุด?',
+    questionTh: 'ข้อใดอธิบายความสัมพันธ์ของ Region กับ Availability Zone ได้ถูกต้อง?',
     options: [
       '1 Availability Zone ประกอบด้วยหลาย Regions รวมกัน',
       '1 Region ประกอบด้วยหลาย Availability Zones ที่แยกไฟฟ้าและเน็ตเวิร์กอิสระจากกัน',
@@ -74,7 +74,7 @@ export const MODULE_3_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 3.1',
     scenarioTh:
       'แพลตฟอร์มสตรีมมิงมีเซิร์ฟเวอร์หลักอยู่ที่อเมริกา แต่ต้องการให้ผู้ชมในไทย ญี่ปุ่น และยุโรปเปิดดูวิดีโอได้ลื่นไม่กระตุก',
-    questionTh: 'โครงสร้างและบริการใดของ AWS ที่ช่วยแคชไฟล์ไว้ใกล้ผู้ชมทั่วโลก?',
+    questionTh: 'โครงสร้างและบริการใดช่วยแคชไฟล์ไว้ใกล้ผู้ชมทั่วโลก?',
     options: [
       'Edge Locations ร่วมกับ Amazon CloudFront',
       'AWS Organizations ร่วมกับ SCP',

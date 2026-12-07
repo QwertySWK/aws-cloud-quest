@@ -6,7 +6,7 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 4.1',
     scenarioTh:
       'บริษัทเช่าเครื่อง Amazon EC2 เพื่อรันเว็บแอปพลิเคชันและกำลังแบ่งหน้าที่ด้านความปลอดภัยระหว่างทีมของบริษัทกับ AWS',
-    questionTh: 'ตาม AWS Shared Responsibility Model ข้อใดเป็นความรับผิดชอบของ AWS?',
+    questionTh: 'ตาม Shared Responsibility Model ข้อใดเป็นหน้าที่ของ AWS?',
     options: [
       'การอัปเดตแพตช์ Guest OS บนเครื่อง EC2',
       'การรักษาความปลอดภัยทางกายภาพของห้อง Data Center และฮาร์ดแวร์',
@@ -57,7 +57,7 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 4.3',
     scenarioTh:
       'คุณเพิ่งสร้างบัญชี AWS ใหม่เสร็จและต้องการป้องกันบัญชี Root User ไม่ให้ถูกแฮกได้ง่าย',
-    questionTh: 'ข้อใดคือแนวทางปฏิบัติที่สำคัญที่สุดสำหรับบัญชี Root User?',
+    questionTh: 'ข้อใดคือแนวทางปฏิบัติที่สำคัญที่สุดสำหรับ Root User?',
     options: [
       'เปิดใช้งาน MFA และไม่ใช้ Root User ในการทำงานประจำวัน',
       'สร้าง Access Key ของ Root User แล้วแชร์ให้ทีม Dev ใช้งาน',
@@ -86,7 +86,7 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 4.4',
     scenarioTh:
       'เว็บอีคอมเมิร์ซต้องการป้องกันการโจมตี 2 แบบคือ การยิง Traffic ปลอมแบบ DDoS และการเจาะระบบด้วย SQL Injection',
-    questionTh: 'คู่บริการใดของ AWS ที่ออกแบบมาเพื่อรับมือภัยคุกคามทั้งสองนี้โดยตรง?',
+    questionTh: 'คู่บริการใดของ AWS ที่ออกแบบมารับมือภัยคุกคามทั้งสองนี้?',
     options: [
       'AWS Shield สำหรับ DDoS และ AWS WAF สำหรับ SQL Injection',
       'AWS Artifact สำหรับ DDoS และ AWS KMS สำหรับ SQL Injection',
@@ -115,7 +115,7 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 4.6',
     scenarioTh:
       'ทีมตรวจสอบภายในต้องการดาวน์โหลดรายงาน SOC และใบรับรอง ISO 27001 ของ AWS เพื่อนำไปยื่นให้หน่วยงานกำกับดูแล',
-    questionTh: 'ต้องเข้าไปดาวน์โหลดเอกสาร Compliance เหล่านี้จากบริการใด?',
+    questionTh: 'ต้องดาวน์โหลดเอกสาร Compliance เหล่านี้จากบริการใด?',
     options: ['AWS CloudTrail', 'AWS Artifact', 'AWS WAF', 'AWS IAM'],
     correctIndex: 1,
     explanationTh:

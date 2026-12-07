@@ -215,7 +215,7 @@ export function BossMinigame({
   const isCorrect = selectedOption === current.correctIndex;
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-4xl">
       {/* HUD Header */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2.5">
@@ -277,7 +277,7 @@ export function BossMinigame({
           {current.scenarioTh}
         </div>
 
-        <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">
+        <h3 className="mt-4 text-base font-extrabold leading-snug text-slate-900 sm:text-lg dark:text-white">
           {current.questionTh}
         </h3>
 

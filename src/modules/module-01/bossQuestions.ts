@@ -23,7 +23,7 @@ export const MODULE_1_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 1.1',
     scenarioTh:
       'ทีมนักพัฒนาต้องการควบคุม OS, Firewall และติดตั้งซอฟต์แวร์เองทั้งหมด แต่ไม่อยากซื้อเครื่อง Server จริงหรือดูแลห้องแอร์เอง',
-    questionTh: 'โมเดลบริการ Cloud แบบใดที่ให้ความยืดหยุ่นและการควบคุมระดับนี้?',
+    questionTh: 'โมเดล Cloud แบบใดที่ให้ความยืดหยุ่นและการควบคุมระดับนี้?',
     options: ['SaaS', 'PaaS', 'IaaS', 'On-Premises Private Cloud'],
     correctIndex: 2,
     explanationTh:
@@ -35,7 +35,7 @@ export const MODULE_1_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 1.1',
     scenarioTh:
       'องค์กรขนาดใหญ่มี Database เดิมที่ต้องเก็บไว้ในห้อง Server ของบริษัทตามกฎหมาย แต่ต้องการเชื่อมต่อระบบหน้าร้านใหม่ที่รันอยู่บน AWS Cloud เข้ามาใช้งานร่วมกัน',
-    questionTh: 'รูปแบบการวางระบบนี้เรียกว่า Deployment Model แบบใด?',
+    questionTh: 'รูปแบบการวางระบบนี้คือ Deployment Model แบบใด?',
     options: [
       'Cloud-based Deployment',
       'Hybrid Deployment',
@@ -120,7 +120,7 @@ export const MODULE_1_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 1.4',
     scenarioTh:
       'ในกรอบแนวคิด AWS CAF มีการแบ่งมุมมองออกเป็น 2 ฝั่ง คือ Business Capabilities และ Technical Capabilities',
-    questionTh: 'ข้อใดต่อไปนี้คือ 3 มุมมองที่อยู่ในฝั่ง Technical Capabilities ทั้งหมด?',
+    questionTh: 'ข้อใดคือ 3 มุมมองฝั่ง Technical Capabilities ทั้งหมด?',
     options: [
       'Business, People, Governance',
       'Platform, Security, Operations',
