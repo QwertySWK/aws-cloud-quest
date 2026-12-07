@@ -128,7 +128,7 @@ export function Stage4BillingTools({ onComplete }: StageProps) {
                       key={t.key}
                       type="button"
                       onClick={() => handlePick(sc.id, t.key)}
-                      className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                      className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
                         chosen === t.key
                           ? isRight
                             ? 'bg-emerald-500 text-white'

@@ -60,7 +60,7 @@ export function Stage6Compliance({ onComplete }: StageProps) {
           >
             <Award className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
             <div>
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white">{std.name}</div>
+              <div className="whitespace-nowrap text-xs font-extrabold text-slate-900 dark:text-white">{std.name}</div>
               <div className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">{std.desc}</div>
             </div>
           </div>

@@ -100,7 +100,7 @@ export function Stage4SecuringAccounts({ onComplete }: StageProps) {
                       key={d.key}
                       type="button"
                       onClick={() => handlePick(sc.id, d.key)}
-                      className={`rounded-lg px-3 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                      className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
                         chosen === d.key
                           ? isRight
                             ? 'bg-emerald-500 text-white'

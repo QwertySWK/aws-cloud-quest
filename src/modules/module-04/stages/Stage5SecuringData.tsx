@@ -29,7 +29,7 @@ export function Stage5SecuringData({ onComplete }: StageProps) {
           <button
             type="button"
             onClick={() => setInTransit((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
               inTransit
                 ? 'border-emerald-500 bg-emerald-500 text-white'
                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
@@ -42,7 +42,7 @@ export function Stage5SecuringData({ onComplete }: StageProps) {
           <button
             type="button"
             onClick={() => setAtRest((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
               atRest
                 ? 'border-amber-500 bg-amber-500 text-white'
                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'

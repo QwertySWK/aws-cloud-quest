@@ -85,7 +85,7 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300">
                 <Icon className="h-5 w-5" />
               </div>
-              <span className="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+              <span className="mt-2 whitespace-nowrap text-xs font-extrabold text-slate-900 dark:text-white">
                 {IAM_ITEMS[key].name}
               </span>
             </button>

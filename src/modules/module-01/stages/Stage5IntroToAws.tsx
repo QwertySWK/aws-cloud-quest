@@ -211,7 +211,7 @@ export function Stage5IntroToAws({ onComplete }: StageProps) {
               key={key}
               type="button"
               onClick={() => setActiveTab(key)}
-              className={`flex items-center justify-center gap-1.5 rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                 activeTab === key
                   ? 'border-amber-500 bg-amber-500 text-white'
                   : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
