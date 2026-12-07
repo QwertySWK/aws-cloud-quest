@@ -6,9 +6,9 @@ import { GlossaryTerm } from '../../../components/GlossaryTerm';
 type Owner = 'aws' | 'customer';
 
 const SORT_TASKS: { id: string; text: string; owner: Owner }[] = [
-  { id: 'sr1', text: 'การรักษาความปลอดภัยทางกายภาพของห้อง Data Center และสายไฟ', owner: 'aws' },
-  { id: 'sr2', text: 'การเข้ารหัสข้อมูลลูกค้าและการตั้งค่าสิทธิ์ IAM Users', owner: 'customer' },
-  { id: 'sr3', text: 'การอัปเดตแพตช์ Guest OS (Linux/Windows) บนเครื่อง Amazon EC2', owner: 'customer' },
+  { id: 'sr1', text: 'ความปลอดภัยทางกายภาพของห้อง Data Center และสายไฟ', owner: 'aws' },
+  { id: 'sr2', text: 'การเข้ารหัสข้อมูลลูกค้า และการตั้งค่าสิทธิ์ IAM Users', owner: 'customer' },
+  { id: 'sr3', text: 'การอัปเดตแพตช์ Guest OS บนเครื่อง Amazon EC2', owner: 'customer' },
   { id: 'sr4', text: 'การดูแลเครื่อง Server จริง, Storage Hardware และ Hypervisor', owner: 'aws' },
 ];
 
@@ -27,10 +27,10 @@ export function Stage1SharedResponsibility({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         หัวใจข้อสอบ Security คือ <GlossaryTerm id="shared-responsibility">Shared Responsibility Model</GlossaryTerm>{' '}
-        จำง่ายๆ: <strong>AWS ดูแล Security OF the Cloud</strong> (โครงสร้างพื้นฐาน) ส่วน{' '}
-        <strong>เราดูแล Security IN the Cloud</strong> (ข้อมูลและสิทธิ์ของเรา)
+        — <strong>AWS ดูแล Security OF the Cloud</strong> ส่วน{' '}
+        <strong>เราดูแล Security IN the Cloud</strong>
       </p>
 
       {/* Clean Visual Split Stack */}
@@ -64,7 +64,7 @@ export function Stage1SharedResponsibility({ onComplete }: StageProps) {
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">
         <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
           <ShieldCheck className="h-4 w-4" />
-          มินิเกมแบ่งหน้าที่ · ใครเป็นคนดูแล? (ถูกครบ 4 ข้อเพื่อรับ XP)
+          มินิเกมแบ่งหน้าที่ · ใครเป็นคนดูแล? ตอบถูกครบ 4 ข้อ
         </div>
         <div className="mt-3 space-y-2.5">
           {SORT_TASKS.map((task, idx) => {

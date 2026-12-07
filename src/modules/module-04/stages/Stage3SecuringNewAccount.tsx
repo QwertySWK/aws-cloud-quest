@@ -44,10 +44,10 @@ export function Stage3SecuringNewAccount({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        ทันทีที่เปิดบัญชี AWS ใหม่ คุณต้องล็อกความปลอดภัยขั้นพื้นฐานด้วย{' '}
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        หลังเปิดบัญชี AWS ใหม่ ควรล็อกความปลอดภัยด้วย{' '}
         <GlossaryTerm id="mfa">MFA</GlossaryTerm>, เลิกใช้ Root User และเปิด{' '}
-        <GlossaryTerm id="aws-cloudtrail">AWS CloudTrail</GlossaryTerm> — ลองติ๊กทำเช็กลิสต์ด้านล่างให้ครบเพื่อดันระดับความปลอดภัยเป็น 100%
+        <GlossaryTerm id="aws-cloudtrail">AWS CloudTrail</GlossaryTerm> ลองติ๊กเช็กลิสต์ด้านล่างให้ครบ 100%
       </p>
 
       {/* Interactive Account Hardening Simulator */}

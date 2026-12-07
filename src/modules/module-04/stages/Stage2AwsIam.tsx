@@ -40,7 +40,7 @@ const IAM_ITEMS: Record<
     name: 'IAM Policy',
     icon: FileCode2,
     shortTh: 'เอกสาร JSON ระบุว่า Allow หรือ Deny อะไรบ้าง',
-    detailTh: 'ไฟล์กำหนดสิทธิ์ในรูปแบบ JSON ที่ระบุ Effect (Allow/Deny), Action (ทำอะไรได้) และ Resource (กับทรัพยากรไหน) ยึดหลัก Least Privilege',
+    detailTh: 'ไฟล์กำหนดสิทธิ์แบบ JSON ที่ระบุ Effect, Action และ Resource ยึดหลัก Least Privilege',
     whenTh: 'แนบให้กับ User, Group หรือ Role เพื่อกำหนดขอบเขตสิทธิ์',
   },
 };
@@ -60,10 +60,10 @@ export function Stage2AwsIam({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        <GlossaryTerm id="aws-iam">AWS IAM</GlossaryTerm> ควบคุมสิทธิ์การเข้าถึงทั้งหมดด้วย 4 องค์ประกอบหลักคือ
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        <GlossaryTerm id="aws-iam">AWS IAM</GlossaryTerm> ควบคุมสิทธิ์ทั้งหมดด้วย 4 องค์ประกอบคือ
         User, Group, <GlossaryTerm id="iam-role">IAM Role</GlossaryTerm> และ Policy โดยยึดหลัก{' '}
-        <GlossaryTerm id="least-privilege">Least Privilege</GlossaryTerm> เสมอ
+        <GlossaryTerm id="least-privilege">Least Privilege</GlossaryTerm>
       </p>
 
       {/* 4 Direct-Click IAM Building Blocks */}

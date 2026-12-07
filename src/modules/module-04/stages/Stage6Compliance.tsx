@@ -4,9 +4,9 @@ import type { StageProps } from '../../../types/course';
 import { GlossaryTerm } from '../../../components/GlossaryTerm';
 
 const STANDARDS = [
-  { name: 'ISO 27001', desc: 'มาตรฐานสากลด้านระบบบริหารจัดการความมั่นคงปลอดภัยสารสนเทศ' },
-  { name: 'SOC 1 / 2 / 3', desc: 'รายงานตรวจสอบการควบคุมระบบและความปลอดภัยของศูนย์ข้อมูล' },
-  { name: 'PCI-DSS', desc: 'มาตรฐานความปลอดภัยสำหรับระบบที่จัดเก็บหรือประมวลผลบัตรเครดิต' },
+  { name: 'ISO 27001', desc: 'มาตรฐานสากลด้านความมั่นคงปลอดภัยสารสนเทศ' },
+  { name: 'SOC 1 / 2 / 3', desc: 'รายงานตรวจสอบการควบคุมระบบและความปลอดภัย' },
+  { name: 'PCI-DSS', desc: 'มาตรฐานความปลอดภัยสำหรับระบบบัตรเครดิต' },
   { name: 'HIPAA / GDPR', desc: 'ข้อกำหนดคุ้มครองข้อมูลสุขภาพและข้อมูลส่วนบุคคล' },
 ];
 
@@ -22,8 +22,8 @@ export function Stage6Compliance({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        การผ่านมาตรฐาน Compliance เป็นความรับผิดชอบร่วมกันเช่นกัน โดยคุณสามารถดาวน์โหลดใบรับรองมาตรฐานของ AWS ได้เองทันทีผ่าน{' '}
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        ดาวน์โหลดใบรับรองมาตรฐาน Compliance ของ AWS ได้เองผ่าน{' '}
         <GlossaryTerm id="aws-artifact">AWS Artifact</GlossaryTerm> และติดตามการตั้งค่าทรัพยากรด้วย{' '}
         <strong>AWS Config</strong>
       </p>
@@ -36,7 +36,7 @@ export function Stage6Compliance({ onComplete }: StageProps) {
             AWS Artifact
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            พอร์ทัลแบบ Self-service สำหรับดาวน์โหลดเอกสารรายงานการตรวจสอบและใบรับรอง Compliance ของ AWS ไปส่งให้ผู้ตรวจสอบบัญชีหรือหน่วยงานกำกับดูแล
+            พอร์ทัล Self-service สำหรับดาวน์โหลดรายงานและใบรับรอง Compliance ของ AWS ไปส่งให้ผู้ตรวจสอบ
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export function Stage6Compliance({ onComplete }: StageProps) {
             AWS Config
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            คอยตรวจสอบและบันทึกประวัติการเปลี่ยนแปลงการตั้งค่าทรัพยากร AWS ว่ายังเป็นไปตามกฎความปลอดภัยขององค์กรอยู่หรือไม่
+            ตรวจสอบและบันทึกประวัติการเปลี่ยนค่าตั้งค่าทรัพยากร AWS ว่ายังตรงตามกฎความปลอดภัยหรือไม่
           </p>
         </div>
       </div>

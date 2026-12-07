@@ -17,8 +17,8 @@ export function Stage5SecuringData({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        การปกป้องข้อมูลบน AWS ต้องเข้ารหัสครบ 2 จังหวะคือ <strong>Encryption in Transit</strong> ระหว่างส่งผ่านเน็ตเวิร์ก
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        การปกป้องข้อมูลบน AWS ต้องเข้ารหัส 2 จังหวะคือ <strong>Encryption in Transit</strong> ระหว่างส่ง
         และ <strong>Encryption at Rest</strong> ตอนเก็บลงดิสก์โดยจัดการกุญแจผ่าน{' '}
         <GlossaryTerm id="aws-kms">AWS KMS</GlossaryTerm>
       </p>
@@ -144,7 +144,7 @@ export function Stage5SecuringData({ onComplete }: StageProps) {
           บริการใดของ AWS ที่ใช้สร้างและควบคุมกุญแจเข้ารหัสข้อมูล Encryption at Rest บน S3, EBS และ RDS?
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {['AWS KMS (Key Management Service)', 'Amazon Route 53'].map((opt, idx) => (
+          {['AWS KMS', 'Amazon Route 53'].map((opt, idx) => (
             <button
               key={idx}
               type="button"

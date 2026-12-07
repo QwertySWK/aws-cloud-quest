@@ -10,19 +10,19 @@ const DEFENSES: { key: DefenseKey; name: string; icon: typeof Shield; descTh: st
     key: 'cloudtrail',
     name: 'AWS CloudTrail',
     icon: FileSearch,
-    descTh: 'บันทึกประวัติการเรียก API ทั้งหมดในบัญชี ตรวจสอบได้ทันทีว่าใครกดลบหรือแก้ค่าอะไรเมื่อไร',
+    descTh: 'บันทึกประวัติการเรียก API ทั้งหมด เช็กได้ทันทีว่าใครลบหรือแก้ค่าอะไรเมื่อไร',
   },
   {
     key: 'shield',
     name: 'AWS Shield',
     icon: Shield,
-    descTh: 'ป้องกันการโจมตีแบบ DDoS โดยมี Shield Standard เปิดฟรีอัตโนมัติให้ลูกค้า AWS ทุกคน',
+    descTh: 'ป้องกันการโจมตี DDoS โดย Shield Standard เปิดฟรีอัตโนมัติให้ทุกบัญชี AWS',
   },
   {
     key: 'waf',
     name: 'AWS WAF',
     icon: Flame,
-    descTh: 'Web Application Firewall คัดกรองและบล็อกคำขออันตรายระดับเว็บ เช่น SQL Injection และ XSS',
+    descTh: 'ไฟร์วอลล์สำหรับเว็บ บล็อกคำขออันตรายอย่าง SQL Injection และ XSS',
   },
 ];
 
@@ -47,8 +47,8 @@ export function Stage4SecuringAccounts({ onComplete }: StageProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        นอกจากคุมสิทธิ์ด้วย IAM และ Organizations แล้ว AWS ยังมีเครื่องมือป้องกันและตรวจสอบบัญชีอย่าง{' '}
+      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        นอกจากคุมสิทธิ์ด้วย IAM และ Organizations ยังมีเครื่องมือป้องกันและตรวจสอบบัญชีคือ{' '}
         <GlossaryTerm id="aws-cloudtrail">CloudTrail</GlossaryTerm>,{' '}
         <GlossaryTerm id="aws-shield">AWS Shield</GlossaryTerm> และ{' '}
         <GlossaryTerm id="aws-waf">AWS WAF</GlossaryTerm>
