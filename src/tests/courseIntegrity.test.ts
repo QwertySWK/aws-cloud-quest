@@ -321,6 +321,15 @@ const ALL_TSX_SOURCES = import.meta.glob<string>('../**/*.tsx', {
   eager: true,
 });
 
+const MODULE_AND_GLOSSARY_SOURCES = import.meta.glob<string>(
+  ['../modules/**/*.ts', '../modules/**/*.tsx', '../data/glossary.ts'],
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  }
+);
+
 describe('DESIGN_RULES.md automated typography & UI guardrails', () => {
   const tsxEntries = Object.entries(ALL_TSX_SOURCES);
 
@@ -386,6 +395,41 @@ describe('DESIGN_RULES.md automated typography & UI guardrails', () => {
     for (const [file, content] of moduleEntries) {
       if (/\b(examples|services|channel):\s*'[^']*·[^']*'/.test(content)) {
         violations.push(file);
+      }
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it('avoids clunky Thai technical transliterations in modules and glossary (excluding pronunciationTh)', () => {
+    const translitPattern =
+      /เน็ตเวิร์ก|เซิร์ฟเวอร์|ไฟร์วอลล์|แพตช์|แพ็กเก็ต|พอร์ต|พอร์ทัล|ฮาร์ดแวร์|ซอฟต์แวร์|สคริปต์|แฮกเกอร์|ซัพพอร์ต/;
+    const violations: string[] = [];
+
+    for (const [file, content] of Object.entries(MODULE_AND_GLOSSARY_SOURCES)) {
+      const lines = content.split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        if (line.includes('pronunciationTh:')) return;
+        if (translitPattern.test(line)) {
+          violations.push(`${file}:${idx + 1}: ${line.trim()}`);
+        }
+      });
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it('keeps all Glossary explanationTh and analogyTh entries to <= 2 lines and <= 55 chars per line', () => {
+    const violations: string[] = [];
+    for (const entry of GLOSSARY_ENTRIES) {
+      for (const field of ['explanationTh', 'analogyTh'] as const) {
+        const lines = entry[field].split('\n');
+        if (lines.length > 2) {
+          violations.push(`${entry.id}.${field} has ${lines.length} lines (> 2)`);
+        }
+        lines.forEach((line, idx) => {
+          if (line.length > 55) {
+            violations.push(`${entry.id}.${field}[${idx + 1}] too long (${line.length} > 55)`);
+          }
+        });
       }
     }
     expect(violations).toEqual([]);

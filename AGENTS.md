@@ -11,16 +11,18 @@ Follow these standards on every edit across this repository. For full details an
 1. **Thai Typography & Line Budgets**
    - **Zero `text-pretty` or `text-balance`** anywhere in `src/**/*.tsx` (Chromium mis-segments Thai).
    - **Intro paragraphs (`max-w-4xl`)**: `<= 95` chars stay on 1 desktop line (no forced `<br />`); `> 95` chars break at natural clause boundaries (`และ...`, `พร้อม...`, `โดย...`) with `<br className="hidden sm:inline" />`.
+   - **Callout banners (`bg-indigo-50/60`, `bg-amber-50/70`) & Micro-Check questions**: keep concise (`<= 95` chars for callouts, `<= 74` chars for Micro-Check questions = 1 crisp desktop line, no forced `<br />`).
    - **Narrow cards (2–3 cols / side panels)**: write tight copy (`<= 38` chars/line) using `whitespace-pre-line` + `\n` at natural Thai clauses.
    - **2-column Micro-Check options (`sm:grid-cols-2`)**: `<= 42` chars (1 crisp line).
    - **Boss Questions (`bossQuestions.ts`)**: `scenarioTh <= 85` chars (1 natural line), `questionTh <= 55` chars (1 full line), `explanationTh <= 85` chars (1 crisp line).
-   - **Glossary cards (`src/data/glossary.ts`)**: natural, friendly Thai (2 crisp lines max with `\n`, no robotic translations or hanging prepositions).
+   - **Glossary cards (`src/data/glossary.ts`)**: natural Thai in 2 crisp lines (`\n`), target `<= 48` chars/line (Vitest ceiling `<= 55` chars/line); prefer full AWS terms (`Availability Zone`) over cramped abbreviations (`AZ`) when space permits.
    - **Alignment & Line-Height**: `text-center` only for short 1–2 word icon cards/KPIs/result headers; `text-left` + `leading-relaxed` for all body text, scenarios, questions, options, and explanations.
 
 2. **Structured Components & Clean Tech Terms**
    - Always use `<LabelBlock />` from `src/components/ui/TextBlocks.tsx` for labeled info blocks (`เทียบให้เห็นภาพ`, `เหมาะกับใคร`, `จุดเด่น`, `ตัวอย่าง`, `ใช้เมื่อ`, `เคล็ดลับออกสอบ`) so labels sit on their own top line.
    - Always use `<ServiceChipList items={[...]} />` for lists of 2+ services/examples instead of `'A · B · C'` strings (prevents dangling middots).
-   - Keep standard English tech terms (`Compute`, `Storage`, `Database`, `Networking`, `Data`, `Server`, `OS`, `Console`, `CLI`, `SDK`, `EC2`, `S3`, `RDS`, `IAM`, `VPC`, `SCP`, `TCO`, `CapEx`, `OpEx`) without redundant Thai `(...)` translations, and add `whitespace-nowrap` on short buttons/badges/titles.
+   - Keep standard English tech terms (`Network`, `Server`, `Web Server`, `Firewall`, `Packet`, `Port`, `Patch`, `Hardware`, `Software`, `Script`, `Portal`, `Hacker`, `Support 24/7`, `Compute`, `Storage`, `Database`, `OS`, `Console`, `CLI`, `SDK`, `EC2`, `S3`, `RDS`, `IAM`, `VPC`) in clean English — **never** write clunky Thai transliterations (`เน็ตเวิร์ก`, `เซิร์ฟเวอร์`, `ไฟร์วอลล์`, `แพตช์`, `แพ็กเก็ต`, `พอร์ต`, `ฮาร์ดแวร์`, `ซอฟต์แวร์`, `สคริปต์`, `แฮกเกอร์` — enforced by Vitest, except inside `pronunciationTh`), no redundant Thai `(...)` translations, and add `whitespace-nowrap` on short buttons/badges/titles.
+   - Never duplicate persistent Navbar metrics (like `XP`) inside Hero banners or stage headers.
 
 3. **Visuals, Theme Contrast & Real Data**
    - Use clean **Flat Geometric Vector SVG** (Brilliant.org style); never add AI-generated `.jpg`/`.png` artwork.

@@ -53,10 +53,13 @@ Complete these 7 steps in order for every new module:
 - Keep all active primary CTA buttons and active amber tabs **`bg-amber-500 text-slate-950`** in both Light and Dark mode.
 
 ### 3. Mini-Boss Lab Recipe (Realistic AWS Console Clickthrough)
-Reference implementation: `src/modules/module-04/stages/Stage7IamLab.tsx`.
+Reference implementations: `src/modules/module-04/stages/Stage7IamLab.tsx`, `src/modules/module-05/stages/Stage7VpcLab.tsx`.
 1. Mark stage definition with `isMiniBoss: true` (renders violet `Mini-Boss` pill on the stepper bar).
-2. Top **Mini-Boss Mission Bar**: `MINI-BOSS` badge, 3-bar HP meter (`3 - completedTasksCount`), reset button, and 3 concrete mission checklist items using real AWS menu/button names.
-3. Simulated **AWS Management Console Window**: dark navy `#232F3E` top bar with `AWS` amber badge + service name + region (`Global` or `ap-southeast-7`), left navigation sidebar, main workspace tabs/tables, and an interactive test/verification view that checks the user's actual configuration before defeating the Mini-Boss and calling `onComplete()`.
+2. Top **Mini-Boss Header & 3 Interactive Quest Cards**:
+   - `MINI-BOSS` badge + live `HP (3 - completedTasksCount)/3` bar + reset button + completion XP badge.
+   - 3 clickable **Quest Cards** (click jumps directly to the right console view/tab) with 1-line title + live **Sub-checklist Chips** (`✓`) — never dense mixed-language paragraphs.
+   - Inline **Least-Privilege / Security Warning Banner** whenever the learner adds an over-privileged or risky rule (e.g. `S3FullAccess` on `S3-Support` or `SSH 22` to `0.0.0.0/0` on `Web-SG`).
+3. Simulated **AWS Management Console Window**: dark navy `#232F3E` top bar with `AWS` amber badge + service name + region (`Global` or `ap-southeast-7`), left navigation sidebar, guided **Next-Step Links** (`ต่อไป: ... →`), and a live **Test / Simulator View** featuring an **Active State Summary Bar** + symmetric test cards that verify the user's real config before defeating the Mini-Boss and calling `onComplete()`.
 
 ### 4. Write 12+ Exam-Real Boss Questions (`src/modules/module-XX/bossQuestions.ts`)
 - Cover EVERY section of the module (`Section X.1` .. `Section X.N`) so stratified sampling (`selectBossQuestions`) balances across sections.
@@ -72,7 +75,7 @@ Reference implementation: `src/modules/module-04/stages/Stage7IamLab.tsx`.
 ### 5. Add Glossary Entries & Boss Monster Theme
 - Add module glossary terms to `src/data/glossary.ts`:
   - `shortTh`: 1 short punchy headline (`<= 42` chars)
-  - `explanationTh` & `analogyTh`: natural, conversational Thai in 2 crisp lines (`\n`, `whitespace-pre-line`), no robotic translations or dangling prepositions.
+  - `explanationTh` & `analogyTh`: natural, conversational Thai in **2 crisp lines** (`\n`, `whitespace-pre-line`), target `<= 48` chars/line (Vitest hard ceiling `<= 55` chars/line); prefer full AWS terms (`Availability Zone`) over cramped abbreviations (`AZ`) when space permits.
 - Add a themed Geometric Vector Boss in `src/components/illustrations/BossMonster.tsx` (`BOSS_META_BY_MODULE[N]` + `renderMonsterSvg` branch).
 
 ### 6. Wire Module Into App & Roadmap
@@ -107,8 +110,11 @@ Reference implementation: `src/modules/module-04/stages/Stage7IamLab.tsx`.
 | :--- | :--- | :--- |
 | Forbidden utilities | **0 occurrences** of `text-pretty` or `text-balance` | Automated Vitest check |
 | Amber CTA / Active tab | Always **`bg-amber-500 text-slate-950`** | Zero `bg-amber-500` + `text-white` (Vitest check) |
-| Intro `<p>` (`max-w-4xl`) | `<= 95` chars = 1 line; `> 95` chars = `<br className="hidden sm:inline" />` | `text-left leading-relaxed` |
+| Intro `<p>` / Callouts (`max-w-4xl`) | `<= 95` chars = 1 line; `> 95` chars = `<br className="hidden sm:inline" />` | `text-left leading-relaxed` |
+| Micro-Check question | `<= 74` chars (1 crisp line, no forced `<br />`) | `text-left font-bold` |
 | Narrow card body | `<= 38` chars per line with `\n` | `whitespace-pre-line text-left leading-relaxed` |
+| Glossary `explanationTh` / `analogyTh` | 2 lines max, target `<= 48` chars/line (Vitest `<= 55`) | Automated Vitest check |
+| Clean English tech terms | Zero Thai transliterations (`เน็ตเวิร์ก`, `เซิร์ฟเวอร์`, `ไฟร์วอลล์`, etc.) | Automated Vitest check |
 | 2-col Micro-Check options | `<= 42` chars (1 crisp line) | `text-left` |
 | Boss `scenarioTh` | `<= 85` chars (1 natural line) | Automated Vitest check |
 | Boss `questionTh` | `<= 55` chars (1 crisp line) | Automated Vitest check |
