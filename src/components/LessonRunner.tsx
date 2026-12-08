@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Swords } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Coins, Sparkles, Swords } from 'lucide-react';
 import type { BossQuestion, BossScoreRecord, StageDefinition } from '../types/course';
 import type { SfxKind } from '../utils/sound';
+import { MINIBOSS_COIN_REWARD, STAGE_COIN_REWARD } from '../utils/economy';
 import { BossMinigame } from './BossMinigame';
 
 export type { StageDefinition };
@@ -14,11 +15,15 @@ interface LessonRunnerProps {
   stages: StageDefinition[];
   bossQuestions: BossQuestion[];
   completedStages: string[];
+  coins: number;
+  previousBestBossXp: number;
+  alreadyCompletedModule: boolean;
   initialMode?: 'lessons' | 'boss';
   stageIndex?: number;
   onStageChange?: (idx: number) => void;
   onModeChange?: (mode: 'lessons' | 'boss') => void;
-  onCompleteStage: (stageId: string, xpReward: number) => void;
+  onCompleteStage: (stageId: string, xpReward: number, coinReward: number) => void;
+  onSpendCoins: (amount: number) => void;
   onFinishBoss: (moduleId: string, record: BossScoreRecord, earnedXp: number) => void;
   onBackToRoadmap: () => void;
   onSfx?: (kind: SfxKind) => void;
@@ -31,18 +36,22 @@ export function LessonRunner({
   stages,
   bossQuestions,
   completedStages,
+  coins,
+  previousBestBossXp,
+  alreadyCompletedModule,
   initialMode = 'lessons',
   stageIndex: stageIndexProp,
   onStageChange,
   onModeChange,
   onCompleteStage,
+  onSpendCoins,
   onFinishBoss,
   onBackToRoadmap,
   onSfx,
 }: LessonRunnerProps) {
   const [mode, setMode] = useState<'lessons' | 'boss'>(initialMode);
   const [internalStageIndex, setInternalStageIndex] = useState(stageIndexProp ?? 0);
-  const [xpToast, setXpToast] = useState<number | null>(null);
+  const [rewardToast, setRewardToast] = useState<{ xp: number; coins: number } | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -86,19 +95,20 @@ export function LessonRunner({
   }
 
   const isCurrentCompleted = completedStages.includes(currentStage.id);
+  const currentCoinReward = currentStage.isMiniBoss ? MINIBOSS_COIN_REWARD : STAGE_COIN_REWARD;
 
   const handleStageComplete = () => {
     if (!isCurrentCompleted) {
-      onCompleteStage(currentStage.id, currentStage.xpReward);
+      onCompleteStage(currentStage.id, currentStage.xpReward, currentCoinReward);
       onSfx?.('correct');
-      setXpToast(currentStage.xpReward);
+      setRewardToast({ xp: currentStage.xpReward, coins: currentCoinReward });
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
       }
       toastTimerRef.current = window.setTimeout(() => {
-        setXpToast(null);
+        setRewardToast(null);
         toastTimerRef.current = null;
-      }, 2200);
+      }, 2400);
     }
   };
 
@@ -120,6 +130,10 @@ export function LessonRunner({
           moduleNumber={moduleNumber}
           moduleTitle={`Module ${moduleNumber}: ${moduleTitleEn}`}
           questions={bossQuestions}
+          coins={coins}
+          previousBestBossXp={previousBestBossXp}
+          alreadyCompletedModule={alreadyCompletedModule}
+          onSpendCoins={onSpendCoins}
           onFinish={(record, xp) => onFinishBoss(moduleId, record, xp)}
           onBackToRoadmap={onBackToRoadmap}
           onBackToLessons={() => handleModeChange('lessons')}
@@ -218,15 +232,20 @@ export function LessonRunner({
         </div>
       </div>
 
-      {/* XP Toast */}
+      {/* Reward Toast */}
       <div aria-live="polite" aria-atomic="true">
-        {xpToast !== null && (
+        {rewardToast !== null && (
           <div
             role="status"
             className="animate-pop-in fixed right-6 bottom-6 z-50 flex items-center gap-2 whitespace-nowrap rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white shadow-xl"
           >
             <Sparkles className="h-4 w-4 text-amber-300" />
-            ผ่านด่านแล้ว +{xpToast} XP
+            <span>ผ่านด่านแล้ว +{rewardToast.xp} XP</span>
+            <span className="opacity-60">·</span>
+            <span className="inline-flex items-center gap-1 text-yellow-200">
+              <Coins className="h-3.5 w-3.5" />
+              +{rewardToast.coins}
+            </span>
           </div>
         )}
       </div>
@@ -251,9 +270,9 @@ export function LessonRunner({
               ผ่านด่านนี้แล้ว
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
               <Sparkles className="h-3.5 w-3.5" />
-              +{currentStage.xpReward} XP
+              +{currentStage.xpReward} XP · +{currentCoinReward} Coins
             </span>
           )}
         </div>

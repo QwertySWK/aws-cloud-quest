@@ -61,9 +61,13 @@ export interface BossScoreRecord {
 }
 
 export interface UserProgress {
+  schemaVersion: number;
+  updatedAt: string;
   completedStages: string[];
   completedModules: string[];
   xp: number;
+  coins: number;
   bestBossScores: Record<string, BossScoreRecord>;
+  bestBossXp: Record<string, number>;
   savedGlossaryIds: string[];
 }

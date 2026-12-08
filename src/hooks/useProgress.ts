@@ -1,15 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BossScoreRecord, UserProgress } from '../types/course';
 import { pickBetterBossRecord } from '../utils/scoring';
+import {
+  BOSS_FIRST_CLEAR_COINS,
+  calculateBossCoins,
+  calculateBossXpDelta,
+  STAGE_COIN_REWARD,
+} from '../utils/economy';
 
 const PROGRESS_STORAGE_KEY = 'aws-quest-progress-v1';
+const CURRENT_SCHEMA_VERSION = 2;
 
 function createDefaultProgress(): UserProgress {
   return {
+    schemaVersion: CURRENT_SCHEMA_VERSION,
+    updatedAt: new Date().toISOString(),
     completedStages: [],
     completedModules: [],
     xp: 0,
+    coins: 0,
     bestBossScores: {},
+    bestBossXp: {},
     savedGlossaryIds: [],
   };
 }
@@ -58,6 +69,17 @@ function sanitizeBossScores(value: unknown): Record<string, BossScoreRecord> {
   return result;
 }
 
+function sanitizeNumberMap(value: unknown): Record<string, number> {
+  if (!isPlainObject(value)) return {};
+  const result: Record<string, number> = {};
+  for (const [key, num] of Object.entries(value)) {
+    if (typeof num === 'number' && Number.isFinite(num) && num >= 0) {
+      result[key] = num;
+    }
+  }
+  return result;
+}
+
 function loadProgress(): UserProgress {
   if (typeof window === 'undefined') return createDefaultProgress();
   try {
@@ -66,16 +88,35 @@ function loadProgress(): UserProgress {
     const parsed: unknown = JSON.parse(raw);
     if (!isPlainObject(parsed)) return createDefaultProgress();
 
+    const completedStages = toStringArray(parsed.completedStages);
+    const completedModules = toStringArray(parsed.completedModules);
     const xp =
       typeof parsed.xp === 'number' && Number.isFinite(parsed.xp) && parsed.xp >= 0
         ? parsed.xp
         : 0;
 
+    // Seamless v1 -> v2 migration: grant retroactive starter coins for existing players
+    const hasExplicitCoins =
+      typeof parsed.coins === 'number' && Number.isFinite(parsed.coins) && parsed.coins >= 0;
+    const coins = hasExplicitCoins
+      ? parsed.coins as number
+      : completedStages.length * STAGE_COIN_REWARD +
+        completedModules.length * BOSS_FIRST_CLEAR_COINS;
+
+    const updatedAt =
+      typeof parsed.updatedAt === 'string' && parsed.updatedAt.length > 0
+        ? parsed.updatedAt
+        : new Date().toISOString();
+
     return {
-      completedStages: toStringArray(parsed.completedStages),
-      completedModules: toStringArray(parsed.completedModules),
+      schemaVersion: CURRENT_SCHEMA_VERSION,
+      updatedAt,
+      completedStages,
+      completedModules,
       xp,
+      coins,
       bestBossScores: sanitizeBossScores(parsed.bestBossScores),
+      bestBossXp: sanitizeNumberMap(parsed.bestBossXp),
       savedGlossaryIds: toStringArray(parsed.savedGlossaryIds),
     };
   } catch {
@@ -99,16 +140,21 @@ export function useProgress() {
     }
   }, [progress]);
 
-  const completeStage = useCallback((stageId: string, xpReward: number) => {
-    setProgress((prev) => {
-      if (prev.completedStages.includes(stageId)) return prev;
-      return {
-        ...prev,
-        completedStages: [...prev.completedStages, stageId],
-        xp: prev.xp + xpReward,
-      };
-    });
-  }, []);
+  const completeStage = useCallback(
+    (stageId: string, xpReward: number, coinReward: number = STAGE_COIN_REWARD) => {
+      setProgress((prev) => {
+        if (prev.completedStages.includes(stageId)) return prev;
+        return {
+          ...prev,
+          updatedAt: new Date().toISOString(),
+          completedStages: [...prev.completedStages, stageId],
+          xp: prev.xp + xpReward,
+          coins: prev.coins + coinReward,
+        };
+      });
+    },
+    []
+  );
 
   const recordBossResult = useCallback(
     (moduleId: string, record: BossScoreRecord, earnedXp: number) => {
@@ -120,13 +166,23 @@ export function useProgress() {
             ? [...prev.completedModules, moduleId]
             : prev.completedModules;
 
+        const previousBestXp = prev.bestBossXp[moduleId] ?? 0;
+        const xpDelta = calculateBossXpDelta(previousBestXp, earnedXp);
+        const coinsEarned = calculateBossCoins(record.passed, alreadyCompleted);
+
         return {
           ...prev,
-          xp: prev.xp + earnedXp,
+          updatedAt: new Date().toISOString(),
+          xp: prev.xp + xpDelta,
+          coins: prev.coins + coinsEarned,
           completedModules,
           bestBossScores: {
             ...prev.bestBossScores,
             [moduleId]: nextBest,
+          },
+          bestBossXp: {
+            ...prev.bestBossXp,
+            [moduleId]: Math.max(previousBestXp, earnedXp),
           },
         };
       });
@@ -134,16 +190,33 @@ export function useProgress() {
     []
   );
 
+  const spendCoins = useCallback((amount: number) => {
+    if (amount <= 0) return;
+    setProgress((prev) => {
+      if (prev.coins < amount) return prev;
+      return {
+        ...prev,
+        updatedAt: new Date().toISOString(),
+        coins: prev.coins - amount,
+      };
+    });
+  }, []);
+
   const toggleSavedGlossary = useCallback((termId: string) => {
     setProgress((prev) => {
       const exists = prev.savedGlossaryIds.includes(termId);
       return {
         ...prev,
+        updatedAt: new Date().toISOString(),
         savedGlossaryIds: exists
           ? prev.savedGlossaryIds.filter((id) => id !== termId)
           : [...prev.savedGlossaryIds, termId],
       };
     });
+  }, []);
+
+  const replaceProgress = useCallback((next: UserProgress) => {
+    setProgress(next);
   }, []);
 
   const resetProgress = useCallback(() => {
@@ -160,7 +233,9 @@ export function useProgress() {
     progress,
     completeStage,
     recordBossResult,
+    spendCoins,
     toggleSavedGlossary,
+    replaceProgress,
     resetProgress,
   };
 }

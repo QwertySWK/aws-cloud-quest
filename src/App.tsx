@@ -1,17 +1,22 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { GlossaryContext } from './context/GlossaryContext';
 import { useTheme } from './hooks/useTheme';
 import { useProgress } from './hooks/useProgress';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useSound } from './hooks/useSound';
+import { useAuth } from './hooks/useAuth';
 import { Navbar } from './components/Navbar';
 import { GlossaryDrawer } from './components/GlossaryDrawer';
 import { GlossarySideCard } from './components/GlossarySideCard';
+import { RankWalletModal, type RankWalletTab } from './components/RankWalletModal';
+import { AuthProfileModal, type AvatarKey } from './components/AuthProfileModal';
+import { LeaderboardModal } from './components/LeaderboardModal';
 import { RoadmapView } from './components/RoadmapView';
 import { LessonRunner } from './components/LessonRunner';
 import { COURSE_ROADMAP } from './data/roadmap';
-import type { BossQuestion, StageDefinition } from './types/course';
+import { mergeUserProgress } from './utils/progressMerge';
+import type { BossQuestion, StageDefinition, UserProgress } from './types/course';
 
 interface ModuleContent {
   stages: StageDefinition[];
@@ -74,11 +79,14 @@ const MODULE_REGISTRY: Record<string, () => Promise<ModuleContent>> = {
 export function App() {
   const { theme, toggleTheme } = useTheme();
   const { soundEnabled, toggleSound, playSfx } = useSound();
+  const auth = useAuth();
   const {
     progress,
     completeStage,
     recordBossResult,
+    spendCoins,
     toggleSavedGlossary,
+    replaceProgress,
     resetProgress,
   } = useProgress();
   const { route, navigate } = useHashRoute();
@@ -88,6 +96,113 @@ export function App() {
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [focusTermId, setFocusTermId] = useState<string | null>(null);
   const [activeTermId, setActiveTermId] = useState<string | null>(null);
+  const [rankWalletTab, setRankWalletTab] = useState<RankWalletTab | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [leaderboardOpen, setLeaderboardOpen] = useState(false);
+
+  // Cloud profile metadata & sync status
+  const [displayName, setDisplayName] = useState('Cloud Learner');
+  const [avatarKey, setAvatarKey] = useState<AvatarKey>('cloud');
+  const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
+  const cloudHydratedForUserRef = useRef<string | null>(null);
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
+
+  const pushCloudProgress = useCallback(
+    async (nextProgress: UserProgress, nextName: string, nextAvatar: AvatarKey) => {
+      setSyncStatus('syncing');
+      try {
+        const res = await fetch('/api/progress', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            displayName: nextName,
+            avatarKey: nextAvatar,
+            progress: nextProgress,
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setSyncStatus('synced');
+      } catch {
+        setSyncStatus('error');
+      }
+    },
+    []
+  );
+
+  // Initial Cloud Fetch & Conflict-Free Guest->Cloud Merge when user logs in
+  useEffect(() => {
+    const userId = auth.user?.id ?? null;
+    if (!userId) {
+      cloudHydratedForUserRef.current = null;
+      setSyncStatus('idle');
+      return;
+    }
+    if (cloudHydratedForUserRef.current === userId) return;
+
+    let cancelled = false;
+    const defaultName =
+      auth.user?.name?.trim() || auth.user?.email?.split('@')[0] || 'Cloud Learner';
+    setDisplayName(defaultName);
+
+    async function hydrateFromCloud() {
+      setSyncStatus('syncing');
+      try {
+        const res = await fetch('/api/progress');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as {
+          profile?: {
+            displayName?: string;
+            avatarKey?: AvatarKey;
+            progress?: UserProgress;
+          } | null;
+        };
+        if (cancelled) return;
+
+        const remoteProfile = data.profile;
+        const resolvedName = remoteProfile?.displayName || defaultName;
+        const resolvedAvatar: AvatarKey = remoteProfile?.avatarKey || 'cloud';
+        setDisplayName(resolvedName);
+        setAvatarKey(resolvedAvatar);
+
+        const merged = remoteProfile?.progress
+          ? mergeUserProgress(progressRef.current, remoteProfile.progress)
+          : progressRef.current;
+
+        cloudHydratedForUserRef.current = userId;
+        replaceProgress(merged);
+        await pushCloudProgress(merged, resolvedName, resolvedAvatar);
+      } catch {
+        if (!cancelled) {
+          cloudHydratedForUserRef.current = userId;
+          setSyncStatus('error');
+        }
+      }
+    }
+
+    void hydrateFromCloud();
+    return () => {
+      cancelled = true;
+    };
+  }, [auth.user?.id, auth.user?.name, auth.user?.email, replaceProgress, pushCloudProgress]);
+
+  // Debounced auto-sync to Netlify Database whenever progress updates while logged in
+  useEffect(() => {
+    if (!auth.user?.id || cloudHydratedForUserRef.current !== auth.user.id) return;
+    const timer = window.setTimeout(() => {
+      void pushCloudProgress(progress, displayName, avatarKey);
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [auth.user?.id, progress, displayName, avatarKey, pushCloudProgress]);
+
+  const handleSaveProfile = useCallback(
+    async (nextName: string, nextAvatar: AvatarKey) => {
+      setDisplayName(nextName);
+      setAvatarKey(nextAvatar);
+      await pushCloudProgress(progressRef.current, nextName, nextAvatar);
+    },
+    [pushCloudProgress]
+  );
 
   const openDrawerWithTerm = useCallback((id?: string) => {
     setActiveTermId(null);
@@ -167,12 +282,19 @@ export function App() {
       <div className="min-h-screen">
         <Navbar
           xp={progress.xp}
+          coins={progress.coins}
           savedCount={progress.savedGlossaryIds.length}
+          isSignedIn={Boolean(auth.user)}
+          displayName={displayName}
           theme={theme}
           onToggleTheme={toggleTheme}
           soundEnabled={soundEnabled}
           onToggleSound={toggleSound}
           onOpenGlossary={() => openDrawerWithTerm()}
+          onOpenRank={() => setRankWalletTab('rank')}
+          onOpenWallet={() => setRankWalletTab('wallet')}
+          onOpenLeaderboard={() => setLeaderboardOpen(true)}
+          onOpenAuth={() => setAuthModalOpen(true)}
           onGoRoadmap={() => navigate({ kind: 'roadmap' })}
           showBackToRoadmap={route.kind !== 'roadmap'}
         />
@@ -241,6 +363,9 @@ export function App() {
             stages={activeModuleContent.stages}
             bossQuestions={activeModuleContent.bossQuestions}
             completedStages={progress.completedStages}
+            coins={progress.coins}
+            previousBestBossXp={progress.bestBossXp[activeModuleMeta.id] ?? 0}
+            alreadyCompletedModule={progress.completedModules.includes(activeModuleMeta.id)}
             initialMode={route.mode}
             stageIndex={clampedStageIndex}
             onStageChange={(idx) =>
@@ -260,6 +385,7 @@ export function App() {
               })
             }
             onCompleteStage={completeStage}
+            onSpendCoins={spendCoins}
             onFinishBoss={recordBossResult}
             onBackToRoadmap={() => navigate({ kind: 'roadmap' })}
             onSfx={playSfx}
@@ -281,6 +407,33 @@ export function App() {
           onToggleSave={toggleSavedGlossary}
           focusTermId={focusTermId}
           onFlipSfx={() => playSfx('flip')}
+        />
+
+        <RankWalletModal
+          isOpen={rankWalletTab !== null}
+          initialTab={rankWalletTab ?? 'rank'}
+          xp={progress.xp}
+          coins={progress.coins}
+          onClose={() => setRankWalletTab(null)}
+        />
+
+        <AuthProfileModal
+          isOpen={authModalOpen}
+          auth={auth}
+          xp={progress.xp}
+          coins={progress.coins}
+          displayName={displayName}
+          avatarKey={avatarKey}
+          syncStatus={syncStatus}
+          onSaveProfile={handleSaveProfile}
+          onClose={() => setAuthModalOpen(false)}
+        />
+
+        <LeaderboardModal
+          isOpen={leaderboardOpen}
+          currentUserId={auth.user?.id ?? null}
+          onOpenAuth={() => setAuthModalOpen(true)}
+          onClose={() => setLeaderboardOpen(false)}
         />
       </div>
     </GlossaryContext.Provider>

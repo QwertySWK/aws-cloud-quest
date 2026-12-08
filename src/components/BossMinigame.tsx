@@ -4,10 +4,12 @@ import {
   Award,
   CheckCircle2,
   Clock,
+  Coins,
   Flame,
   Heart,
   LogOut,
   RotateCcw,
+  Scissors,
   ShieldAlert,
   SlidersHorizontal,
   Sparkles,
@@ -30,11 +32,20 @@ import {
   type BossDifficulty,
 } from '../utils/scoring';
 import type { SfxKind } from '../utils/sound';
+import {
+  BOSS_POWERUPS,
+  calculateBossCoins,
+  calculateBossXpDelta,
+} from '../utils/economy';
 
 interface BossMinigameProps {
   moduleNumber?: number;
   moduleTitle: string;
   questions: BossQuestion[];
+  coins?: number;
+  previousBestBossXp?: number;
+  alreadyCompletedModule?: boolean;
+  onSpendCoins?: (amount: number) => void;
   onFinish: (record: BossScoreRecord, earnedXp: number) => void;
   onBackToRoadmap: () => void;
   onBackToLessons: () => void;
@@ -57,6 +68,10 @@ export function BossMinigame({
   moduleNumber = 1,
   moduleTitle,
   questions,
+  coins = 0,
+  previousBestBossXp = 0,
+  alreadyCompletedModule = false,
+  onSpendCoins,
   onFinish,
   onBackToRoadmap,
   onBackToLessons,
@@ -71,6 +86,11 @@ export function BossMinigame({
   const [index, setIndex] = useState(0);
   const [hearts, setHearts] = useState(DIFFICULTY_CONFIG.normal.hearts);
   const [combo, setCombo] = useState(0);
+  const [eliminatedOptions, setEliminatedOptions] = useState<number[]>([]);
+  const [extraTimeUsed, setExtraTimeUsed] = useState(false);
+  const [extraHeartUsed, setExtraHeartUsed] = useState(false);
+  const [resultXpDelta, setResultXpDelta] = useState(0);
+  const [resultCoinsEarned, setResultCoinsEarned] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
   const [score, setScore] = useState(0);
   const [earnedXp, setEarnedXp] = useState(0);
@@ -186,6 +206,11 @@ export function BossMinigame({
     setLastDamage(null);
     setIsLastCrit(false);
     setShowDamageTint(false);
+    setEliminatedOptions([]);
+    setExtraTimeUsed(false);
+    setExtraHeartUsed(false);
+    setResultXpDelta(0);
+    setResultCoinsEarned(0);
     setTimeLeft(diffCfg.timeLimitSec);
     setPhase('battle');
   };
@@ -270,6 +295,7 @@ export function BossMinigame({
 
   const handleSelect = (optionIdx: number) => {
     if (isAnswered || phase !== 'battle' || !current) return;
+    if (eliminatedOptions.includes(optionIdx)) return;
     setSelectedOption(optionIdx);
 
     const isCorrect = optionIdx === current.correctIndex;
@@ -353,7 +379,11 @@ export function BossMinigame({
         ? Math.round(BOSS_CLEAR_BONUS_XP * config.xpMultiplier)
         : 0;
       const totalXp = earnedXp + clearBonus;
+      const xpDelta = calculateBossXpDelta(previousBestBossXp, totalXp);
+      const coinsEarned = calculateBossCoins(passed, alreadyCompletedModule);
       setEarnedXp(totalXp);
+      setResultXpDelta(xpDelta);
+      setResultCoinsEarned(coinsEarned);
       setMonsterState(passed ? 'defeated' : 'idle');
       setPhase('result');
       if (passed) {
@@ -375,8 +405,47 @@ export function BossMinigame({
     setSelectedOption(null);
     setTimedOut(false);
     setRetryTriggeredForNext(false);
+    setEliminatedOptions([]);
+    setExtraTimeUsed(false);
     setTimeLeft(config.timeLimitSec);
     setIndex((prev) => prev + 1);
+  };
+
+  const handleUseFiftyFifty = () => {
+    if (isAnswered || !current || eliminatedOptions.length > 0) return;
+    if (coins < BOSS_POWERUPS.fiftyFifty.cost) return;
+
+    const wrongIndices = current.options
+      .map((_, idx) => idx)
+      .filter((idx) => idx !== current.correctIndex);
+    // Shuffle wrong indices and pick 2 to eliminate
+    for (let i = wrongIndices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
+    }
+    setEliminatedOptions(wrongIndices.slice(0, 2));
+    onSpendCoins?.(BOSS_POWERUPS.fiftyFifty.cost);
+    onSfx?.('flip');
+  };
+
+  const handleUseExtraTime = () => {
+    if (isAnswered || timeLeft === null || extraTimeUsed) return;
+    if (coins < BOSS_POWERUPS.extraTime.cost) return;
+
+    setTimeLeft((prev) => (prev === null ? null : prev + 15));
+    setExtraTimeUsed(true);
+    onSpendCoins?.(BOSS_POWERUPS.extraTime.cost);
+    onSfx?.('correct');
+  };
+
+  const handleUseExtraHeart = () => {
+    if (extraHeartUsed || hearts >= config.hearts || hearts <= 0) return;
+    if (coins < BOSS_POWERUPS.extraHeart.cost) return;
+
+    setHearts((prev) => Math.min(config.hearts, prev + 1));
+    setExtraHeartUsed(true);
+    onSpendCoins?.(BOSS_POWERUPS.extraHeart.cost);
+    onSfx?.('correct');
   };
 
   const handleExitToSetup = () => {
@@ -630,7 +699,7 @@ export function BossMinigame({
             : 'การตอบผิดแล้วอ่านเฉลยจะช่วยให้จำแม่นขึ้นมาก ลองสุ่มโจทย์ชุดใหม่ได้เลย'}
         </p>
 
-        <div className="mt-6 grid grid-cols-3 gap-3">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800">
             <div className="text-xs text-slate-500 dark:text-slate-400">คะแนน</div>
             <div className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">
@@ -641,10 +710,20 @@ export function BossMinigame({
           <div className="rounded-2xl bg-amber-50 p-3 dark:bg-amber-500/10">
             <div className="text-xs text-amber-700 dark:text-amber-300">XP ที่ได้รับ</div>
             <div className="mt-1 text-xl font-extrabold text-amber-600 dark:text-amber-400">
-              +{earnedXp}
+              +{resultXpDelta}
             </div>
             <div className="text-[11px] font-semibold text-amber-700/80 dark:text-amber-300/80">
-              Combo {maxCombo}x
+              {resultXpDelta > 0 ? `Combo ${maxCombo}x` : 'สถิติเดิมสูงสุดแล้ว'}
+            </div>
+          </div>
+          <div className="rounded-2xl bg-yellow-50 p-3 dark:bg-yellow-500/10">
+            <div className="text-xs text-yellow-800 dark:text-yellow-300">Coins ที่ได้รับ</div>
+            <div className="mt-1 flex items-center justify-center gap-1 text-xl font-extrabold text-yellow-700 dark:text-yellow-300">
+              <Coins className="h-4 w-4 text-yellow-500" />
+              +{resultCoinsEarned}
+            </div>
+            <div className="text-[11px] font-semibold text-yellow-700/80 dark:text-yellow-300/80">
+              ใช้ซื้อตัวช่วยบอส
             </div>
           </div>
           <div className="rounded-2xl bg-rose-50 p-3 dark:bg-rose-500/10">
@@ -932,11 +1011,15 @@ export function BossMinigame({
             {current.options.map((opt, idx) => {
               const isThisSelected = selectedOption === idx;
               const isThisCorrect = idx === current.correctIndex;
+              const isEliminated = !isAnswered && eliminatedOptions.includes(idx);
 
               let styleClass =
                 'border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50/40 dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-amber-500/60';
 
-              if (isAnswered) {
+              if (isEliminated) {
+                styleClass =
+                  'border-slate-200 bg-slate-50/60 text-slate-400 line-through opacity-40 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-600';
+              } else if (isAnswered) {
                 if (isThisCorrect) {
                   styleClass =
                     'border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-500 dark:bg-emerald-500/15 dark:text-emerald-100';
@@ -953,10 +1036,10 @@ export function BossMinigame({
                 <button
                   key={idx}
                   type="button"
-                  disabled={isAnswered}
+                  disabled={isAnswered || isEliminated}
                   onClick={() => handleSelect(idx)}
                   className={`flex items-center justify-between gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-sm font-semibold transition-all ${styleClass} ${
-                    !isAnswered ? 'cursor-pointer' : 'cursor-default'
+                    !isAnswered && !isEliminated ? 'cursor-pointer' : 'cursor-default'
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -1051,6 +1134,67 @@ export function BossMinigame({
             </div>
           )}
         </div>
+      </div>
+
+      {/* Dedicated Bottom Skill / Power-ups Bar */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-extrabold text-slate-700 dark:text-slate-300">
+            <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+            ตัวช่วยด่านบอส
+          </span>
+
+          <button
+            type="button"
+            onClick={handleUseFiftyFifty}
+            disabled={isAnswered || eliminatedOptions.length > 0 || coins < BOSS_POWERUPS.fiftyFifty.cost}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-sky-200 bg-sky-50/70 px-3 py-1.5 text-xs font-bold text-sky-800 transition-colors hover:border-sky-400 hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300 dark:hover:bg-sky-500/20 cursor-pointer"
+          >
+            <Scissors className="h-3.5 w-3.5" />
+            <span>50/50 ตัดช้อยส์</span>
+            <span className="rounded-md bg-white/80 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-sky-900 dark:bg-slate-900/80 dark:text-sky-200">
+              -{BOSS_POWERUPS.fiftyFifty.cost}
+            </span>
+          </button>
+
+          {config.timeLimitSec !== null && (
+            <button
+              type="button"
+              onClick={handleUseExtraTime}
+              disabled={isAnswered || extraTimeUsed || coins < BOSS_POWERUPS.extraTime.cost}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-1.5 text-xs font-bold text-amber-900 transition-colors hover:border-amber-400 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300 dark:hover:bg-amber-500/20 cursor-pointer"
+            >
+              <Clock className="h-3.5 w-3.5" />
+              <span>ต่อเวลา +15 วิ</span>
+              <span className="rounded-md bg-white/80 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-amber-900 dark:bg-slate-900/80 dark:text-amber-200">
+                -{BOSS_POWERUPS.extraTime.cost}
+              </span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={handleUseExtraHeart}
+            disabled={
+              extraHeartUsed ||
+              hearts >= config.hearts ||
+              hearts <= 0 ||
+              coins < BOSS_POWERUPS.extraHeart.cost
+            }
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-1.5 text-xs font-bold text-rose-800 transition-colors hover:border-rose-400 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20 cursor-pointer"
+          >
+            <Heart className="h-3.5 w-3.5" />
+            <span>เติมหัวใจ +1</span>
+            <span className="rounded-md bg-white/80 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-rose-900 dark:bg-slate-900/80 dark:text-rose-200">
+              -{BOSS_POWERUPS.extraHeart.cost}
+            </span>
+          </button>
+        </div>
+
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-yellow-50 px-3 py-1.5 text-xs font-extrabold text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300">
+          <Coins className="h-3.5 w-3.5 text-yellow-500" />
+          <span>{coins.toLocaleString()} Coins</span>
+        </span>
       </div>
     </div>
   );

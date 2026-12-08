@@ -1,12 +1,20 @@
-import { BookOpen, Cloud, Map, Moon, Sparkles, Sun, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Cloud, Coins, Map, Moon, Sparkles, Sun, Trophy, User, Volume2, VolumeX } from 'lucide-react';
 import type { ThemeMode } from '../hooks/useTheme';
+import { getCloudRank } from '../utils/economy';
 
 interface NavbarProps {
   xp: number;
+  coins: number;
   savedCount: number;
+  isSignedIn: boolean;
+  displayName: string;
   theme: ThemeMode;
   onToggleTheme: () => void;
   onOpenGlossary: () => void;
+  onOpenRank: () => void;
+  onOpenWallet: () => void;
+  onOpenLeaderboard: () => void;
+  onOpenAuth: () => void;
   onGoRoadmap: () => void;
   showBackToRoadmap: boolean;
   soundEnabled?: boolean;
@@ -15,15 +23,23 @@ interface NavbarProps {
 
 export function Navbar({
   xp,
+  coins,
   savedCount,
+  isSignedIn,
+  displayName,
   theme,
   onToggleTheme,
   onOpenGlossary,
+  onOpenRank,
+  onOpenWallet,
+  onOpenLeaderboard,
+  onOpenAuth,
   onGoRoadmap,
   showBackToRoadmap,
   soundEnabled = true,
   onToggleSound,
 }: NavbarProps) {
+  const rank = getCloudRank(xp).current;
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
@@ -75,10 +91,58 @@ export function Navbar({
             )}
           </button>
 
-          <div className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+          <button
+            type="button"
+            onClick={onOpenRank}
+            aria-label={`ยศ Lv.${rank.level} ${rank.titleEn} (${xp} XP)`}
+            title={`Lv.${rank.level} ${rank.titleEn} · คลิกดู Cloud Rank`}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 transition-colors hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25 cursor-pointer"
+          >
             <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-            <span>{xp} XP</span>
-          </div>
+            <span className="font-extrabold">Lv.{rank.level}</span>
+            <span className="hidden text-amber-400 sm:inline">·</span>
+            <span className="hidden sm:inline">{xp.toLocaleString()} XP</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenWallet}
+            aria-label={`กระเป๋า Coins (${coins} Coins)`}
+            title="คลิกดูกระเป๋า Coins และตัวช่วยด่านบอส"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-yellow-50 px-2.5 py-1.5 text-xs font-extrabold text-yellow-800 transition-colors hover:bg-yellow-100 dark:bg-yellow-500/15 dark:text-yellow-300 dark:hover:bg-yellow-500/25 cursor-pointer"
+          >
+            <Coins className="h-3.5 w-3.5 text-yellow-500" />
+            <span>{coins.toLocaleString()}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenLeaderboard}
+            aria-label="เปิดตารางอันดับ Leaderboard"
+            title="Leaderboard"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-amber-400 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            <Trophy className="h-4 w-4 text-amber-500" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenAuth}
+            aria-label={isSignedIn ? `โปรไฟล์ ${displayName}` : 'เข้าสู่ระบบ / สมัครสมาชิก'}
+            title={isSignedIn ? `${displayName} · Cloud Sync` : 'เข้าสู่ระบบ / สมัครสมาชิก'}
+            className="relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            <User className="h-4 w-4 text-sky-500" />
+            <span className="hidden max-w-[90px] truncate md:inline">
+              {isSignedIn ? displayName : 'เข้าสู่ระบบ'}
+            </span>
+            {isSignedIn && (
+              <span
+                className="h-2 w-2 rounded-full bg-emerald-500"
+                aria-hidden="true"
+              />
+            )}
+          </button>
 
           {onToggleSound && (
             <button

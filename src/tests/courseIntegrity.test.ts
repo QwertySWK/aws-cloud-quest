@@ -20,6 +20,16 @@ import {
   selectBossQuestions,
   shuffleBossQuestions,
 } from '../utils/scoring';
+import {
+  BOSS_ATTEMPT_COINS,
+  BOSS_FIRST_CLEAR_COINS,
+  BOSS_REPLAY_PASS_COINS,
+  calculateBossCoins,
+  calculateBossXpDelta,
+  CLOUD_RANKS,
+  getCloudRank,
+} from '../utils/economy';
+import { mergeUserProgress } from '../utils/progressMerge';
 
 describe('Course roadmap & Module 1 data integrity', () => {
   it('defines all 10 AWS Academy Cloud Foundations modules in order', () => {
@@ -312,6 +322,84 @@ describe('Boss scoring & shuffle utilities', () => {
     // Requesting more than pool size clamps cleanly to pool length
     const pickedAll = selectBossQuestions(MODULE_1_BOSS_QUESTIONS, 99, deterministicRng);
     expect(pickedAll).toHaveLength(MODULE_1_BOSS_QUESTIONS.length);
+  });
+
+  it('computes Cloud Rank tiers, progress percent, and fair XP/Coin rewards accurately', () => {
+    expect(CLOUD_RANKS).toHaveLength(6);
+
+    const lv1 = getCloudRank(0);
+    expect(lv1.current.level).toBe(1);
+    expect(lv1.next?.level).toBe(2);
+    expect(lv1.progressPercent).toBe(0);
+    expect(lv1.xpToNext).toBe(300);
+
+    const lv2Mid = getCloudRank(550);
+    expect(lv2Mid.current.level).toBe(2);
+    expect(lv2Mid.current.titleEn).toBe('Cloud Explorer');
+    expect(lv2Mid.progressPercent).toBe(50);
+    expect(lv2Mid.xpToNext).toBe(250);
+
+    const lvMax = getCloudRank(5200);
+    expect(lvMax.current.level).toBe(6);
+    expect(lvMax.current.titleEn).toBe('AWS Hero');
+    expect(lvMax.next).toBeNull();
+    expect(lvMax.progressPercent).toBe(100);
+    expect(lvMax.xpToNext).toBe(0);
+
+    // Anti-farming Boss XP delta
+    expect(calculateBossXpDelta(undefined, 320)).toBe(320);
+    expect(calculateBossXpDelta(320, 280)).toBe(0);
+    expect(calculateBossXpDelta(320, 410)).toBe(90);
+
+    // Boss Coin payouts
+    expect(calculateBossCoins(true, false)).toBe(BOSS_FIRST_CLEAR_COINS);
+    expect(calculateBossCoins(true, true)).toBe(BOSS_REPLAY_PASS_COINS);
+    expect(calculateBossCoins(false, false)).toBe(BOSS_ATTEMPT_COINS);
+  });
+
+  it('merges Guest and Cloud UserProgress without losing stages, scores, XP, or Coins', () => {
+    const local = {
+      schemaVersion: 2,
+      updatedAt: '2026-12-08T10:00:00.000Z',
+      completedStages: ['m1-stage-1', 'm1-stage-2'],
+      completedModules: ['module-01'],
+      xp: 420,
+      coins: 120,
+      bestBossScores: {
+        'module-01': { score: 7, total: 8, maxCombo: 4, heartsLeft: 2, passed: true },
+      },
+      bestBossXp: { 'module-01': 320 },
+      savedGlossaryIds: ['iaas'],
+    };
+
+    const remote = {
+      schemaVersion: 2,
+      updatedAt: '2026-12-08T09:00:00.000Z',
+      completedStages: ['m1-stage-1', 'm2-stage-1'],
+      completedModules: ['module-02'],
+      xp: 350,
+      coins: 150,
+      bestBossScores: {
+        'module-01': { score: 6, total: 8, maxCombo: 3, heartsLeft: 1, passed: true },
+        'module-02': { score: 8, total: 8, maxCombo: 8, heartsLeft: 3, passed: true },
+      },
+      bestBossXp: { 'module-01': 290, 'module-02': 400 },
+      savedGlossaryIds: ['tco'],
+    };
+
+    const merged = mergeUserProgress(local, remote);
+    expect(merged.completedStages).toEqual(
+      expect.arrayContaining(['m1-stage-1', 'm1-stage-2', 'm2-stage-1'])
+    );
+    expect(merged.completedStages).toHaveLength(3);
+    expect(merged.completedModules).toEqual(expect.arrayContaining(['module-01', 'module-02']));
+    expect(merged.xp).toBe(420);
+    expect(merged.coins).toBe(150);
+    expect(merged.bestBossScores['module-01'].score).toBe(7);
+    expect(merged.bestBossScores['module-02'].score).toBe(8);
+    expect(merged.bestBossXp['module-01']).toBe(320);
+    expect(merged.bestBossXp['module-02']).toBe(400);
+    expect(merged.savedGlossaryIds).toEqual(expect.arrayContaining(['iaas', 'tco']));
   });
 });
 
