@@ -1,6 +1,7 @@
 import { BookOpen, Cloud, Coins, Map, Moon, Sparkles, Sun, Trophy, User, Volume2, VolumeX } from 'lucide-react';
 import type { ThemeMode } from '../hooks/useTheme';
 import { getCloudRank } from '../utils/economy';
+import { renderAvatarBadge, type AvatarKey } from './AuthProfileModal';
 
 interface NavbarProps {
   xp: number;
@@ -8,6 +9,7 @@ interface NavbarProps {
   savedCount: number;
   isSignedIn: boolean;
   displayName: string;
+  avatarKey: AvatarKey;
   theme: ThemeMode;
   onToggleTheme: () => void;
   onOpenGlossary: () => void;
@@ -27,6 +29,7 @@ export function Navbar({
   savedCount,
   isSignedIn,
   displayName,
+  avatarKey,
   theme,
   onToggleTheme,
   onOpenGlossary,
@@ -91,29 +94,30 @@ export function Navbar({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenRank}
-            aria-label={`ยศ Lv.${rank.level} ${rank.titleEn} (${xp} XP)`}
-            title={`Lv.${rank.level} ${rank.titleEn} · คลิกดู Cloud Rank`}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 transition-colors hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25 cursor-pointer"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-            <span className="font-extrabold">Lv.{rank.level}</span>
-            <span className="hidden text-amber-400 sm:inline">·</span>
-            <span className="hidden sm:inline">{xp.toLocaleString()} XP</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenWallet}
-            aria-label={`กระเป๋า Coins (${coins} Coins)`}
-            title="คลิกดูกระเป๋า Coins และตัวช่วยด่านบอส"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-yellow-50 px-2.5 py-1.5 text-xs font-extrabold text-yellow-800 transition-colors hover:bg-yellow-100 dark:bg-yellow-500/15 dark:text-yellow-300 dark:hover:bg-yellow-500/25 cursor-pointer"
-          >
-            <Coins className="h-3.5 w-3.5 text-yellow-500" />
-            <span>{coins.toLocaleString()}</span>
-          </button>
+          {/* Compact Combined Lv + Coins Pill */}
+          <div className="inline-flex items-center overflow-hidden rounded-xl border border-amber-200/80 bg-amber-50/70 dark:border-amber-500/30 dark:bg-amber-500/10">
+            <button
+              type="button"
+              onClick={onOpenRank}
+              aria-label={`ยศ Lv.${rank.level} ${rank.titleEn} (${xp} XP)`}
+              title={`Lv.${rank.level} ${rank.titleEn} · คลิกดู XP & Cloud Rank`}
+              className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1.5 text-xs font-extrabold text-amber-800 transition-colors hover:bg-amber-100/80 dark:text-amber-300 dark:hover:bg-amber-500/20 cursor-pointer"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+              <span>Lv.{rank.level}</span>
+            </button>
+            <span className="h-4 w-px bg-amber-200 dark:bg-amber-500/30" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={onOpenWallet}
+              aria-label={`กระเป๋า Coins (${coins} Coins)`}
+              title="คลิกดูกระเป๋า Coins และตัวช่วยด่านบอส"
+              className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1.5 text-xs font-extrabold text-yellow-800 transition-colors hover:bg-amber-100/80 dark:text-yellow-300 dark:hover:bg-amber-500/20 cursor-pointer"
+            >
+              <Coins className="h-3.5 w-3.5 text-yellow-500" />
+              <span>{coins.toLocaleString()}</span>
+            </button>
+          </div>
 
           <button
             type="button"
@@ -130,10 +134,14 @@ export function Navbar({
             onClick={onOpenAuth}
             aria-label={isSignedIn ? `โปรไฟล์ ${displayName}` : 'เข้าสู่ระบบ / สมัครสมาชิก'}
             title={isSignedIn ? `${displayName} · Cloud Sync` : 'เข้าสู่ระบบ / สมัครสมาชิก'}
-            className="relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+            className="relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
           >
-            <User className="h-4 w-4 text-sky-500" />
-            <span className="hidden max-w-[90px] truncate md:inline">
+            {isSignedIn ? (
+              renderAvatarBadge(avatarKey, 'h-6 w-6 rounded-lg', 'h-3.5 w-3.5')
+            ) : (
+              <User className="h-4 w-4 text-sky-500" />
+            )}
+            <span className="hidden max-w-[90px] truncate pr-0.5 md:inline">
               {isSignedIn ? displayName : 'เข้าสู่ระบบ'}
             </span>
             {isSignedIn && (

@@ -286,6 +286,7 @@ export function App() {
           savedCount={progress.savedGlossaryIds.length}
           isSignedIn={Boolean(auth.user)}
           displayName={displayName}
+          avatarKey={avatarKey}
           theme={theme}
           onToggleTheme={toggleTheme}
           soundEnabled={soundEnabled}
@@ -302,6 +303,7 @@ export function App() {
         {route.kind === 'roadmap' && (
           <RoadmapView
             progress={progress}
+            isSignedIn={Boolean(auth.user)}
             onSelectModule={(moduleId, startAtBoss) => {
               let targetStageIndex = 0;
               if (!startAtBoss) {
@@ -426,6 +428,7 @@ export function App() {
           avatarKey={avatarKey}
           syncStatus={syncStatus}
           onSaveProfile={handleSaveProfile}
+          onResetProgress={resetProgress}
           onClose={() => setAuthModalOpen(false)}
         />
 

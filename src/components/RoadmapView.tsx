@@ -16,12 +16,14 @@ import { HeroCloudVector } from './illustrations/CloudVectors';
 
 interface RoadmapViewProps {
   progress: UserProgress;
+  isSignedIn: boolean;
   onSelectModule: (moduleId: string, startAtBoss?: boolean) => void;
   onResetProgress: () => void;
 }
 
 export function RoadmapView({
   progress,
+  isSignedIn,
   onSelectModule,
   onResetProgress,
 }: RoadmapViewProps) {
@@ -90,7 +92,7 @@ export function RoadmapView({
                   <Award className="h-3.5 w-3.5 text-amber-500" />
                   ผ่าน {progress.completedModules.length}/{COURSE_ROADMAP.length} โมดูล
                 </span>
-                {(progress.xp > 0 || progress.completedStages.length > 0) && (
+                {!isSignedIn && (progress.xp > 0 || progress.completedStages.length > 0) && (
                   <>
                     <span className="text-slate-300 dark:text-slate-600">·</span>
                     <button
@@ -276,7 +278,9 @@ export function RoadmapView({
               รีเซ็ตความคืบหน้าทั้งหมด?
             </h3>
             <p className="mt-1.5 text-left text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              คะแนน XP, ด่านที่ผ่าน, สถิติด่านบอส และคำศัพท์ที่บันทึกไว้ทั้งหมดจะถูกล้างและไม่สามารถกู้คืนได้
+              XP, Coins, ด่านที่ผ่าน และคำศัพท์ทั้งหมด
+              <br />
+              จะถูกล้างและไม่สามารถกู้คืนได้
             </p>
 
             <div className="mt-5 flex justify-end gap-2">

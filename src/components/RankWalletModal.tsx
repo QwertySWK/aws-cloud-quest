@@ -159,7 +159,7 @@ export function RankWalletModal({
                 </div>
 
                 <p className="mt-3 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  XP คือแต้มประสบการณ์บริสุทธิ์สำหรับเลื่อนยศและจัดอันดับ (ไม่มีวันลดเมื่อใช้ Coins)
+                  สะสม XP จากการผ่านบทเรียนและด่านบอสเพื่อเลื่อนยศและจัดอันดับ Leaderboard
                 </p>
               </div>
 
