@@ -278,7 +278,7 @@ export function GlossaryDrawer({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="ค้นหาคำศัพท์ เช่น CapEx, IaaS, Elasticity..."
+                placeholder="ค้นหาคำศัพท์..."
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-sm text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>

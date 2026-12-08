@@ -357,7 +357,7 @@ export function AuthProfileModal({
                           maxLength={24}
                           value={signupName}
                           onChange={(e) => setSignupName(e.target.value)}
-                          placeholder="cloud_ninja"
+                          placeholder="Username"
                           className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-amber-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                         />
                       </div>
@@ -372,7 +372,7 @@ export function AuthProfileModal({
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="name@example.com"
+                        placeholder="Email"
                         className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-amber-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                       />
                     </div>
@@ -387,7 +387,7 @@ export function AuthProfileModal({
                         minLength={8}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••"
+                        placeholder="Password"
                         className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-amber-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                       />
                       {mode === 'signup' && (
@@ -425,7 +425,7 @@ export function AuthProfileModal({
                           minLength={8}
                           value={confirmPassword}
                           onChange={(e) => setConfirmPassword(e.target.value)}
-                          placeholder="••••••••"
+                          placeholder="Confirm Password"
                           className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-amber-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                         />
                       </div>
@@ -501,7 +501,7 @@ export function AuthProfileModal({
                   maxLength={24}
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  placeholder="cloud_ninja"
+                  placeholder="Username"
                   className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-amber-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                 />
               </div>
