@@ -158,7 +158,7 @@ export const MODULE_1_BOSS_QUESTIONS: BossQuestion[] = [
     ],
     correctIndex: 1,
     explanationTh:
-      'Speed and Agility ช่วยให้เปิดทรัพยากรทดลองและออกฟีเจอร์ใหม่ได้ไวขึ้นมาก',
+      'Speed and Agility ช่วยให้เปิดทรัพยากรทดลองและออก Feature ใหม่ได้ไวขึ้นมาก',
     relatedTermIds: ['agility', 'on-demand'],
   },
   {

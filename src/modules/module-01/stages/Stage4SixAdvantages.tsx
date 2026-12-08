@@ -47,7 +47,7 @@ const SIX_ADVANTAGES = [
     icon: ServerOff,
     titleEn: 'Stop Running Datacenters',
     titleTh: 'เลิกเสียเวลาดูแลห้อง Server',
-    descTh: 'ให้ทีมโฟกัสที่การพัฒนาแอปและลูกค้า\nไม่ต้องคอยเฝ้าแอร์หรือเปลี่ยนฮาร์ดดิสก์',
+    descTh: 'ให้ทีมโฟกัสที่การพัฒนาแอปและลูกค้า\nไม่ต้องคอยเฝ้าแอร์หรือเปลี่ยน Hard Disk',
   },
   {
     num: 6,

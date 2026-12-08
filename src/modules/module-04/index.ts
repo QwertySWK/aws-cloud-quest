@@ -60,7 +60,7 @@ export const MODULE_4_STAGES: StageDefinition[] = [
     id: 'm4-stage-7',
     sectionRef: 'Mini-Boss · Lab 4.1',
     titleTh: 'Mini-Boss · IAM Gatekeeper',
-    subtitleTh: 'ปราบผู้เฝ้าประตู IAM ด้วยการลงมือตั้งค่า Groups, Policies และทดสอบล็อกอินจริง',
+    subtitleTh: 'ปราบผู้เฝ้าประตู IAM ด้วยการลงมือตั้งค่า Groups, Policies และทดสอบ Login จริง',
     xpReward: 60,
     isMiniBoss: true,
     Component: Stage7IamLab,

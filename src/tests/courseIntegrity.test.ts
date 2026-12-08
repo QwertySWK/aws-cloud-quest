@@ -26,8 +26,13 @@ import {
   BOSS_REPLAY_PASS_COINS,
   calculateBossCoins,
   calculateBossXpDelta,
+  calculateLevelUpRewards,
   CLOUD_RANKS,
   getCloudRank,
+  getXpThresholdForLevel,
+  LEVEL_UP_COIN_BONUS,
+  MAX_LEVEL,
+  RANK_UP_COIN_BONUS,
 } from '../utils/economy';
 import { mergeUserProgress } from '../utils/progressMerge';
 
@@ -324,27 +329,47 @@ describe('Boss scoring & shuffle utilities', () => {
     expect(pickedAll).toHaveLength(MODULE_1_BOSS_QUESTIONS.length);
   });
 
-  it('computes Cloud Rank tiers, progress percent, and fair XP/Coin rewards accurately', () => {
+  it('computes RPG Lv.1-30 curve, 6 Rank Tiers, Level/Rank-Up bonuses, and fair XP/Coin rewards accurately', () => {
     expect(CLOUD_RANKS).toHaveLength(6);
 
     const lv1 = getCloudRank(0);
-    expect(lv1.current.level).toBe(1);
-    expect(lv1.next?.level).toBe(2);
+    expect(lv1.level).toBe(1);
+    expect(lv1.current.titleEn).toBe('Cloud Novice');
+    expect(lv1.next?.titleEn).toBe('Cloud Explorer');
+    expect(lv1.levelsToNextRank).toBe(4);
     expect(lv1.progressPercent).toBe(0);
-    expect(lv1.xpToNext).toBe(300);
+    expect(lv1.xpToNext).toBe(80);
 
-    const lv2Mid = getCloudRank(550);
-    expect(lv2Mid.current.level).toBe(2);
-    expect(lv2Mid.current.titleEn).toBe('Cloud Explorer');
-    expect(lv2Mid.progressPercent).toBe(50);
-    expect(lv2Mid.xpToNext).toBe(250);
+    const lv2 = getCloudRank(80);
+    expect(lv2.level).toBe(2);
+    expect(lv2.current.titleEn).toBe('Cloud Novice');
 
-    const lvMax = getCloudRank(5200);
-    expect(lvMax.current.level).toBe(6);
+    const lv5 = getCloudRank(getXpThresholdForLevel(5));
+    expect(lv5.level).toBe(5);
+    expect(lv5.current.titleEn).toBe('Cloud Explorer');
+    expect(lv5.current.minLevel).toBe(5);
+    expect(lv5.current.maxLevel).toBe(9);
+
+    const lvMax = getCloudRank(getXpThresholdForLevel(MAX_LEVEL) + 500);
+    expect(lvMax.level).toBe(MAX_LEVEL);
+    expect(lvMax.isMaxLevel).toBe(true);
     expect(lvMax.current.titleEn).toBe('AWS Hero');
     expect(lvMax.next).toBeNull();
     expect(lvMax.progressPercent).toBe(100);
     expect(lvMax.xpToNext).toBe(0);
+
+    // Level-Up & Rank-Up coin bonuses
+    const singleLevelUp = calculateLevelUpRewards(40, 100); // Lv.1 -> Lv.2
+    expect(singleLevelUp.levelsGained).toBe(1);
+    expect(singleLevelUp.ranksGained).toBe(0);
+    expect(singleLevelUp.didRankUp).toBe(false);
+    expect(singleLevelUp.bonusCoins).toBe(LEVEL_UP_COIN_BONUS);
+
+    const rankUp = calculateLevelUpRewards(300, 400); // Lv.4 -> Lv.5 (Cloud Novice -> Cloud Explorer)
+    expect(rankUp.levelsGained).toBe(1);
+    expect(rankUp.ranksGained).toBe(1);
+    expect(rankUp.didRankUp).toBe(true);
+    expect(rankUp.bonusCoins).toBe(LEVEL_UP_COIN_BONUS + RANK_UP_COIN_BONUS);
 
     // Anti-farming Boss XP delta
     expect(calculateBossXpDelta(undefined, 320)).toBe(320);
@@ -409,8 +434,8 @@ const ALL_TSX_SOURCES = import.meta.glob<string>('../**/*.tsx', {
   eager: true,
 });
 
-const MODULE_AND_GLOSSARY_SOURCES = import.meta.glob<string>(
-  ['../modules/**/*.ts', '../modules/**/*.tsx', '../data/glossary.ts'],
+const ALL_APP_SOURCES = import.meta.glob<string>(
+  ['../**/*.ts', '../**/*.tsx', '!../tests/**'],
   {
     query: '?raw',
     import: 'default',
@@ -488,12 +513,12 @@ describe('DESIGN_RULES.md automated typography & UI guardrails', () => {
     expect(violations).toEqual([]);
   });
 
-  it('avoids clunky Thai technical transliterations in modules and glossary (excluding pronunciationTh)', () => {
+  it('avoids clunky Thai technical & RPG transliterations across src/ (excluding pronunciationTh)', () => {
     const translitPattern =
-      /เน็ตเวิร์ก|เซิร์ฟเวอร์|ไฟร์วอลล์|แพตช์|แพ็กเก็ต|พอร์ต|พอร์ทัล|ฮาร์ดแวร์|ซอฟต์แวร์|สคริปต์|แฮกเกอร์|ซัพพอร์ต/;
+      /เน็ตเวิร์ก|เซิร์ฟเวอร์|ไฟร์วอลล์|แพตช์|แพ็กเก็ต|พอร์ต|พอร์ทัล|ฮาร์ดแวร์|ซอฟต์แวร์|สคริปต์|แฮกเกอร์|ซัพพอร์ต|เลเวล|โปรไฟล์|ซิงก์|ช้อยส์|ล็อกอิน|ฟีเจอร์|โปรเจกต์|สตาร์ทอัพ|เบราว์เซอร์|รีเฟรช|ดิสก์/;
     const violations: string[] = [];
 
-    for (const [file, content] of Object.entries(MODULE_AND_GLOSSARY_SOURCES)) {
+    for (const [file, content] of Object.entries(ALL_APP_SOURCES)) {
       const lines = content.split(/\r?\n/);
       lines.forEach((line, idx) => {
         if (line.includes('pronunciationTh:')) return;

@@ -42,7 +42,8 @@ export function Navbar({
   soundEnabled = true,
   onToggleSound,
 }: NavbarProps) {
-  const rank = getCloudRank(xp).current;
+  const rankStatus = getCloudRank(xp);
+  const rank = rankStatus.current;
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
@@ -95,24 +96,24 @@ export function Navbar({
           </button>
 
           {/* Compact Combined Lv + Coins Pill */}
-          <div className="inline-flex items-center overflow-hidden rounded-xl border border-amber-200/80 bg-amber-50/70 dark:border-amber-500/30 dark:bg-amber-500/10">
+          <div className="inline-flex items-center overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
             <button
               type="button"
               onClick={onOpenRank}
-              aria-label={`ยศ Lv.${rank.level} ${rank.titleEn} (${xp} XP)`}
-              title={`Lv.${rank.level} ${rank.titleEn} · คลิกดู XP & Cloud Rank`}
-              className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1.5 text-xs font-extrabold text-amber-800 transition-colors hover:bg-amber-100/80 dark:text-amber-300 dark:hover:bg-amber-500/20 cursor-pointer"
+              aria-label={`Cloud Rank Lv.${rankStatus.level} ${rank.titleEn} (${xp} XP)`}
+              title={`Lv.${rankStatus.level} ${rank.titleEn} · คลิกดู XP & Cloud Rank`}
+              className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1.5 text-xs font-extrabold transition-opacity hover:opacity-85 cursor-pointer ${rank.accentBg} ${rank.accentText}`}
             >
-              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-              <span>Lv.{rank.level}</span>
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Lv.{rankStatus.level}</span>
             </button>
-            <span className="h-4 w-px bg-amber-200 dark:bg-amber-500/30" aria-hidden="true" />
+            <span className="h-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
             <button
               type="button"
               onClick={onOpenWallet}
-              aria-label={`กระเป๋า Coins (${coins} Coins)`}
-              title="คลิกดูกระเป๋า Coins และตัวช่วยด่านบอส"
-              className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1.5 text-xs font-extrabold text-yellow-800 transition-colors hover:bg-amber-100/80 dark:text-yellow-300 dark:hover:bg-amber-500/20 cursor-pointer"
+              aria-label={`Coins Wallet (${coins} Coins)`}
+              title="คลิกดู Coins Wallet และ Boss Skills"
+              className="inline-flex items-center gap-1 whitespace-nowrap bg-yellow-50/70 px-2.5 py-1.5 text-xs font-extrabold text-yellow-800 transition-colors hover:bg-yellow-100/80 dark:bg-yellow-500/10 dark:text-yellow-300 dark:hover:bg-yellow-500/20 cursor-pointer"
             >
               <Coins className="h-3.5 w-3.5 text-yellow-500" />
               <span>{coins.toLocaleString()}</span>
@@ -132,7 +133,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenAuth}
-            aria-label={isSignedIn ? `โปรไฟล์ ${displayName}` : 'เข้าสู่ระบบ / สมัครสมาชิก'}
+            aria-label={isSignedIn ? `Profile ${displayName}` : 'เข้าสู่ระบบ / สมัครสมาชิก'}
             title={isSignedIn ? `${displayName} · Cloud Sync` : 'เข้าสู่ระบบ / สมัครสมาชิก'}
             className="relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
           >

@@ -114,7 +114,7 @@ Reference implementations: `src/modules/module-04/stages/Stage7IamLab.tsx`, `src
 | Micro-Check question | `<= 74` chars (1 crisp line, no forced `<br />`) | `text-left font-bold` |
 | Narrow card body | `<= 38` chars per line with `\n` | `whitespace-pre-line text-left leading-relaxed` |
 | Glossary `explanationTh` / `analogyTh` | 2 lines max, target `<= 48` chars/line (Vitest `<= 55`) | Automated Vitest check |
-| Clean English tech terms | Zero Thai transliterations (`เน็ตเวิร์ก`, `เซิร์ฟเวอร์`, `ไฟร์วอลล์`, etc.) | Automated Vitest check |
+| Clean English tech & RPG terms | Zero Thai transliterations (`เลเวล`, `โปรไฟล์`, `ซิงก์`, `ช้อยส์`, `ล็อกอิน`, `ฟีเจอร์`, `โปรเจกต์`, `สตาร์ทอัพ`, `ดิสก์`, `เน็ตเวิร์ก`, `เซิร์ฟเวอร์`, `ไฟร์วอลล์`, etc.) | Automated Vitest check across `src/` |
 | 2-col Micro-Check options | `<= 42` chars (1 crisp line) | `text-left` |
 | Boss `scenarioTh` | `<= 85` chars (1 natural line) | Automated Vitest check |
 | Boss `questionTh` | `<= 55` chars (1 crisp line) | Automated Vitest check |

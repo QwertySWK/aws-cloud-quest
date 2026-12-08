@@ -155,7 +155,8 @@ export function AuthProfileModal({
 
   if (!isOpen) return null;
 
-  const rank = getCloudRank(xp).current;
+  const rankStatus = getCloudRank(xp);
+  const rank = rankStatus.current;
   const pwRules = checkPasswordRules(password);
   const isStrongPassword =
     pwRules.minLength && pwRules.hasUpper && pwRules.hasLower && pwRules.hasNumber;
@@ -185,14 +186,14 @@ export function AuthProfileModal({
         if (res.needsConfirmation) {
           setMessage({
             kind: 'success',
-            text: 'ส่งลิงก์ยืนยันไปที่อีเมลแล้ว กดยืนยันในอีเมลเพื่อเริ่มซิงก์ข้อมูลครับ',
+            text: 'ส่งลิงก์ยืนยันไปที่ Email แล้ว กดยืนยันเพื่อเริ่ม Sync ข้อมูลครับ',
           });
         } else {
           setMessage({ kind: 'success', text: 'สมัครสมาชิกและเข้าสู่ระบบสำเร็จ!' });
         }
       } else {
         await auth.login(email.trim(), password);
-        setMessage({ kind: 'success', text: 'เข้าสู่ระบบสำเร็จ กำลังซิงก์ข้อมูลขึ้นคลาวด์...' });
+        setMessage({ kind: 'success', text: 'เข้าสู่ระบบสำเร็จ กำลัง Sync ข้อมูลขึ้น Cloud...' });
       }
       setPassword('');
       setConfirmPassword('');
@@ -214,7 +215,7 @@ export function AuthProfileModal({
     setSubmitting(true);
     try {
       await onSaveProfile(editName.trim(), editAvatar);
-      setMessage({ kind: 'success', text: 'บันทึกโปรไฟล์และอัปเดต Leaderboard แล้ว!' });
+      setMessage({ kind: 'success', text: 'บันทึก Profile และอัปเดต Leaderboard แล้ว!' });
     } catch {
       setMessage({ kind: 'error', text: 'บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง' });
     } finally {
@@ -228,7 +229,7 @@ export function AuthProfileModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="บัญชีผู้ใช้และโปรไฟล์"
+      aria-label="บัญชีผู้ใช้และ Profile"
     >
       <div
         className="animate-pop-in w-full max-w-md overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
@@ -246,7 +247,7 @@ export function AuthProfileModal({
             )}
             <div>
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                {auth.user ? 'โปรไฟล์ & Cloud Save' : 'เข้าสู่ระบบ / สมัครสมาชิก'}
+                {auth.user ? 'Profile & Cloud Save' : 'เข้าสู่ระบบ / สมัครสมาชิก'}
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 {auth.user
@@ -335,7 +336,7 @@ export function AuthProfileModal({
                       <div className="relative flex items-center py-0.5">
                         <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
                         <span className="mx-3 text-[11px] font-semibold text-slate-400">
-                          หรือใช้อีเมล
+                          หรือใช้ Email
                         </span>
                         <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
                       </div>
@@ -459,12 +460,13 @@ export function AuthProfileModal({
             <form onSubmit={handleProfileSave} className="space-y-4">
               {/* Sync Status & Stats */}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60">
-                <div className="flex items-center gap-2 text-xs font-bold">
-                  <Sparkles className="h-4 w-4 text-amber-500" />
-                  <span className="text-slate-900 dark:text-white">
-                    Lv.{rank.level} {rank.titleEn}
+                <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                  <span
+                    className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-0.5 text-[11px] font-extrabold ${rank.accentBg} ${rank.accentText}`}
+                  >
+                    <Sparkles className="h-3 w-3" />
+                    Lv.{rankStatus.level} {rank.titleEn}
                   </span>
-                  <span className="text-slate-400">·</span>
                   <span className="text-amber-700 dark:text-amber-400">{xp.toLocaleString()} XP</span>
                   <span className="text-slate-400">·</span>
                   <span className="text-yellow-700 dark:text-yellow-400">{coins.toLocaleString()} Coins</span>
@@ -483,7 +485,7 @@ export function AuthProfileModal({
                   ) : (
                     <CheckCircle2 className="h-3 w-3" />
                   )}
-                  {syncStatus === 'syncing' ? 'กำลังซิงก์...' : 'Cloud Sync พร้อม'}
+                  {syncStatus === 'syncing' ? 'กำลัง Sync...' : 'Cloud Sync พร้อม'}
                 </span>
               </div>
 
@@ -507,7 +509,7 @@ export function AuthProfileModal({
               {/* Avatar Emblem Picker */}
               <div>
                 <div className="mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
-                  เลือกไอคอน Avatar
+                  เลือก Avatar
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {AVATAR_OPTIONS.map((opt) => {
@@ -565,7 +567,7 @@ export function AuthProfileModal({
                   className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold text-slate-950 transition-colors hover:bg-amber-400 disabled:opacity-60 cursor-pointer"
                 >
                   {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                  บันทึกโปรไฟล์
+                  บันทึก Profile
                 </button>
               </div>
 

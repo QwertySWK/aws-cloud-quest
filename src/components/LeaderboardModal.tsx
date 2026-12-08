@@ -45,7 +45,7 @@ export function LeaderboardModal({
       setErrorText(
         isLocal
           ? 'ตาราง Leaderboard เชื่อมกับ Netlify Database บนเว็บจริง (Deploy) ครับ'
-          : 'โหลดตาราง Leaderboard ไม่สำเร็จ กรุณาลองกดรีเฟรชอีกครั้ง'
+          : 'โหลดตาราง Leaderboard ไม่สำเร็จ กรุณาลองกด Refresh อีกครั้ง'
       );
       setEntries([]);
     } finally {
@@ -102,7 +102,7 @@ export function LeaderboardModal({
             <button
               type="button"
               onClick={() => void loadLeaderboard()}
-              aria-label="รีเฟรชอันดับ"
+              aria-label="Refresh อันดับ"
               className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white cursor-pointer"
             >
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
@@ -156,7 +156,8 @@ export function LeaderboardModal({
             <div className="space-y-2">
               {entries.map((entry) => {
                 const isMe = currentUserId !== null && entry.userId === currentUserId;
-                const rankTier = getCloudRank(entry.xp).current;
+                const rankStatus = getCloudRank(entry.xp);
+                const rankTier = rankStatus.current;
                 const medalBadge =
                   entry.rank === 1
                     ? 'bg-amber-500 text-slate-950'
@@ -193,8 +194,13 @@ export function LeaderboardModal({
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                          Lv.{rankTier.level} {rankTier.titleEn} · ผ่าน {entry.completedModulesCount} โมดูล
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          <span
+                            className={`whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${rankTier.accentBg} ${rankTier.accentText}`}
+                          >
+                            Lv.{rankStatus.level} {rankTier.titleEn}
+                          </span>
+                          <span>· ผ่าน {entry.completedModulesCount} โมดูล</span>
                         </div>
                       </div>
                     </div>

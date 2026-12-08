@@ -57,7 +57,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 2.3',
     scenarioTh:
       'บริษัทมีบัญชี AWS แยกตามแผนก 8 บัญชี อยากรวมจ่ายบิลเดียวพร้อมรับส่วนลดรวม',
-    questionTh: 'ฟีเจอร์ใดของ AWS Organizations ที่ตอบโจทย์นี้?',
+    questionTh: 'Feature ใดของ AWS Organizations ที่ตอบโจทย์นี้?',
     options: [
       'Service Control Policies (SCP)',
       'Consolidated Billing',
@@ -74,7 +74,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     sectionRef: 'Section 2.3',
     scenarioTh:
       'หัวหน้าไอทีอยากตั้งกฎส่วนกลางห้ามทุกบัญชีในแผนก Dev เปิดเครื่อง GPU ราคาแพง',
-    questionTh: 'ฟีเจอร์ใดของ AWS Organizations ใช้คุมสิทธิ์ระดับบัญชี?',
+    questionTh: 'Feature ใดของ AWS Organizations ใช้คุมสิทธิ์ระดับบัญชี?',
     options: [
       'Consolidated Billing',
       'Service Control Policies (SCP)',
@@ -90,7 +90,7 @@ export const MODULE_2_BOSS_QUESTIONS: BossQuestion[] = [
     id: 'm2-boss-6',
     sectionRef: 'Section 2.4',
     scenarioTh:
-      'สตาร์ทอัพมีงบเดือนละ $300 อยากให้ส่งอีเมลเตือนทันทีเมื่อยอดใช้แตะ 80% ของงบ',
+      'Startup มีงบเดือนละ $300 อยากให้ส่งอีเมลเตือนทันทีเมื่อยอดใช้แตะ 80% ของงบ',
     questionTh: 'ควรตั้งค่าการแจ้งเตือนนี้ที่บริการใด?',
     options: [
       'AWS Budgets',

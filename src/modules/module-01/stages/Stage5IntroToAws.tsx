@@ -26,7 +26,7 @@ const CORE_CATEGORIES = [
     icon: HardDrive,
     name: 'Storage',
     services: ['Amazon S3', 'Amazon EBS', 'Amazon EFS'],
-    desc: 'พื้นที่เก็บไฟล์ รูปภาพ วิดีโอ\nและฮาร์ดดิสก์เสมือนบน Cloud',
+    desc: 'พื้นที่เก็บไฟล์ รูปภาพ วิดีโอ\nและ Disk เสมือนบน Cloud',
   },
   {
     icon: Database,

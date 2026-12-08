@@ -78,9 +78,9 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     id: 'saas',
     termEn: 'SaaS (Software as a Service)',
     pronunciationTh: 'แซส',
-    shortTh: 'Software สำเร็จรูป ล็อกอินใช้ได้เลย',
+    shortTh: 'Software สำเร็จรูป Login ใช้ได้เลย',
     explanationTh:
-      'ผู้ให้บริการดูแลครบทุกชั้นตั้งแต่ Server ยันแอป\nผู้ใช้แค่ล็อกอินเข้าใช้งานได้ทันที เช่น Gmail',
+      'ผู้ให้บริการดูแลครบทุกชั้นตั้งแต่ Server ยันแอป\nผู้ใช้แค่ Login เข้าใช้งานได้ทันที เช่น Gmail',
     analogyTh:
       'เหมือนกินข้าวที่ร้านอาหาร นั่งโต๊ะสั่งได้เลย\nไม่ต้องทำครัวหรือล้างจานเอง',
     moduleId: 'module-01',
@@ -174,7 +174,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     id: 'agility',
     termEn: 'Agility',
     pronunciationTh: 'อะจิลิตี้',
-    shortTh: 'คล่องตัว ทดลองและออกฟีเจอร์ไว',
+    shortTh: 'คล่องตัว ทดลองและออก Feature ไว',
     explanationTh:
       'เปิดเครื่องทดลองไอเดียใหม่ได้ในไม่กี่นาที\nไม่ต้องรอจัดซื้อเครื่องเป็นเดือน ลองผิดลองถูกได้ไว',
     analogyTh:
@@ -456,7 +456,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     explanationTh:
       'บริการ DNS บนเครือข่าย Edge Locations ทั่วโลก\nช่วยแปลงชื่อโดเมนเป็น IP และพาผู้ใช้ไปเครื่องที่เร็วสุด',
     analogyTh:
-      'เหมือนสมุดโทรศัพท์ผสม GPS นำทาง\nคอยบอกเบราว์เซอร์ว่าต้องวิ่งไป Server เครื่องไหน',
+      'เหมือนสมุดโทรศัพท์ผสม GPS นำทาง\nคอยบอก Browser ว่าต้องวิ่งไป Server เครื่องไหน',
     moduleId: 'module-03',
     sectionRef: 'Section 3.1',
   },
@@ -537,7 +537,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     id: 'mfa',
     termEn: 'MFA (Multi-Factor Authentication)',
     pronunciationTh: 'เอ็มเอฟเอ',
-    shortTh: 'ยืนยันตัวตน 2 ชั้นขึ้นไปก่อนล็อกอิน',
+    shortTh: 'ยืนยันตัวตน 2 ชั้นขึ้นไปก่อน Login',
     explanationTh:
       'เพิ่มชั้นความปลอดภัยจากรหัสผ่านด้วย OTP 6 หลัก\nหรือ Hardware Key บัญชี Root User ต้องเปิดเสมอ',
     analogyTh:

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Award, Coins, Loader2, Sparkles } from 'lucide-react';
 import { GlossaryContext } from './context/GlossaryContext';
 import { useTheme } from './hooks/useTheme';
 import { useProgress } from './hooks/useProgress';
@@ -82,6 +82,8 @@ export function App() {
   const auth = useAuth();
   const {
     progress,
+    lastLevelUp,
+    dismissLevelUp,
     completeStage,
     recordBossResult,
     spendCoins,
@@ -194,6 +196,16 @@ export function App() {
     }, 1200);
     return () => window.clearTimeout(timer);
   }, [auth.user?.id, progress, displayName, avatarKey, pushCloudProgress]);
+
+  // Play celebration fanfare and auto-dismiss Level Up / Rank Up toast
+  useEffect(() => {
+    if (!lastLevelUp) return;
+    playSfx('victory');
+    const timer = window.setTimeout(() => {
+      dismissLevelUp();
+    }, 3800);
+    return () => window.clearTimeout(timer);
+  }, [lastLevelUp, playSfx, dismissLevelUp]);
 
   const handleSaveProfile = useCallback(
     async (nextName: string, nextAvatar: AvatarKey) => {
@@ -438,6 +450,41 @@ export function App() {
           onOpenAuth={() => setAuthModalOpen(true)}
           onClose={() => setLeaderboardOpen(false)}
         />
+
+        {/* Celebratory Level-Up / Rank-Up Toast */}
+        <div aria-live="polite" aria-atomic="true">
+          {lastLevelUp && (
+            <button
+              key={lastLevelUp.key}
+              type="button"
+              onClick={dismissLevelUp}
+              className="animate-pop-in fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl border border-amber-300 bg-slate-900 px-4 py-3 text-left text-white shadow-2xl dark:border-amber-500/50 cursor-pointer"
+            >
+              <div
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${lastLevelUp.rank.accentBg} ${lastLevelUp.rank.accentText}`}
+              >
+                {lastLevelUp.didRankUp ? (
+                  <Award className="h-5 w-5" />
+                ) : (
+                  <Sparkles className="h-5 w-5" />
+                )}
+              </div>
+              <div>
+                <div className="text-[11px] font-black uppercase tracking-wider text-amber-400">
+                  {lastLevelUp.didRankUp ? 'RANK UP!' : 'LEVEL UP!'}
+                </div>
+                <div className="text-sm font-extrabold">
+                  Lv.{lastLevelUp.level} · {lastLevelUp.rank.titleEn}
+                </div>
+              </div>
+              {lastLevelUp.bonusCoins > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-xl bg-amber-500 px-2.5 py-1 text-xs font-black text-slate-950">
+                  <Coins className="h-3.5 w-3.5" />+{lastLevelUp.bonusCoins}
+                </span>
+              )}
+            </button>
+          )}
+        </div>
       </div>
     </GlossaryContext.Provider>
   );

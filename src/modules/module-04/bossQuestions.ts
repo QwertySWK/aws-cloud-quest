@@ -132,7 +132,7 @@ export const MODULE_4_BOSS_QUESTIONS: BossQuestion[] = [
       'การควบคุมสิทธิ์เข้า-ออกห้อง Data Center ของ AWS',
       'การอัปเดต Patch ให้ Hypervisor และเครือข่ายหลักของ AWS',
       'การตั้งค่า Security Groups และอัปเดต Patch ให้ Guest OS บน EC2',
-      'การทำลายฮาร์ดดิสก์เก่าที่ปลดระวางในศูนย์ข้อมูล',
+      'การทำลาย Hard Disk เก่าที่ปลดระวางในศูนย์ข้อมูล',
     ],
     correctIndex: 2,
     explanationTh:

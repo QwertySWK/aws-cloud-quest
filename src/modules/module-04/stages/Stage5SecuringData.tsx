@@ -39,7 +39,7 @@ export function Stage5SecuringData({ onComplete }: StageProps) {
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         การปกป้องข้อมูลบน AWS ต้องเข้ารหัส 2 จังหวะคือ <strong>Encryption in Transit</strong> ระหว่างส่ง{' '}
         <br className="hidden sm:inline" />
-        และ <strong>Encryption at Rest</strong> ตอนเก็บลงดิสก์โดยจัดการกุญแจผ่าน{' '}
+        และ <strong>Encryption at Rest</strong> ตอนเก็บลง Disk โดยจัดการกุญแจผ่าน{' '}
         <GlossaryTerm id="aws-kms">AWS KMS</GlossaryTerm>
       </p>
 

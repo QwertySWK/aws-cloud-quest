@@ -63,7 +63,7 @@ const REGIONS: Record<
     coords: [-77.4875, 39.0438],
     latencyMs: 245,
     complianceTh: 'เหมาะกับผู้ใช้ฝั่งอเมริกา',
-    servicesTh: 'ได้ลองฟีเจอร์ใหม่ก่อนใคร',
+    servicesTh: 'ได้ลอง Feature ใหม่ก่อนใคร',
     priceTh: 'ประหยัดสุดในกลุ่มหลัก',
   },
 };

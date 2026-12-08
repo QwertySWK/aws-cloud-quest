@@ -53,7 +53,7 @@ const ROUTING_POLICIES: Record<
     name: 'Weighted',
     badge: 'แบ่งสัดส่วน %',
     summaryTh: 'กระจาย Traffic ตามน้ำหนักที่กำหนด เช่น 90% เวอร์ชันเก่า และ 10% เวอร์ชันใหม่',
-    whenTh: 'ทำ A/B Testing หรือค่อยๆ ปล่อยฟีเจอร์ใหม่ให้ผู้ใช้บางส่วนลองก่อน',
+    whenTh: 'ทำ A/B Testing หรือค่อยๆ ปล่อย Feature ใหม่ให้ผู้ใช้บางส่วนลองก่อน',
     leftRouteLabel: 'v1 เดิม · 90%',
     rightRouteLabel: 'v2 ใหม่ · 10%',
     leftActive: true,

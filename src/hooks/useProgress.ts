@@ -5,8 +5,18 @@ import {
   BOSS_FIRST_CLEAR_COINS,
   calculateBossCoins,
   calculateBossXpDelta,
+  calculateLevelUpRewards,
   STAGE_COIN_REWARD,
+  type CloudRankTier,
 } from '../utils/economy';
+
+export interface LevelUpEvent {
+  level: number;
+  rank: CloudRankTier;
+  didRankUp: boolean;
+  bonusCoins: number;
+  key: number;
+}
 
 const PROGRESS_STORAGE_KEY = 'aws-quest-progress-v1';
 const CURRENT_SCHEMA_VERSION = 2;
@@ -126,6 +136,7 @@ function loadProgress(): UserProgress {
 
 export function useProgress() {
   const [progress, setProgress] = useState<UserProgress>(loadProgress);
+  const [lastLevelUp, setLastLevelUp] = useState<LevelUpEvent | null>(null);
   const skipNextPersistRef = useRef(false);
 
   useEffect(() => {
@@ -144,12 +155,23 @@ export function useProgress() {
     (stageId: string, xpReward: number, coinReward: number = STAGE_COIN_REWARD) => {
       setProgress((prev) => {
         if (prev.completedStages.includes(stageId)) return prev;
+        const nextXp = prev.xp + xpReward;
+        const lvUp = calculateLevelUpRewards(prev.xp, nextXp);
+        if (lvUp.levelsGained > 0) {
+          setLastLevelUp({
+            level: lvUp.newLevel,
+            rank: lvUp.newRank,
+            didRankUp: lvUp.didRankUp,
+            bonusCoins: lvUp.bonusCoins,
+            key: Date.now(),
+          });
+        }
         return {
           ...prev,
           updatedAt: new Date().toISOString(),
           completedStages: [...prev.completedStages, stageId],
-          xp: prev.xp + xpReward,
-          coins: prev.coins + coinReward,
+          xp: nextXp,
+          coins: prev.coins + coinReward + lvUp.bonusCoins,
         };
       });
     },
@@ -168,13 +190,24 @@ export function useProgress() {
 
         const previousBestXp = prev.bestBossXp[moduleId] ?? 0;
         const xpDelta = calculateBossXpDelta(previousBestXp, earnedXp);
+        const nextXp = prev.xp + xpDelta;
+        const lvUp = calculateLevelUpRewards(prev.xp, nextXp);
+        if (lvUp.levelsGained > 0) {
+          setLastLevelUp({
+            level: lvUp.newLevel,
+            rank: lvUp.newRank,
+            didRankUp: lvUp.didRankUp,
+            bonusCoins: lvUp.bonusCoins,
+            key: Date.now(),
+          });
+        }
         const coinsEarned = calculateBossCoins(record.passed, alreadyCompleted);
 
         return {
           ...prev,
           updatedAt: new Date().toISOString(),
-          xp: prev.xp + xpDelta,
-          coins: prev.coins + coinsEarned,
+          xp: nextXp,
+          coins: prev.coins + coinsEarned + lvUp.bonusCoins,
           completedModules,
           bestBossScores: {
             ...prev.bestBossScores,
@@ -229,8 +262,14 @@ export function useProgress() {
     }
   }, []);
 
+  const dismissLevelUp = useCallback(() => {
+    setLastLevelUp(null);
+  }, []);
+
   return {
     progress,
+    lastLevelUp,
+    dismissLevelUp,
     completeStage,
     recordBossResult,
     spendCoins,

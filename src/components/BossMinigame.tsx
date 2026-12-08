@@ -723,7 +723,7 @@ export function BossMinigame({
               +{resultCoinsEarned}
             </div>
             <div className="text-[11px] font-semibold text-yellow-700/80 dark:text-yellow-300/80">
-              ใช้ซื้อตัวช่วยบอส
+              ใช้กด Boss Skills
             </div>
           </div>
           <div className="rounded-2xl bg-rose-50 p-3 dark:bg-rose-500/10">
@@ -1141,7 +1141,7 @@ export function BossMinigame({
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-extrabold text-slate-700 dark:text-slate-300">
             <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-            ตัวช่วยด่านบอส
+            Boss Skills
           </span>
 
           <button
@@ -1151,7 +1151,7 @@ export function BossMinigame({
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-sky-200 bg-sky-50/70 px-3 py-1.5 text-xs font-bold text-sky-800 transition-colors hover:border-sky-400 hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300 dark:hover:bg-sky-500/20 cursor-pointer"
           >
             <Scissors className="h-3.5 w-3.5" />
-            <span>50/50 ตัดช้อยส์</span>
+            <span>50/50 ตัดตัวเลือก</span>
             <span className="rounded-md bg-white/80 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-sky-900 dark:bg-slate-900/80 dark:text-sky-200">
               -{BOSS_POWERUPS.fiftyFifty.cost}
             </span>

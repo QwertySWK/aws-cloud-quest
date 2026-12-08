@@ -160,7 +160,7 @@ export const MODULE_5_BOSS_QUESTIONS: BossQuestion[] = [
     id: 'm5-boss-13',
     sectionRef: 'Section 5.5',
     scenarioTh: 'ทีมทำระบบ Active-Passive อยากให้ DNS สลับไปเครื่องสำรองทันทีเมื่อเครื่องหลักล่ม',
-    questionTh: 'ควรใช้ฟีเจอร์ใดของ Amazon Route 53?',
+    questionTh: 'ควรใช้ Feature ใดของ Amazon Route 53?',
     options: [
       'Failover Routing ร่วมกับ Health Check',
       'Simple Routing',

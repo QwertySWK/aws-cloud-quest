@@ -51,7 +51,7 @@ const MODEL_CONFIG: Record<
   saas: {
     name: 'SaaS',
     youManageCount: 0,
-    tagline: 'Software สำเร็จรูป ล็อกอินใช้ได้ทันที\nผู้ให้บริการดูแลทุกชั้นให้ครบ',
+    tagline: 'Software สำเร็จรูป Login ใช้ได้ทันที\nผู้ให้บริการดูแลทุกชั้นให้ครบ',
     analogy: 'ไปกินข้าวที่ร้านอาหาร\nนั่งโต๊ะสั่งทานได้เลยไม่ต้องล้างจาน',
     examples: ['Gmail', 'Google Docs', 'Dropbox', 'Zoom'],
   },

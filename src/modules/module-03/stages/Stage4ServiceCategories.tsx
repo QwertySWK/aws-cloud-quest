@@ -31,7 +31,7 @@ const CATEGORIES: {
     key: 'storage',
     name: 'Storage',
     examples: ['S3', 'EBS', 'EFS'],
-    descTh: 'เก็บไฟล์ รูปภาพ วิดีโอ และดิสก์เสมือน',
+    descTh: 'เก็บไฟล์ รูปภาพ วิดีโอ และ Disk เสมือน',
     icon: HardDrive,
   },
   {
@@ -67,7 +67,7 @@ const CATEGORIES: {
 const MATCH_TASKS: { id: string; text: string; answer: CatKey }[] = [
   { id: 'c1', text: 'กำหนดสิทธิ์ว่าพนักงานคนไหนเข้าดูไฟล์ในบริษัทได้บ้าง (IAM)', answer: 'security' },
   { id: 'c2', text: 'สร้างวงแลนส่วนตัวและเชื่อมต่ออินเทอร์เน็ตให้ระบบ (VPC)', answer: 'networking' },
-  { id: 'c3', text: 'เก็บไฟล์รูปภาพโปรไฟล์ของผู้ใช้หลายล้านไฟล์ (Amazon S3)', answer: 'storage' },
+  { id: 'c3', text: 'เก็บไฟล์รูปภาพ Profile ของผู้ใช้หลายล้านไฟล์ (Amazon S3)', answer: 'storage' },
   { id: 'c4', text: 'เฝ้าระวังกราฟ CPU และแจ้งเตือนเมื่อเครื่องทำงานหนัก (CloudWatch)', answer: 'management' },
 ];
 

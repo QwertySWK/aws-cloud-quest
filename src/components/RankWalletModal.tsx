@@ -17,7 +17,10 @@ import {
   BOSS_REPLAY_PASS_COINS,
   CLOUD_RANKS,
   getCloudRank,
+  LEVEL_UP_COIN_BONUS,
+  MAX_LEVEL,
   MINIBOSS_COIN_REWARD,
+  RANK_UP_COIN_BONUS,
   STAGE_COIN_REWARD,
 } from '../utils/economy';
 
@@ -65,7 +68,7 @@ export function RankWalletModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="ข้อมูลยศ Cloud Rank และกระเป๋า Coins"
+      aria-label="ข้อมูล Cloud Rank และ Coins Wallet"
     >
       <div
         className="animate-pop-in w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
@@ -96,7 +99,7 @@ export function RankWalletModal({
               }`}
             >
               <Coins className="h-3.5 w-3.5" />
-              กระเป๋า Coins
+              Coins Wallet
             </button>
           </div>
 
@@ -121,11 +124,18 @@ export function RankWalletModal({
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-2xl text-sm font-black ${rankStatus.current.accentBg} ${rankStatus.current.accentText}`}
                     >
-                      Lv.{rankStatus.current.level}
+                      Lv.{rankStatus.level}
                     </div>
                     <div>
-                      <div className="text-base font-extrabold text-slate-900 dark:text-white">
-                        {rankStatus.current.titleEn}
+                      <div className="flex items-center gap-2">
+                        <span className="text-base font-extrabold text-slate-900 dark:text-white">
+                          {rankStatus.current.titleEn}
+                        </span>
+                        <span
+                          className={`whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${rankStatus.current.accentBg} ${rankStatus.current.accentText}`}
+                        >
+                          Lv.{rankStatus.current.minLevel}–{rankStatus.current.maxLevel}
+                        </span>
                       </div>
                       <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         {rankStatus.current.titleTh}
@@ -138,13 +148,13 @@ export function RankWalletModal({
                   </div>
                 </div>
 
-                {/* Progress Bar to Next Tier */}
+                {/* Progress Bar to Next Level */}
                 <div className="mt-4">
                   <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold">
                     <span className="text-slate-600 dark:text-slate-300">
-                      {rankStatus.next
-                        ? `อีก ${rankStatus.xpToNext.toLocaleString()} XP ขึ้น Lv.${rankStatus.next.level} ${rankStatus.next.titleEn}`
-                        : 'ถึงระดับสูงสุด AWS Hero แล้ว!'}
+                      {rankStatus.isMaxLevel
+                        ? `ถึง Level สูงสุด Lv.${MAX_LEVEL} AWS Hero แล้ว!`
+                        : `อีก ${rankStatus.xpToNext.toLocaleString()} XP ขึ้น Lv.${rankStatus.level + 1}`}
                     </span>
                     <span className="font-mono text-amber-700 dark:text-amber-400">
                       {rankStatus.progressPercent}%
@@ -152,29 +162,34 @@ export function RankWalletModal({
                   </div>
                   <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-amber-500 transition-all duration-500"
+                      className={`h-full rounded-full transition-all duration-500 ${rankStatus.current.barColor}`}
                       style={{ width: `${rankStatus.progressPercent}%` }}
                     />
                   </div>
                 </div>
 
-                <p className="mt-3 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  สะสม XP จากการผ่านบทเรียนและด่านบอสเพื่อเลื่อนยศและจัดอันดับ Leaderboard
-                </p>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                  <span>สะสม XP เพื่ออัป Level และจัดอันดับ Leaderboard</span>
+                  {rankStatus.next && (
+                    <span className="whitespace-nowrap font-bold text-slate-700 dark:text-slate-300">
+                      อีก {rankStatus.levelsToNextRank} Level → {rankStatus.next.titleEn}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* 6-Tier Cloud Rank Ladder */}
               <div>
                 <div className="mb-2.5 text-xs font-extrabold text-slate-700 dark:text-slate-300">
-                  เส้นทางยศ Cloud Rank ทั้ง 6 ขั้น
+                  Cloud Rank ทั้ง 6 ระดับ (Lv.1–{MAX_LEVEL})
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {CLOUD_RANKS.map((tier) => {
-                    const unlocked = xp >= tier.minXp;
-                    const isCurrent = tier.level === rankStatus.current.level;
+                    const unlocked = rankStatus.level >= tier.minLevel;
+                    const isCurrent = tier.tier === rankStatus.current.tier;
                     return (
                       <div
-                        key={tier.level}
+                        key={tier.tier}
                         className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left ${
                           isCurrent
                             ? 'border-amber-400 bg-amber-50/70 dark:border-amber-500/50 dark:bg-amber-500/15'
@@ -188,14 +203,14 @@ export function RankWalletModal({
                             <span
                               className={`whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] font-black ${tier.accentBg} ${tier.accentText}`}
                             >
-                              Lv.{tier.level}
+                              Lv.{tier.minLevel}–{tier.maxLevel}
                             </span>
                             <span className="truncate text-xs font-extrabold text-slate-900 dark:text-white">
                               {tier.titleEn}
                             </span>
                           </div>
                           <div className="mt-0.5 font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                            {tier.minXp.toLocaleString()} XP+
+                            เริ่มที่ {tier.minXp.toLocaleString()} XP
                           </div>
                         </div>
                         {unlocked ? (
@@ -227,10 +242,10 @@ export function RankWalletModal({
                 </div>
               </div>
 
-              {/* 3 In-Battle Power-ups Guide */}
+              {/* 3 In-Battle Boss Skills Guide */}
               <div>
                 <div className="mb-2.5 text-xs font-extrabold text-slate-700 dark:text-slate-300">
-                  ตัวช่วยกดใช้สดในด่านบอส (Boss Power-ups)
+                  Boss Skills (กดใช้สดในด่านบอส)
                 </div>
                 <div className="space-y-2">
                   {[
@@ -271,8 +286,8 @@ export function RankWalletModal({
                 </div>
                 <ul className="mt-1.5 space-y-1 text-[11px] text-slate-600 dark:text-slate-400">
                   <li>• ผ่านบทเรียนแต่ละด่าน: <strong>+{STAGE_COIN_REWARD} Coins</strong> (Mini-Boss Lab: <strong>+{MINIBOSS_COIN_REWARD} Coins</strong>)</li>
-                  <li>• ชนะด่านบอสครั้งแรกของโมดูล: <strong>+{BOSS_FIRST_CLEAR_COINS} Coins</strong></li>
-                  <li>• เล่นซ้ำด่านบอสเพื่อฝึกมือ: <strong>+{BOSS_REPLAY_PASS_COINS} Coins</strong> (ถ้าไม่ผ่านก็ได้ <strong>+{BOSS_ATTEMPT_COINS} Coins</strong>)</li>
+                  <li>• โบนัสอัป Level: <strong>+{LEVEL_UP_COIN_BONUS} Coins</strong> · โบนัสเลื่อน Rank ใหม่: <strong>+{RANK_UP_COIN_BONUS} Coins</strong></li>
+                  <li>• ชนะด่านบอสครั้งแรกของโมดูล: <strong>+{BOSS_FIRST_CLEAR_COINS} Coins</strong> (เล่นซ้ำ +{BOSS_REPLAY_PASS_COINS} / ลองสู้ +{BOSS_ATTEMPT_COINS})</li>
                 </ul>
               </div>
             </div>

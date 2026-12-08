@@ -44,7 +44,7 @@ const SCENARIOS: { id: string; text: string; answer: ToolKey }[] = [
   },
   {
     id: 't2',
-    text: 'ก่อนเริ่มโปรเจกต์ อยากประเมินว่าเปิด EC2 3 เครื่อง + RDS 1 ตัวจะเสียเดือนละเท่าไร',
+    text: 'ก่อนเริ่ม Project อยากประเมินว่าเปิด EC2 3 เครื่อง + RDS 1 ตัวจะเสียเดือนละเท่าไร',
     answer: 'calculator',
   },
   {

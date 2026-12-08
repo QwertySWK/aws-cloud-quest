@@ -34,7 +34,7 @@ const DEPLOYMENTS: Record<
 const SCENARIOS: { id: string; text: string; answer: DeploymentKey }[] = [
   {
     id: 's1',
-    text: 'แอปสตาร์ทอัพส่งอาหารเปิดใหม่ ไม่มีห้อง Server เองเลย ต้องการรันเว็บและ Database บน AWS ทั้งหมด',
+    text: 'แอป Startup ส่งอาหารเปิดใหม่ ไม่มีห้อง Server เองเลย ต้องการรันเว็บและ Database บน AWS ทั้งหมด',
     answer: 'cloud',
   },
   {

@@ -37,7 +37,7 @@ const CAF_PERSPECTIVES: CafPerspective[] = [
     name: 'Governance',
     group: 'business',
     roleTh: 'ทีมคุมงบ · ผู้จัดการโครงการ PMO',
-    focusTh: 'กำกับดูแลงบประมาณ บริหารความเสี่ยง\nและจัดลำดับความสำคัญของโปรเจกต์',
+    focusTh: 'กำกับดูแลงบประมาณ บริหารความเสี่ยง\nและจัดลำดับความสำคัญของ Project',
     startAngle: 90,
     endAngle: 150,
   },
