@@ -1,4 +1,4 @@
-import { BookOpen, Cloud, Coins, Map, Moon, Sparkles, Sun, Trophy, User, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Cloud, Coins, HelpCircle, Map, Moon, Sparkles, Sun, Trophy, User, Volume2, VolumeX } from 'lucide-react';
 import type { ThemeMode } from '../hooks/useTheme';
 import { getCloudRank } from '../utils/economy';
 import { renderAvatarBadge, type AvatarKey } from './AuthProfileModal';
@@ -17,6 +17,7 @@ interface NavbarProps {
   onOpenWallet: () => void;
   onOpenLeaderboard: () => void;
   onOpenAuth: () => void;
+  onOpenHelp: () => void;
   onGoRoadmap: () => void;
   showBackToRoadmap: boolean;
   soundEnabled?: boolean;
@@ -37,6 +38,7 @@ export function Navbar({
   onOpenWallet,
   onOpenLeaderboard,
   onOpenAuth,
+  onOpenHelp,
   onGoRoadmap,
   showBackToRoadmap,
   soundEnabled = true,
@@ -151,6 +153,16 @@ export function Navbar({
                 aria-hidden="true"
               />
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenHelp}
+            aria-label="คู่มือการใช้งาน"
+            title="คู่มือการใช้งาน"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            <HelpCircle className="h-4 w-4 text-sky-500" />
           </button>
 
           {onToggleSound && (

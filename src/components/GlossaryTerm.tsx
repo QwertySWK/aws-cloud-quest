@@ -19,6 +19,7 @@ export function GlossaryTerm({ id, children }: GlossaryTermProps) {
   return (
     <button
       type="button"
+      data-glossary-term="true"
       onClick={() => inspectTerm(isActive ? null : entry.id)}
       className={`inline whitespace-normal sm:whitespace-nowrap rounded-md border-b-2 border-dashed px-1.5 py-0.5 font-semibold transition-colors cursor-pointer ${
         isActive

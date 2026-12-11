@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Coins, Sparkles, Swords } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Coins, PlayCircle, Sparkles, Swords } from 'lucide-react';
 import type { BossQuestion, BossScoreRecord, StageDefinition } from '../types/course';
 import type { SfxKind } from '../utils/sound';
 import { MINIBOSS_COIN_REWARD, STAGE_COIN_REWARD } from '../utils/economy';
 import { BossMinigame } from './BossMinigame';
+import { LessonAutoPlayer } from './LessonAutoPlayer';
 
 export type { StageDefinition };
 
@@ -52,7 +53,9 @@ export function LessonRunner({
   const [mode, setMode] = useState<'lessons' | 'boss'>(initialMode);
   const [internalStageIndex, setInternalStageIndex] = useState(stageIndexProp ?? 0);
   const [rewardToast, setRewardToast] = useState<{ xp: number; coins: number } | null>(null);
+  const [autoPlayOpen, setAutoPlayOpen] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
+  const stageContentRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMode(initialMode);
@@ -264,20 +267,39 @@ export function LessonRunner({
               {currentStage.subtitleTh}
             </p>
           </div>
-          {isCurrentCompleted ? (
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              ผ่านด่านนี้แล้ว
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              +{currentStage.xpReward} XP · +{currentCoinReward} Coins
-            </span>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {!currentStage.isMiniBoss && (
+              <button
+                type="button"
+                onClick={() => setAutoPlayOpen((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-extrabold transition-colors cursor-pointer ${
+                  autoPlayOpen
+                    ? 'bg-amber-500 text-slate-950 shadow-xs'
+                    : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-400 hover:bg-amber-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                }`}
+              >
+                <PlayCircle className="h-3.5 w-3.5" />
+                Auto-Play
+              </button>
+            )}
+
+            {isCurrentCompleted ? (
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                ผ่านด่านนี้แล้ว
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                <Sparkles className="h-3.5 w-3.5" />
+                +{currentStage.xpReward} XP · +{currentCoinReward} Coins
+              </span>
+            )}
+          </div>
         </div>
 
-        <StageComponent onComplete={handleStageComplete} isCompleted={isCurrentCompleted} />
+        <div ref={stageContentRef}>
+          <StageComponent onComplete={handleStageComplete} isCompleted={isCurrentCompleted} />
+        </div>
 
         {/* Bottom Navigation — never awards free XP on skip */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
@@ -324,6 +346,15 @@ export function LessonRunner({
           </div>
         </div>
       </article>
+
+      {!currentStage.isMiniBoss && (
+        <LessonAutoPlayer
+          containerRef={stageContentRef}
+          stageId={currentStage.id}
+          isOpen={autoPlayOpen}
+          onClose={() => setAutoPlayOpen(false)}
+        />
+      )}
     </main>
   );
 }

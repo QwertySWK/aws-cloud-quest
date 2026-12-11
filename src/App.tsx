@@ -12,6 +12,7 @@ import { GlossarySideCard } from './components/GlossarySideCard';
 import { RankWalletModal, type RankWalletTab } from './components/RankWalletModal';
 import { AuthProfileModal, type AvatarKey } from './components/AuthProfileModal';
 import { LeaderboardModal } from './components/LeaderboardModal';
+import { OnboardingModal, ONBOARDING_STORAGE_KEY } from './components/OnboardingModal';
 import { RoadmapView } from './components/RoadmapView';
 import { LessonRunner } from './components/LessonRunner';
 import { COURSE_ROADMAP } from './data/roadmap';
@@ -101,6 +102,23 @@ export function App() {
   const [rankWalletTab, setRankWalletTab] = useState<RankWalletTab | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [leaderboardOpen, setLeaderboardOpen] = useState(false);
+  const [onboardingOpen, setOnboardingOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.localStorage.getItem(ONBOARDING_STORAGE_KEY) !== '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const closeOnboarding = useCallback(() => {
+    setOnboardingOpen(false);
+    try {
+      window.localStorage.setItem(ONBOARDING_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   // Cloud profile metadata & sync status
   const [displayName, setDisplayName] = useState('Cloud Learner');
@@ -308,6 +326,7 @@ export function App() {
           onOpenWallet={() => setRankWalletTab('wallet')}
           onOpenLeaderboard={() => setLeaderboardOpen(true)}
           onOpenAuth={() => setAuthModalOpen(true)}
+          onOpenHelp={() => setOnboardingOpen(true)}
           onGoRoadmap={() => navigate({ kind: 'roadmap' })}
           showBackToRoadmap={route.kind !== 'roadmap'}
         />
@@ -450,6 +469,8 @@ export function App() {
           onOpenAuth={() => setAuthModalOpen(true)}
           onClose={() => setLeaderboardOpen(false)}
         />
+
+        <OnboardingModal isOpen={onboardingOpen} onClose={closeOnboarding} />
 
         {/* Celebratory Level-Up / Rank-Up Toast */}
         <div aria-live="polite" aria-atomic="true">
